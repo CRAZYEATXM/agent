@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>個人自動化技術早報</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #1a365d;
+            border-bottom: 3px solid #3182ce;
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 28px;
+        }
+        .content {
+            line-height: 1.8;
+            font-size: 16px;
+            white-space: pre-wrap;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #a0aec0;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 今日個人技術情報早報</h1>
+        <div class="content">這是一份為您整理的技術焦點摘要與深度解析：
+
+---
+
+### [1] AI Agents 正重蹈 2019 年微服務的覆轍 (Why AI Agents Are Repeating 2019’s Microservices Mistake)
+
+* **核心重點**：
+  軟體架構在 2019 年面臨過微服務過度拆分（Service Sprawl）帶來的「分散式黑洞」代價；如今 Multi-Agent（多代理人架構）正在以極低成本、更高速度重演相同災難。系統延遲與錯誤率帳面上完全正常，但整體工作流的輸出品質卻在服務串接的間隙中「靜默崩潰（Silent Degradation）」。
+* **技術架構與關鍵細節**：
+  * **合約與語意遺失**：作者分享實際案例，三層 Agent 鏈路（文檔抓取 $\rightarrow$ 摘要 $\rightarrow$ 決策推薦）中，摘要 Agent 自主判定某欄位為「低訊號」而剔除，下游 Agent 接收殘缺資訊卻自信產出錯誤決策。單元測試與監控全數 Pass，但端到端業務邏輯徹底失效，團隊耗時三週才定位問題。
+  * **MAST 故障分類法（NeurIPS 2025）**：Cemri 等人分析 7 大主流多代理框架、1,600 多條執行軌跡，歸納出 14 種重複失效模式；研究證實**大部分錯誤源自「系統規格定義（Specification）」與「Agent 間協調機制（Coordination）」，而非底層 LLM 的推理能力**。
+  * **治理與可觀測性斷層**：微服務尚有 Kubernetes 清單可供資產盤點（Inventory），而 Agent 往往誕生於非工程人員的一段 Prompt 或內部自動化流程，缺乏集中治理；現有 APM 多停留在單次 Call 的 Prompt/Completion 記錄，缺乏貫穿全鏈路（Multi-hop Trace Context）的上下文追蹤能力。
+* **實質價值**：
+  提醒架構師**切忌盲目追求 Multi-Agent 拆分**。在導入代理人協同前，必須優先建立：跨 Agent 的全鏈路 Distributed Tracing、剛性資料合約（Contract/Schema Validation），以及整體端到端品質迴歸測試，而非僅監控個別模型的 API 狀態。
+
+---
+
+### [2] AI 本週進展：進步的代價 (This Week in AI: The Cost of Progress)
+
+* **核心重點**：
+  前沿 AI 模型（前瞻架構、世界模型）演進持續加速，但資本市場對 AI 龐大資本支出（CapEx）與回報率（ROI）的審視急遽嚴格（如 Nasdaq 回調、OpenAI 融資額下調）。技術焦點開始從單純追求參數量，轉向「內部可解釋性」與「仿生學習機制」。
+* **技術架構與關鍵細節**：
+  * **前沿模型進展**：
+    * **Google Gemini 4 Carbon**：主打資安防護與多步驟複雜任務執行。
+    * **Mistral Large 4 ("Le Chonk")**：發布 1 兆（Trillion）參數開源權重，推進私有化部署自由度。
+    * **DeepMind Genie 4**：具備預測物件與物理交互能力的「世界模型（World Model）」，使機器人與自適應 AI 能在虛擬環境低成本預先訓練。
+  * **新一代學習與生成機制**：
+    * **擴散語言模型（DiffuSpace Clover, 35B）**：打破傳統自回歸（Autoregressive）逐字生成模式，改採擴散機制（Diffusion），能在多個文字區塊同時並行、多輪迭代精煉生成，重塑推論架構。
+    * **離線睡眠與做夢機制（Google Research）**：為解決神經網路的「災難性遺忘（Catastrophic Forgetting）」，引入離線睡眠階段，透過「做夢（Dreaming）」自主合成練習數據並固化知識，在保留舊技能的前提下吸收新知識。
+  * **AI 可解釋性投資**：Goodfire 啟動類似「人類基因組計劃」的 1,000 萬美元專案，著手繪製 LLM 內部神經元激活模式，探索輸出產生的底層因果機制。
+* **實質價值**：
+  技術選型需密切關注推理機制轉型（從 Autoregressive 轉向 Diffusion LM / World Model）；在評估前沿技術時，應將「訓練/推論能耗成本」與「可解釋性要求」納入企業長期架構的財務與合規模型中。
+
+---
+
+### [3] Docker、Dockerfile 與 Docker Compose 實務完整指南
+
+* **核心重點**：
+  系統化解析容器化核心概念，從解決跨環境配置不一致（"Works on my machine"）出發，建立「映像檔建構（Dockerfile） $\rightarrow$ 運行隔離實例（Container） $\rightarrow$ 多服務宣告式編排（Docker Compose）」的現代開發與部署標準流程。
+* **技術架構與關鍵細節**：
+  * **底層核心架構**：容器透過共用 Host 作業系統核心（Kernel），結合 Namespace（隔離）與 cgroups（資源限制），達到比傳統虛擬機（VM）更極致的輕量化與毫秒級啟動。
+  * **Dockerfile 建構最佳化**：以 `FROM node:22-alpine` 為例，採用 Minimal Base Image 降低攻擊面與體積；透過分層緩存（Layer Caching）最佳化 `RUN` 指令，並以 `CMD` 確立容器進入點。
+  * **宣告式多容器拓撲（Docker Compose）**：透過 `compose.yaml` 管理複雜依賴（如 Web 伺服器與 Redis 快取），自動建構內部獨立網路（Compose Network），簡化服務間的服務發現（Service Discovery）與環境變數隔離。
+* **實質價值**：
+  適合做為微服務或現代應用部署的標準參照。在本地開發階段即可透過 Compose 鏡像生產環境的拓撲關係，消除環境漂移問題，提高 CI/CD 交付穩定度。
+
+---
+
+### [4] HEIC 轉 JPG 之後的影像方向（Orientation）校驗指南
+
+* **核心重點**：
+  針對 iOS / 現代裝置預設的 HEIC 轉轉為普遍相容的 JPG 格式時，容易發生 EXIF 方向資訊丟失或錯誤旋轉的問題，提供一套精確的工程排查測試方法論。
+* **技術架構與關鍵細節**：
+  * **破除方向對稱盲點的物理測試法**：用紙張手寫繪製「向上箭頭 $\uparrow$」與左下角標記「左」，用手機拍成 HEIC 測試基準圖。箭頭用於判斷 90°/180°/270° **旋轉（Rotation）**，左下角文字則用於識別是否發生**鏡像翻轉（Flip/Mirror）**。
+  * **排查斷點分層隔離**：
+    1. **本機轉檔層**：使用一致性看圖工具比對 HEIC 原檔與產出之 JPG。
+    2. **網路傳輸/處理層**：若本機正常但上傳後異常，問題在於後端 Image Pipeline（如 Sharp、ImageMagick）在壓縮/轉檔時剔除了 EXIF 中的 `Orientation` Tag。
+    3. **前端渲染層**：現代瀏覽器依賴 CSS 規範中的 `image-orientation` 屬性讀取 EXIF 進行自動補正，若樣式重置（Reset）可能導致非預期的畫面旋轉。
+* **實質價值**：
+  為多媒體管線（Image Ingestion Pipeline）提供了一個零成本、高可靠度的 Debug SOP，避免影像處理服務在轉碼過程中破壞中繼資料（Metadata），保障多端渲染一致性。</div>
+        <div class="footer">Generated automatically by Python & Gemini AI</div>
+    </div>
+</body>
+</html>
