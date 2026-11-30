@@ -1,0 +1,475 @@
+[
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "False",
+      "Function",
+      "NamedTemporaryFile",
+      "NodeVisitor",
+      "None",
+      "SyntaxError",
+      "TestCodeParser",
+      "This",
+      "code_parser.py",
+      "code_parser_async.py",
+      "test_code_parser.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "SyntaxError",
+    "pitfall": "SyntaxError: unterminated string literal (detected at line 1)",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_code_parser_async.py\", line 1\n    import tempfile | import unittest | from code_parser_async import CodeParser | import ast | | class TestCodeParser(unittest.TestCase): |     def test_parse_async_function(self): |         with tempfile.NamedTemporaryFile(mode='w+', delete=False) as temp_file: |             temp_file.write('async def test_async_function():\n                                                                                                                                                                                  ",
+    "verified": false
+  },
+  {
+    "targets": [
+      "Calculator",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "False",
+      "Function",
+      "NamedTemporaryFile",
+      "TestCodeParser",
+      "This",
+      "code_parser.py",
+      "test_code_parser.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "未正確驗證解析結果的詳細內容",
+    "solution": "在斷言中添加對解析結果詳細內容的驗證",
+    "verified": true
+  },
+  {
+    "targets": [
+      "KeyError",
+      "TestCodeParser",
+      "This",
+      "code_parser.py",
+      "test_code_parser.py"
+    ],
+    "error_type": "KeyError",
+    "pitfall": "AssertionError: 2 != 1",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\nFE\n======================================================================\nERROR: test_parse_function (__main__.TestCodeParser)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_code_parser.py\", line 21, in test_parse_function\n    self.assertIn('def add(a, b):', chunks[0]['snippet'])\nKeyError: 'snippet'\n\n======================================================================\nFAIL: test_parse_class (__main__.TestCodeParser)\n-------------------------------------------------------",
+    "verified": false
+  },
+  {
+    "targets": [
+      "AttributeError",
+      "Calculator",
+      "CodeParser",
+      "EEE",
+      "Error",
+      "Exception",
+      "Expected",
+      "FINISH",
+      "False",
+      "Fixed",
+      "ImportError",
+      "IndentationError",
+      "IndexError",
+      "KeyError",
+      "LessonStore",
+      "None",
+      "OSError",
+      "PascalCase",
+      "RUN",
+      "RuntimeError",
+      "SyntaxError",
+      "TemporaryDirectory",
+      "TestClass",
+      "TestCodeParser",
+      "TestFailed",
+      "TestLessonStore",
+      "This",
+      "TimeoutError",
+      "True",
+      "TypeError",
+      "ValueError",
+      "WRITE",
+      "code_parser.py",
+      "example.py",
+      "lessons.json",
+      "lessons.py",
+      "test_code_parser.py",
+      "test_lessons.py"
+    ],
+    "error_type": "OSError",
+    "pitfall": "在調用方法時，缺少必要的位置參數",
+    "solution": "確保在調用方法時提供所有必要的位置參數",
+    "verified": true
+  },
+  {
+    "targets": [
+      "Calculator",
+      "Class",
+      "CodeParser",
+      "EFFF",
+      "FINISH",
+      "Function",
+      "IndentationError",
+      "TestCodeParser",
+      "ast.py",
+      "code_parser.py",
+      "test_code_parser.py"
+    ],
+    "error_type": "IndentationError",
+    "pitfall": "AssertionError: 'def add(a, b):\\n return a + b' != 'def add(a, b):\\n return a + b\\n'",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\nEFFF\n======================================================================\nERROR: test_parse_class (__main__.TestCodeParser)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_code_parser.py\", line 23, in test_parse_class\n    result = parser.parse()\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\code_parser.py\", line 16, in parse\n    tree = ast.parse(self.source_code)\n  File \"C:\\Users\\ASUS\\anaconda3\\envs\\pet_env\\lib\\ast.py\", line 50, in parse\n    return compile(source, filename, mod",
+    "verified": false
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "EEE",
+      "FINISH",
+      "False",
+      "First",
+      "Function",
+      "LessonStore",
+      "Lists",
+      "NoneType",
+      "READ",
+      "RUN",
+      "TemporaryDirectory",
+      "TestCodeParser",
+      "TestLessonStore",
+      "TestTaskQueue",
+      "True",
+      "TypeError",
+      "WRITE",
+      "case.py",
+      "code_parser_async.py",
+      "lessons.py",
+      "task_queue.py",
+      "test_code_parser_async.py",
+      "test_lessons.py",
+      "test_task_queue.py"
+    ],
+    "error_type": "TypeError",
+    "pitfall": "AssertionError: 'task1' != 'task2'",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\nFF.E\n======================================================================\nERROR: test_mark_task_failed (__main__.TestTaskQueue)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_task_queue.py\", line 27, in test_mark_task_failed\n    self.task_queue.mark_task_failed(\"task1\")\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\task_queue.py\", line 20, in mark_task_failed\n    self.add_task(task, self.get_task_priority(task), self.get_task_max_retries(task) + 1)\nTypeError: unsupported opera",
+    "verified": false
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "Function",
+      "NameError",
+      "NodeVisitor",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "RuntimeError",
+    "pitfall": "未導入 ast 模組",
+    "solution": "在文件開頭添加 import ast",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "Function",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查異步代碼的錯誤處理",
+    "solution": "使用 `asyncio.run` 包裹異步測試函數",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FFF",
+      "FINISH",
+      "False",
+      "Function",
+      "MyClass",
+      "NamedTemporaryFile",
+      "NodeVisitor",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "未正確關閉文件",
+    "solution": "使用 'with' 语句來管理文件",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FFF",
+      "FINISH",
+      "False",
+      "Function",
+      "MyClass",
+      "NamedTemporaryFile",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "未正確處理異步函數的解析",
+    "solution": "使用临时文件來存儲和解析異步函數",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FFF",
+      "FINISH",
+      "False",
+      "Function",
+      "MyClass",
+      "NamedTemporaryFile",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "未正確初始化或配置解析器",
+    "solution": "確保解析器已正確初始化並配置",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FFF",
+      "FINISH",
+      "False",
+      "Function",
+      "MyClass",
+      "NamedTemporaryFile",
+      "NodeVisitor",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "未正確處理異步函數的解析",
+    "solution": "使用適當的解析器和方法來處理異步函數",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FFF",
+      "FINISH",
+      "Function",
+      "MyClass",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "AssertionError: {'type': 'Function', 'name': 'my_function'} not found in [{'type': 'Function', 'name': 'my_function', 'start_line': 1, 'end_line': 2, 'snippet': 'def my_function():",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\nFFF\n======================================================================\nFAIL: test_parse_async_function (__main__.TestCodeParser)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_code_parser_async.py\", line 13, in test_parse_async_function\n    self.assertIn({'type': 'AsyncFunction', 'name': 'my_async_function'}, result)\nAssertionError: {'type': 'AsyncFunction', 'name': 'my_async_function'} not found in [{'type': 'AsyncFunction', 'name': 'my_async_function', 'start_line': ",
+    "verified": false
+  },
+  {
+    "targets": [
+      "ARG",
+      "AsyncFunction",
+      "AttributeError",
+      "Class",
+      "CodeParser",
+      "EEE",
+      "FINISH",
+      "False",
+      "Function",
+      "NamedTemporaryFile",
+      "TestClass",
+      "TestCodeParser",
+      "WRITE",
+      "code_parser_async.py",
+      "test_code_parser.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "FormatError",
+    "pitfall": "未初始化或未正確初始化對象的屬性",
+    "solution": "確保在使用對象的屬性之前，對象已經被正確初始化",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "Function",
+      "NameError",
+      "NodeVisitor",
+      "Win32",
+      "WinError",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "RuntimeError",
+    "pitfall": "執行終端機指令失敗: [WinError 2] 系統找不到指定的檔案。",
+    "solution": "",
+    "error_excerpt": "執行終端機指令失敗: [WinError 2] 系統找不到指定的檔案。",
+    "verified": false
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "AttributeError",
+      "Class",
+      "CodeParser",
+      "EEE",
+      "FINISH",
+      "Function",
+      "TestCodeParser",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "AttributeError",
+    "pitfall": "AttributeError: 'CodeParser' object has no attribute 'visited_nodes'",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\nEEE\n======================================================================\nERROR: test_parse_async_function (__main__.TestCodeParser)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\test_code_parser_async.py\", line 12, in test_parse_async_function\n    self.assertIn('AsyncFunction', parser.visited_nodes)\nAttributeError: 'CodeParser' object has no attribute 'visited_nodes'\n\n======================================================================\nERROR: test_parse_class (__main__.Tes",
+    "verified": false
+  },
+  {
+    "targets": [
+      "ARG",
+      "AsyncFunction",
+      "AttributeError",
+      "Class",
+      "CodeParser",
+      "EEE",
+      "FINISH",
+      "False",
+      "Function",
+      "NamedTemporaryFile",
+      "NodeVisitor",
+      "TestClass",
+      "TestCodeParser",
+      "WRITE",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "FormatError",
+    "pitfall": "在 ARG 第一行寫出合法檔名，下一行起用 ```python ... ``` 放完整多行程式碼，勿省略內容。",
+    "solution": "在 ARG 第一行寫出合法檔名，下一行起用 ```python ... ``` 放完整多行程式碼，勿省略內容。",
+    "verified": true
+  },
+  {
+    "targets": [
+      "AsyncFunction",
+      "Class",
+      "CodeParser",
+      "FINISH",
+      "Function",
+      "code_parser_async.py",
+      "test_code_parser_async.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查異步代碼的錯誤處理",
+    "solution": "使用 `pytest` 的異步測試功能來驗證異步代碼的正確性",
+    "verified": true
+  },
+  {
+    "targets": [
+      "string_utils.py",
+      "test_string_utils.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查字符串處理函數的邊界情況",
+    "solution": "添加邊界情況的單元測試",
+    "verified": true
+  },
+  {
+    "targets": [
+      "task_queue.py",
+      "test_task_queue.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查異常處理",
+    "solution": "添加異常處理測試",
+    "verified": true
+  },
+  {
+    "targets": [
+      "First",
+      "Lists",
+      "TaskQueue",
+      "TestTaskQueue",
+      "task_queue.py",
+      "test_task_queue.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "在斷言中比較列表時，未考慮列表中元素的順序",
+    "solution": "在斷言中比較列表時，確保列表中元素的順序一致",
+    "verified": true
+  },
+  {
+    "targets": [
+      "FFFF",
+      "First",
+      "Lists",
+      "Second",
+      "TestTaskQueue",
+      "task_queue.py",
+      "test_task_queue.py"
+    ],
+    "error_type": "AssertionError",
+    "pitfall": "AssertionError: Lists differ: [('task1', 2, 2)] != []",
+    "solution": "",
+    "error_excerpt": "[Errors/Warnings]:\n...F\n======================================================================\nFAIL: test_mark_task_failed (__main__.TestTaskQueue)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\ASUS\\Desktop\\pys\\agent\\agent_tests\\test_task_queue.py\", line 29, in test_mark_task_failed\n    self.assertEqual(self.task_queue.tasks, [])\nAssertionError: Lists differ: [('task1', 2, 2)] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n('task1', 2, 2)\n\n- [('task1', 2, 2)]\n+ []\n\n---------------------------",
+    "verified": false
+  },
+  {
+    "targets": [
+      "test_generated_module.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查生成的模塊是否有異常或錯誤",
+    "solution": "在執行測試之前，先檢查生成的模塊是否有異常或錯誤",
+    "verified": true
+  },
+  {
+    "targets": [
+      "calc_utils.py",
+      "test_calc_utils.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查測試覆蓋範圍",
+    "solution": "使用全面的測試覆蓋工具來驗證所有功能",
+    "verified": true
+  },
+  {
+    "targets": [
+      "test_generated_module.py"
+    ],
+    "error_type": "RunSummary",
+    "pitfall": "未檢查生成的模塊是否符合預期功能",
+    "solution": "在執行測試時，應詳細檢查生成的模塊是否正確實現了預期的功能",
+    "verified": true
+  }
+]

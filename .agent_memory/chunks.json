@@ -1,0 +1,9 @@
+[
+  {
+    "file_path": "knowledge\\test.txt",
+    "type": "document",
+    "name": "test.txt",
+    "docstring": "General document or note",
+    "code_snippet": "# 專案開發筆記\n\n- 向量檢索目前使用 NumPy 計算 Cosine Similarity。\n- `code_parser.py` 負責用 AST 切分 Python 類別與函式。\n- `doc_parser.py` 負責處理一般文件與 Markdown 筆記。"
+  }
+]

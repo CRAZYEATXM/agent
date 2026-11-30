@@ -1,0 +1,20 @@
+"讀取 code_parser.py 一次後，撰寫 test_code_parser.py 測試 CodeParser："
+      "1) 用 tempfile 建立暫存 .py 檔，寫入內容並關閉/flush 後再把路徑傳給"
+      " CodeParser(path)；2) 驗證 parse() 回傳字典的 'type'"
+      "（'Function'/'Class'）、'name' 與 'code_snippet'；3) 執行 `python"
+      " test_code_parser.py` 確認測試通過後再 FINISH。"
+
+
+
+
+
+"閱讀 lessons.py 一次後，撰寫 test_lessons.py 完整測試 LessonStore："
+            "1) 使用 tempfile.TemporaryDirectory() 作為 cache_dir，避免污染真實記憶；"
+            "2) 測試 record_error() 寫入錯誤後，初始 verified 應為 False；"
+            "3) 測試 resolve_lesson() 解決對應錯誤後，verified 應更新為 True 且保留 solution；"
+            "4) 測試 find_relevant() 能依關鍵字優先找回最相關且已驗證的經驗；"
+            "5) 執行 `python test_lessons.py` 確認全部測試通過後再 FINISH。",
+
+
+
+寫一個 task_queue.py 實作依優先順序取出任務標記完成/失敗與重試次數上限並寫單元測試驗證通過
