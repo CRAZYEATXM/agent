@@ -1,9 +1,10 @@
-from datetime import datetime
+from datetime import date, datetime, timedelta
 import os
 import re
+import threading
 import sys
 
-from PyQt6.QtCore import QPoint, Qt, QThread, pyqtSignal
+from PyQt6.QtCore import QPoint, Qt, QThread, QTimer, pyqtSignal
 from PyQt6.QtGui import QMovie
 from PyQt6.QtWidgets import (
     QApplication,
@@ -19,9 +20,22 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-# 匯入核心 CodeAgent、外部網頁摘要搜尋工具與前置思考模組
+# 匯入核心 CodeAgent、本地知識檢索、外部網頁摘要搜尋工具、前置思考模組與獨立巡檢控制器
+from kb_ingest import filter_web_entries_for_kb, save_filtered_web_to_knowledge
+from local_kb import search_local_knowledge, search_recent_entries
 from main import CodeAgent
+from news_evidence import (
+    build_news_cards,
+    news_answer_prefix,
+    render_news_items,
+    render_news_prompt,
+    render_sources,
+    tidy_overview,
+    vector_hits_to_entries,
+    source_urls_for_log,
+)
 from pre_think import pre_think_chat_sources, pre_think_route
+from proactive_kb import ProactiveClassifyController, is_manual_classify_command
 from web_search import search_web_snippets
 
 
@@ -89,6 +103,11 @@ def _filter_only_with_body(raw_web_text: str) -> str:
   return "\n".join(kept_lines).strip()
 
 
+# 新聞補充用的向量門檻：實測「領域相近但無關」的文章可到 0.39～0.44，真正相關的約 0.5 以上，
+# 所以比一般搜尋的預設門檻（0.30）嚴格，只收明確相關的
+NEWS_VECTOR_MIN_SCORE = 0.45
+
+
 class AgentWorkerThread(QThread):
   """背景執行緒：統一處理一般聊天問答與 CodeAgent 寫程式任務，避免卡住 UI"""
 
@@ -115,15 +134,96 @@ class AgentWorkerThread(QThread):
     )
 
   def _search_local_knowledge(self) -> str:
-    """依前置思考結果查詢本地向量庫/檢索器"""
+    """依前置思考結果查詢本地知識庫（獨立於 CodeAgent 寫程式流程）"""
     try:
-      if hasattr(self.agent, "tool_search_code"):
-        found = self.agent.tool_search_code(self.user_text)
-        if found and found != "未找到相關程式碼。":
-          return f"\n【相關專案/知識片段參考】\n{found[:700]}\n"
+      found = search_local_knowledge(
+          query=self.user_text,
+          knowledge_dir="knowledge",
+          top_k=3,
+          max_chars=700,
+      )
+      if not found and hasattr(self.agent, "tool_search_code"):
+        fallback = self.agent.tool_search_code(self.user_text)
+        if fallback and fallback != "未找到相關程式碼。":
+          found = fallback[:700]
+
+      print("[LOCAL_KB_FOUND]", repr(found), flush=True)
+      if found:
+        return (
+            "\n【相關專案/知識片段參考】\n"
+            "【本地知識參考規則】若下方本地知識或筆記中有明確寫出具體做法、工具、分工或限制，"
+            "必須優先依筆記內容作答，並保留其中的關鍵技術詞彙；"
+            "不可用泛泛的通用描述代替筆記裡的具體細節，筆記未提及的部分也不要自行腦補。\n"
+            f"{found}\n"
+        )
     except Exception as e:
       print(f"[LOCAL_KB_ERR] {e!r}", flush=True)
     return ""
+
+  def _search_local_news_entries(self) -> list[dict]:
+    """新聞類問題：取本地知識庫「文章層級」的近期結果，之後與網路結果合併去重"""
+    try:
+      entries = search_recent_entries(
+          query=self.user_text,
+          knowledge_dir="knowledge",
+          top_k=8,
+      )
+      print(
+          "[LOCAL_KB_NEWS]",
+          [(e["date"].isoformat(), e["title"][:24]) for e in entries],
+          flush=True,
+      )
+      return entries
+    except Exception as e:
+      print(f"[LOCAL_KB_ERR] {e!r}", flush=True)
+      return []
+
+  def _search_vector_news_entries(self, keyword_entries: list[dict]) -> list[dict]:
+    """
+    向量搜尋補充：找出語意相關、但關鍵字搜尋沒命中的近期文章（同義詞、換個說法）。
+    只收近 7 天、帶日期的文章；與關鍵字結果重複的（同網址）之後在卡片階段會自動去重。
+    """
+    retriever = getattr(self.agent, "retriever", None)
+    if retriever is None:
+      return []
+    try:
+      hits = retriever.search(
+          self.user_text, top_k=8, zone="web", min_score=NEWS_VECTOR_MIN_SCORE
+      )
+      entries = vector_hits_to_entries(
+          hits, retriever.chunks, today=date.today(), max_age_days=7
+      )
+      known = {e.get("url") for e in keyword_entries if e.get("url")}
+      print(
+          "[VECTOR_NEWS]",
+          [
+              (round(e["score"], 3), e["date"].isoformat(), e["title"][:20],
+               "已有" if e.get("url") in known else "新補")
+              for e in entries
+          ],
+          flush=True,
+      )
+      return entries
+    except Exception as e:
+      print(f"[VECTOR_NEWS_ERR] {e!r}", flush=True)
+      return []
+
+  def _sync_vector_index_async(self) -> None:
+    """新存進知識庫的文章在背景同步進向量庫（只重算有變動的檔案），不拖慢回覆"""
+    retriever = getattr(self.agent, "retriever", None)
+    if retriever is None or getattr(self.agent, "_vector_sync_running", False):
+      return
+
+    def _job():
+      self.agent._vector_sync_running = True
+      try:
+        retriever.initialize_memory()
+      except Exception as e:
+        print(f"[VECTOR_SYNC_ERR] {e!r}", flush=True)
+      finally:
+        self.agent._vector_sync_running = False
+
+    threading.Thread(target=_job, daemon=True).start()
 
   def _search_web_knowledge(
       self, query_text: str | None = None
@@ -136,7 +236,11 @@ class AgentWorkerThread(QThread):
     self.status_signal.emit("🌐 查詢外部資料中...")
     try:
       found_web = search_web_snippets(
-          q, max_results=6, max_chars=2200, scrape_top_n=3
+          q,
+          max_results=6,
+          max_chars=4000,
+          scrape_top_n=3,
+          article_max_chars=1200,
       )
       filtered_web = _filter_only_with_body(found_web)
       print("[WEB_HINT]", repr(filtered_web), flush=True)
@@ -159,22 +263,80 @@ class AgentWorkerThread(QThread):
         history_text=history_text,
     )
 
-    rag_hint = (
-        self._search_local_knowledge() if chat_plan["use_local_kb"] else ""
-    )
+    q_type = chat_plan.get("question_type", "GENERAL_CHAT")
+    is_news = q_type == "NEWS_TREND"
+
+    rag_hint = ""
+    local_news_entries: list[dict] = []
+    if chat_plan["use_local_kb"]:
+      if is_news:
+        # 新聞類改拿文章層級的結果，稍後與網路結果合併成證據卡片
+        local_news_entries = self._search_local_news_entries()
+        local_news_entries = local_news_entries + self._search_vector_news_entries(
+            local_news_entries
+        )
+      else:
+        rag_hint = self._search_local_knowledge()
 
     filtered_web = ""
     web_hint = ""
     if chat_plan["use_web_search"]:
       filtered_web, web_hint = self._search_web_knowledge()
       # 需要外部網路資料但最終沒抓到任何具備正文的網頁時，直接誠實回覆不讓模型瞎編
-      if not filtered_web:
+      # （新聞類若本地已有近期報導，仍可據以整理，所以不在這裡中斷）
+      if not filtered_web and not local_news_entries:
         return (
             "我剛剛有去查外部資料，但目前沒有抓到具備正文的相關內容，"
             "沒辦法幫你確認最新細節，你可以換個關鍵字或再指定具體主題讓我查查看。"
         )
 
-    q_type = chat_plan.get("question_type", "GENERAL_CHAT")
+      print(
+          f"[KB_SAVE_TRY] topic={self.user_text!r} web_len={len(filtered_web or '')}",
+          flush=True,
+      )
+      try:
+        saved_count = save_filtered_web_to_knowledge(
+            topic=self.user_text,
+            raw_web_text=filtered_web,
+            knowledge_dir="knowledge/web",
+            filename="web_auto.md",
+            require_date=True,
+        )
+        print(f"[KB_SAVE_RESULT] saved_count={saved_count}", flush=True)
+        if saved_count:
+          self._sync_vector_index_async()
+      except Exception as e:
+        print(f"[KB_AUTO_SAVE_ERR] {e!r}", flush=True)
+
+    # 新聞類：網路結果與本地近期文章合併成證據卡片（依網址去重、依日期排序、
+    # 日期視窗當日 → 48 小時 → 7 天逐級放寬），日期與標記由程式計算
+    news_cards = []
+    news_block = ""
+    if is_news:
+      web_entries = (
+          filter_web_entries_for_kb(filtered_web, require_date=False)
+          if filtered_web
+          else []
+      )
+      news_cards = build_news_cards(
+          web_entries, local_news_entries, today=date.today(),
+          query=self.user_text,
+      )
+      print(
+          "[NEWS_CARDS]",
+          [
+              (c.date.isoformat() if c.date else None, c.origin, c.title[:20])
+              for c in news_cards
+          ],
+          flush=True,
+      )
+      if news_cards:
+        print("[NEWS_URLS]", source_urls_for_log(news_cards), flush=True)
+        news_block = render_news_prompt(news_cards, today=date.today())
+        # 資料已併入卡片，避免同一批內容在 prompt 裡重複出現
+        web_hint = ""
+        rag_hint = ""
+
     axes = chat_plan.get("axes", "核心意圖、直接回應重點、必要補充或限制")
     guardrail = chat_plan.get("guardrail", "")
     why = chat_plan.get("why", "想了解相關資訊或進行交流")
@@ -194,31 +356,72 @@ class AgentWorkerThread(QThread):
           "若資料或知識不足，直接說明目前掌握到什麼、哪裡未提及，不要自行編造。\n"
       )
 
-    self.status_signal.emit("💬 思考回覆中...")
+    kb_priority_instruction = (
+        "【重要優先順序】本輪已查到本地知識片段。回答時必須優先採用本地知識中的具體做法、"
+        "工具名稱與關鍵詞彙，保留原文專有名詞（如 NumPy、Cosine Similarity、AST），"
+        "不可用泛泛的通用描述或自行翻譯/改寫取代筆記內容；筆記沒提到的細節不要自行腦補。\n"
+        if rag_hint
+        else ""
+    )
+    news_date_rule = (
+        "若【網路參考資料】的日期不是今天，請先明確說明實際資料日期（例如 2026-11-30），"
+        "再依據內文摘錄整理重點，不要因為非當日就省略整段參考內容；若資料被截斷，未提及的部分不要自行腦補。\n"
+        if q_type == "NEWS_TREND" and web_hint
+        else ""
+    )
     today_str = datetime.now().strftime("%Y-%m-%d")
+    date_check_rule = (
+        "【日期硬檢查】若參考資料或本地筆記中有標示日期（如 [2026-11-30]），"
+        f"必須與今天日期（{today_str}）比對；若非當日，需明確說明該條目的實際日期，"
+        "不可把過去日期的內容說成是今天發生的事。\n"
+    )
+    # 新聞類改用證據卡片時，不再提到已不存在的【網路參考資料】區塊
+    web_ref_rule = (
+        ""
+        if news_cards
+        else "若【網路參考資料】中有列出附帶內文摘錄的資料，請只依據有內文摘錄的項目整理重點並標明日期；"
+    )
+    self.status_signal.emit("💬 思考回覆中...")
     prompt = (
         "你是一位親切、自然且懂 Python 工程的桌面 AI 夥伴。\n"
         "請全程使用繁體中文（如：資料、演算法、聚類、雜訊、適用）與使用者自然聊天或回答問題。\n"
         "請參考近期對話；若使用者已轉換新話題或新問題，請直接針對最新輸入回答，不要硬扯先前無關的話題。\n"
         "若使用者只是閒聊或問觀念/用法，直接清楚回答，不要硬扯要寫檔或跑測試。\n"
         f"今天日期：{today_str}\n"
+        f"{date_check_rule}"
         f"{structure_instruction}"
-        "若【網路參考資料】中有列出附帶內文摘錄的資料，請只依據有內文摘錄的項目整理重點並標明日期；"
+        f"{kb_priority_instruction}"
+        f"{news_date_rule}"
+        f"{web_ref_rule}"
         "切勿自行捏造未出現在參考資料中的事件、數字或發布消息。\n\n"
         f"【問題類型】{q_type}\n"
         f"【用戶為什麼問】{why}\n"
         f"【用戶可能想知道】{wants}\n"
         f"【前置思考摘要】{think_summary}\n"
         f"【近期對話】\n{history_text}\n"
-        f"{rag_hint}"
-        f"{web_hint}\n"
+        f"{web_hint}"
+        f"{news_block}"
+        f"{rag_hint}\n"
         f"使用者：{self.user_text}\n"
         "助手："
     )
     raw = self.agent.call_llm(prompt)
-    if not raw or raw.startswith("LLM 呼叫失敗:"):
+    llm_failed = not raw or raw.startswith("LLM 呼叫失敗:")
+    if news_cards:
+      # 逐條新聞（日期、標題、導言、數字、來源）全部由程式列出；模型只寫整體觀察。
+      # 模型失敗時仍可回逐條內容，不會讓使用者空手而回。
+      overview = "" if llm_failed else tidy_overview(raw)
+      parts = [
+          news_answer_prefix(news_cards, date.today()) + "找到這幾則相關新聞：\n",
+          render_news_items(news_cards),
+      ]
+      if overview:
+        parts.append("\n整體來看：" + overview)
+      return "\n".join(parts) + render_sources(news_cards)
+    if llm_failed:
       return "剛剛模型回應有點狀況，可以再問我一次嗎？"
-    return raw.strip()
+    answer = raw.strip()
+    return answer
 
   def run(self):
     try:
@@ -299,7 +502,7 @@ class ChatDialog(QDialog):
 
     input_row = QHBoxLayout()
     self.input_box = QLineEdit(self)
-    self.input_box.setPlaceholderText("跟我聊聊天、問問題，或叫我寫程式...")
+    self.input_box.setPlaceholderText("跟我聊聊天、問問題，或叫我幫你寫程式...")
     self.input_box.setStyleSheet("padding: 6px; font-size: 13px;")
     self.input_box.returnPressed.connect(self._emit_message)
 
@@ -346,6 +549,16 @@ class DesktopPet(QWidget):
     super().__init__()
     self.agent = CodeAgent(knowledge_dir="knowledge", cache_dir=".agent_memory")
     self.chat_history: list[tuple[str, str]] = []
+    self.last_proactive_notify_at: datetime | None = None
+    self.proactive_cooldown = timedelta(minutes=180)
+    self.cache_max_age_days = 7
+    self.startup_idle_seconds = 5 * 60
+
+    self.classify_ctrl = ProactiveClassifyController(
+        call_llm=self.agent.call_llm,
+        max_age_days=self.cache_max_age_days,
+    )
+
     self.chat_dialog = ChatDialog(self)
     self.chat_dialog.send_requested.connect(self.handle_user_message)
     self.chat_dialog.append_message(
@@ -357,6 +570,7 @@ class DesktopPet(QWidget):
     self.drag_offset = QPoint()
     self.worker = None
     self.initUI()
+    self._init_proactive_timer()
 
   def initUI(self):
     self.setWindowFlags(
@@ -399,6 +613,61 @@ class DesktopPet(QWidget):
       self.label.setText("🤖")
       self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
+  def _init_proactive_timer(self):
+    # 每 10 秒檢查一次 3 分鐘確認是否逾時（不卡 UI）
+    self.timeout_timer = QTimer(self)
+    self.timeout_timer.setInterval(10 * 1000)
+    self.timeout_timer.timeout.connect(self._check_classify_timeout)
+    self.timeout_timer.start()
+
+    # 每 60 分鐘巡檢一次，但開機先待機一段時間不立刻執行
+    self.proactive_timer = QTimer(self)
+    self.proactive_timer.setInterval(60 * 60 * 1000)
+    self.proactive_timer.timeout.connect(
+        lambda: self.start_classify_batch(
+            trigger_source="定時巡檢", manual_request=False
+        )
+    )
+    QTimer.singleShot(
+        self.startup_idle_seconds * 1000, self._start_periodic_classify_timer
+    )
+
+  def _start_periodic_classify_timer(self):
+    self.start_classify_batch(
+        trigger_source="待機後巡檢", manual_request=False
+    )
+    self.proactive_timer.start()
+
+  def _apply_classify_outcome(self, outcome: dict | None):
+    if not outcome:
+      return
+    kind = outcome.get("kind")
+    msg = outcome.get("message")
+    if msg:
+      self.open_chat_dialog()
+      self.on_assistant_reply(msg)
+
+    if kind == "ASK_USER":
+      self.speech_label.setText("請確認資料分類")
+    elif kind == "FINISHED":
+      self.speech_label.setText("分類整理完成")
+    elif kind == "NO_NEW_MANUAL":
+      self.speech_label.setText("無新資料待分")
+
+  def _check_classify_timeout(self):
+    outcome = self.classify_ctrl.check_timeout()
+    if outcome and outcome.get("message"):
+      self.on_assistant_reply(outcome["message"])
+      self.speech_label.setText("逾時已自動分完")
+
+  def start_classify_batch(
+      self, trigger_source: str = "手動整理", manual_request: bool = False
+  ):
+    outcome = self.classify_ctrl.trigger_batch(
+        trigger_source=trigger_source, manual_request=manual_request
+    )
+    self._apply_classify_outcome(outcome)
+
   def open_chat_dialog(self):
     self.chat_dialog.show()
     self.chat_dialog.raise_()
@@ -408,6 +677,24 @@ class DesktopPet(QWidget):
     msg = text.strip()
     if not msg:
       return
+
+    if self.classify_ctrl.is_waiting_user():
+      self.open_chat_dialog()
+      self.chat_history.append(("user", msg))
+      self.chat_dialog.append_message("你", msg)
+      outcome = self.classify_ctrl.handle_user_reply(msg)
+      self._apply_classify_outcome(outcome)
+      return
+
+    if is_manual_classify_command(msg):
+      self.open_chat_dialog()
+      self.chat_history.append(("user", msg))
+      self.chat_dialog.append_message("你", msg)
+      self.start_classify_batch(
+          trigger_source="對話指令觸發", manual_request=True
+      )
+      return
+
     if self.worker and self.worker.isRunning():
       self.speech_label.setText("處理中，請稍候...")
       return
@@ -475,6 +762,7 @@ class DesktopPet(QWidget):
 
     action_chat = menu.addAction("💬 開啟聊天對話框...")
     action_agent_cmd = menu.addAction("🪄 快速輸入單行指令...")
+    action_maintain = menu.addAction("🧹 立即清理與分類網路資料")
     menu.addSeparator()
     action_quit = menu.addAction("❌ 關閉桌寵")
 
@@ -488,6 +776,8 @@ class DesktopPet(QWidget):
       )
       if ok and text.strip():
         self.handle_user_message(text.strip())
+    elif chosen == action_maintain:
+      self.start_classify_batch(trigger_source="手動整理", manual_request=True)
     elif chosen == action_quit:
       QApplication.quit()
 

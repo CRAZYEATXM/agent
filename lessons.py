@@ -3,6 +3,15 @@ import os
 import re
 
 
+RETIRE_AFTER = 3   # 被用了這麼多次都沒幫上忙的經驗，自動淘汰
+
+
+def real_error_type(text: str) -> str | None:
+  """管線驗證結果裡「真的例外」的類型（error X: / raised X:）；答案不對、沒有例外就回傳 None"""
+  m = re.search(r"\b(?:error|raised)\s+([A-Z]\w*(?:Error|Exception|Exit|Interrupt))\b", text)
+  return m.group(1) if m else None
+
+
 class LessonStore:
 
   def __init__(self, cache_dir: str = ".agent_memory"):
@@ -180,7 +189,22 @@ class LessonStore:
         "pitfall": pitfall,
         "solution": solution,
         "verified": True,
+        "uses": 0,
+        "wins": 0,
     })
+    self.save()
+
+  def mark_used(self, lesson: dict) -> None:
+    """這條經驗被放進提示詞一次"""
+    lesson["uses"] = lesson.get("uses", 0) + 1
+    if lesson["uses"] >= RETIRE_AFTER and not lesson.get("wins"):
+      lesson["retired"] = True
+    self.save()
+
+  def mark_win(self, lesson: dict) -> None:
+    """用了這條經驗之後，真的修好了"""
+    lesson["wins"] = lesson.get("wins", 0) + 1
+    lesson.pop("retired", None)
     self.save()
 
   def find_for_error(
@@ -200,7 +224,7 @@ class LessonStore:
 
     scored = []
     for item in self.lessons:
-      if not item.get("verified"):
+      if not item.get("verified") or item.get("retired"):
         continue
       solution = str(item.get("solution", "")).strip()
       if not solution:
@@ -240,3 +264,34 @@ class LessonStore:
         scored.append((score, item))
     scored.sort(key=lambda x: x[0], reverse=True)
     return [item for _, item in scored[:limit]]
+
+# ───────────────────────── 你寫的經驗 ─────────────────────────
+USER_LESSONS_FILE = "my_lessons.txt"
+
+
+def load_user_lessons(path: str = USER_LESSONS_FILE) -> list[tuple[list[str], str]]:
+  """讀你寫的經驗。每行一條：「關鍵字1, 關鍵字2 | 經驗內容」；關鍵字寫 * 代表每個題目都套用；# 開頭是註解。
+  每次呼叫都重新讀檔，所以 agent 跑到一半你改了檔案，下一個步驟就會用到新內容"""
+  if not os.path.exists(path):
+    return []
+  out = []
+  try:
+    with open(path, encoding="utf-8") as f:
+      for line in f:
+        line = line.strip()
+        if not line or line.startswith("#") or "|" not in line:
+          continue
+        keys, text = line.split("|", 1)
+        keys = [k.strip().lower() for k in re.split(r"[,，、]", keys) if k.strip()]
+        if keys and text.strip():
+          out.append((keys, text.strip()))
+  except OSError:
+    return []
+  return out
+
+
+def user_lessons_for(text: str, path: str = USER_LESSONS_FILE, limit: int = 8) -> list[str]:
+  """和這段文字（題目、元件名稱、規則）有關的經驗"""
+  low = text.lower()
+  hits = [t for keys, t in load_user_lessons(path) if "*" in keys or any(k in low for k in keys)]
+  return list(dict.fromkeys(hits))[:limit]

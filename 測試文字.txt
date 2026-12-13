@@ -17,4 +17,12 @@
 
 
 
-寫一個 task_queue.py 實作依優先順序取出任務標記完成/失敗與重試次數上限並寫單元測試驗證通過
+寫一個 task_queue.py 實作依優先順序取出任務標記完成/失敗與重試次數上限並寫單元測試驗證通過\
+
+寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試
+
+
+stack:把 TASK_TEXT 改成「寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試」
+bank:「寫 bank 模組:BankAccount 類別,有 deposit、withdraw、balance;餘額不足丟 ValueError,存提金額必須大於 0,並寫測試」
+
+寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試

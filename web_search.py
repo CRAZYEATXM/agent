@@ -44,9 +44,56 @@ def _clean_text(raw: str) -> str:
   return re.sub(r"\s+", " ", text).strip()
 
 
+def _trim_to_limit(text: str, max_chars: int) -> str:
+  """盡量在句尾或標點處截斷，避免在字詞中間硬切"""
+  cleaned = (text or "").strip()
+  if max_chars <= 0 or len(cleaned) <= max_chars:
+    return cleaned
+
+  window = cleaned[:max_chars]
+  for punct in ("。", "！", "？", "；", ".", "!", "?", ";"):
+    idx = window.rfind(punct)
+    if idx >= int(max_chars * 0.65):
+      return window[: idx + 1].strip()
+
+  for sep in ("，", "、", ",", " "):
+    idx = window.rfind(sep)
+    if idx >= int(max_chars * 0.75):
+      return window[:idx].strip() + "..."
+
+  return window.rstrip() + "..."
+
+
 def _is_blocked_page_text(text: str) -> bool:
   low = (text or "").lower()
   return any(marker.lower() in low for marker in BLOCK_MARKERS)
+
+
+def _build_search_queries(user_text: str) -> list[str]:
+  """將口語或泛稱問法轉為較利於 RSS 檢索的查詢清單（依序嘗試，最多 3 組）"""
+  raw = (user_text or "").strip()
+  if not raw:
+    return []
+
+  cleaned = re.sub(
+      r"(今天|今日|最近|近期|目前|現在|有什麼|有哪些|幫我查|查一下|科技大事|大事|快訊|最新動態|動態|新聞)",
+      " ",
+      raw,
+  )
+  cleaned = re.sub(r"\s+", " ", cleaned).strip()
+
+  queries: list[str] = [raw]
+  if cleaned and cleaned != raw:
+    topic_q = f"{cleaned} 新聞"
+    if topic_q not in queries:
+      queries.append(topic_q)
+
+  if any(k in raw for k in ("科技", "AI", "晶片", "半導體", "模型")):
+    for fallback_q in ("科技 新聞", "AI 科技 新聞"):
+      if fallback_q not in queries:
+        queries.append(fallback_q)
+
+  return queries[:3]
 
 
 def _parse_pub_date(pub_raw: str) -> tuple[str, int | None]:
@@ -64,6 +111,19 @@ def _parse_pub_date(pub_raw: str) -> tuple[str, int | None]:
     return "", None
 
 
+def _pub_timestamp(pub_raw: str) -> float | None:
+  """RSS pubDate 轉成時間戳（用來由新到舊排序）；解析不了回傳 None"""
+  if not pub_raw:
+    return None
+  try:
+    dt = parsedate_to_datetime(pub_raw)
+    if dt.tzinfo is None:
+      dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+  except Exception:
+    return None
+
+
 def _is_google_news_url(url: str) -> bool:
   if not url:
     return False
@@ -77,14 +137,12 @@ def _extract_target_url_from_html(html_str: str, base_url: str) -> str:
     return ""
   soup = BeautifulSoup(html_str, "html.parser")
 
-  # 1. canonical link
   canon = soup.find("link", rel=lambda v: v and "canonical" in v)
   if canon and canon.get("href"):
     href = urljoin(base_url, canon["href"].strip())
     if href.startswith("http") and not _is_google_news_url(href):
       return href
 
-  # 2. meta refresh
   meta_ref = soup.find(
       "meta", attrs={"http-equiv": re.compile(r"refresh", re.I)}
   )
@@ -95,7 +153,6 @@ def _extract_target_url_from_html(html_str: str, base_url: str) -> str:
       if href.startswith("http") and not _is_google_news_url(href):
         return href
 
-  # 3. 頁面內第一個非 Google 的外部 http(s) 連結
   for a_tag in soup.find_all("a", href=True):
     href = urljoin(base_url, a_tag["href"].strip())
     if href.startswith("http") and not _is_google_news_url(href):
@@ -130,7 +187,9 @@ def _resolve_real_url_requests(url: str) -> str:
     return url
 
 
-def _extract_text_from_html(html_str: str, url: str, max_chars: int = 420) -> str:
+def _extract_text_from_html(
+    html_str: str, url: str, max_chars: int = 1200
+) -> str:
   """從 HTML 抽出主文（優先 trafilatura，沒裝則退回 BeautifulSoup），並過濾驗證頁"""
   if not html_str:
     return ""
@@ -145,9 +204,7 @@ def _extract_text_from_html(html_str: str, url: str, max_chars: int = 420) -> st
     )
     cleaned = _clean_text(extracted or "")
     if len(cleaned) >= 35 and not _is_blocked_page_text(cleaned):
-      return cleaned[:max_chars].rstrip() + (
-          "..." if len(cleaned) > max_chars else ""
-      )
+      return _trim_to_limit(cleaned, max_chars)
 
   soup = BeautifulSoup(html_str, "html.parser")
   for tag in soup([
@@ -167,10 +224,28 @@ def _extract_text_from_html(html_str: str, url: str, max_chars: int = 420) -> st
       _clean_text(p.get_text()) for p in container.find_all(["p", "h2", "h3"])
   ]
   meaningful = [p for p in paragraphs if len(p) > 15]
-  text = " ".join(meaningful[:6])
+  text = " ".join(meaningful[:12])
   if len(text) < 30 or _is_blocked_page_text(text):
     return ""
-  return text[:max_chars].rstrip() + ("..." if len(text) > max_chars else "")
+  return _trim_to_limit(text, max_chars)
+
+
+# 個股即時行情稿（股價、盤中、代號）：問「科技大事」這類泛問題時不是想看的內容
+_MARKET_NOISE_TITLE_RE = re.compile(
+    r"\(\d{4}\)|\d{4,6}\.(?:SH|SZ|HK)|股價|盤中|收盤|跌停|漲停|成交量|籌碼|【即時新聞】"
+    r"|野村|高盛|大摩|小摩|瑞銀|目標價|評等|外資"
+)
+_TECH_QUERY_RE = re.compile(r"科技|AI|人工智慧|晶片|半導體|技術")
+_FINANCE_QUERY_RE = re.compile(r"股|財經|大盤|投資|行情|基金|ETF|匯率|殖利率")
+
+
+def _demote_market_noise(items: list[dict], query: str) -> list[dict]:
+  """科技類泛問題：把個股行情稿排到後面（不刪除，只是不佔前幾篇抓內文的名額）"""
+  if not (_TECH_QUERY_RE.search(query) and not _FINANCE_QUERY_RE.search(query)):
+    return items
+  good = [it for it in items if not _MARKET_NOISE_TITLE_RE.search(it.get("title", ""))]
+  noisy = [it for it in items if _MARKET_NOISE_TITLE_RE.search(it.get("title", ""))]
+  return good + noisy
 
 
 def _search_google_rss(
@@ -188,11 +263,16 @@ def _search_google_rss(
   except Exception:
     return []
 
+  # RSS 的順序不等於時間順序，而後面只會抓前幾篇的內文。
+  # 所以先依 RSS 原順序收一個較大的候選池，再依發布時間由新到舊排序後取前 max_results 篇，
+  # 避免「今日／最新」問題因為舊文章排在前面而抓不到今天的新聞。
+  pool_size = max_results * 3
   items_out = []
   for item in root.findall("./channel/item"):
-    if len(items_out) >= max_results:
+    if len(items_out) >= pool_size:
       break
-    pub_str, age_days = _parse_pub_date(item.findtext("pubDate") or "")
+    pub_raw = item.findtext("pubDate") or ""
+    pub_str, age_days = _parse_pub_date(pub_raw)
     if age_days is not None and age_days > max_age_days:
       continue
 
@@ -210,11 +290,16 @@ def _search_google_rss(
           "real_url": link,
           "snippet": desc,
           "has_body": False,
+          "ts": _pub_timestamp(pub_raw),
       })
-  return items_out
+
+  # 穩定排序：同一時間點維持 RSS 原順序；沒有發布時間的排最後
+  items_out.sort(key=lambda it: (it["ts"] is None, -(it["ts"] or 0)))
+  items_out = _demote_market_noise(items_out, query)
+  return items_out[:max_results]
 
 
-def _scrape_page_with_requests(item: dict, max_chars: int = 420) -> str:
+def _scrape_page_with_requests(item: dict, max_chars: int = 1200) -> str:
   """第一線先轉正網址，再用 requests 抓靜態 HTML 並抽內文"""
   raw_url = item.get("url") or ""
   real_url = _resolve_real_url_requests(raw_url)
@@ -240,12 +325,12 @@ def _scrape_page_with_requests(item: dict, max_chars: int = 420) -> str:
 
 
 def _resolve_and_scrape_with_playwright(
-    items: list[dict], max_chars: int = 420, timeout_ms: int = 12000
+    items: list[dict], max_chars: int = 1200, timeout_ms: int = 12000
 ) -> dict[str, str]:
   """
   用 Playwright 打開仍未轉正或抓不到內文的連結：
-  1. 等跳轉與 JS 渲染完成，把轉正後的網址寫回 item["real_url"]
-  2. 直接從渲染後的 HTML 抽內文
+1. 等跳轉與 JS 渲染完成，把轉正後的網址寫回 item["real_url"]
+2. 直接從渲染後的 HTML 抽內文
   """
   if not HAS_PLAYWRIGHT or not items:
     return {}
@@ -274,7 +359,6 @@ def _resolve_and_scrape_with_playwright(
           final_url = page.url or target
           html_str = page.content()
 
-          # 若還在 Google News 頁面上，再試著從 DOM 抓外部新聞連結並跟過去一次
           if _is_google_news_url(final_url):
             alt_url = _extract_target_url_from_html(html_str, final_url)
             if alt_url and alt_url != final_url:
@@ -305,38 +389,27 @@ def _resolve_and_scrape_with_playwright(
   return results
 
 
-def search_web_snippets(
-    query: str,
+def _fetch_valid_lines_for_query(
+    q: str,
     max_results: int = 5,
-    max_chars: int = 1800,
     scrape_top_n: int = 3,
     max_pw_scrape: int = 3,
-) -> str:
-  """
-  動態搜尋入口（只保留成功抓到正文的項目）：
-  1. 用 Google News RSS 抓近期新聞候選
-  2. 先用 requests 轉正網址並抓前幾筆內文
-  3. 仍未轉正或抓不到內文的候選，交由 Playwright 轉正並抓渲染後內文
-  4. 僅輸出成功抓到正文的項目
-  """
-  q = (query or "").strip()
-  if not q:
-    return ""
-
+    article_max_chars: int = 1200,
+) -> list[str]:
+  """針對單一查詢詞抓 RSS 並抽正文，只回傳有成功抽到正文的項目"""
   candidates = _search_google_rss(q, max_results=max_results, max_age_days=7)
   if not candidates:
-    return ""
+    return []
 
   scraped_count = 0
   pw_targets: list[dict] = []
 
-  # 1. 第一線先用 requests 嘗試轉正網址並抓內文
   for item in candidates:
     if scraped_count >= scrape_top_n:
       break
     if not item.get("url"):
       continue
-    extra = _scrape_page_with_requests(item, max_chars=420)
+    extra = _scrape_page_with_requests(item, max_chars=article_max_chars)
     if extra:
       item["snippet"] = f"內文摘錄：{extra}"
       item["has_body"] = True
@@ -344,7 +417,6 @@ def search_web_snippets(
     else:
       pw_targets.append(item)
 
-  # 2. 優先把「網址還沒轉正（仍在 Google News）」的放前面，再用 Playwright 轉正＋抓內文
   pw_targets.sort(
       key=lambda it: 0 if _is_google_news_url(it.get("real_url", "")) else 1
   )
@@ -354,7 +426,7 @@ def search_web_snippets(
   if pw_limit > 0 and HAS_PLAYWRIGHT:
     selected = pw_targets[:pw_limit]
     pw_results = _resolve_and_scrape_with_playwright(
-        selected, max_chars=420, timeout_ms=12000
+        selected, max_chars=article_max_chars, timeout_ms=12000
     )
     for item in selected:
       key = item.get("url") or item.get("real_url") or ""
@@ -364,20 +436,54 @@ def search_web_snippets(
         item["has_body"] = True
         scraped_count += 1
 
-  # 3. 只保留真正有抓到正文的條目，純標題／沒抓到正文的直接略過
   lines = []
   for item in candidates:
     if not item.get("has_body"):
       continue
     date_tag = f"[{item['date']}] " if item.get("date") else ""
     title = item.get("title") or "(無標題)"
-    body = (item.get("snippet") or "")[:450]
-    lines.append(f"- {date_tag}{title}：{body}")
+    real_url = item.get("real_url") or ""
+    url_tag = (
+        f"（來源網址：{real_url}）"
+        if real_url.startswith("http") and not _is_google_news_url(real_url)
+        else ""
+    )
+    body = item.get("snippet") or ""
+    lines.append(f"- {date_tag}{title}{url_tag}：{body}")
+  return lines
+
+
+def search_web_snippets(
+    query: str,
+    max_results: int = 5,
+    max_chars: int = 4000,
+    scrape_top_n: int = 3,
+    max_pw_scrape: int = 3,
+    article_max_chars: int = 1200,
+) -> str:
+  """
+  動態搜尋入口（含泛稱查詢自動重試，且只保留成功抓到正文的項目）
+  """
+  queries = _build_search_queries(query)
+  if not queries:
+    return ""
+
+  lines: list[str] = []
+  for q in queries:
+    lines = _fetch_valid_lines_for_query(
+        q,
+        max_results=max_results,
+        scrape_top_n=scrape_top_n,
+        max_pw_scrape=max_pw_scrape,
+        article_max_chars=article_max_chars,
+    )
+    if lines:
+      break
 
   if not lines:
     return ""
 
   combined = "\n".join(lines)
   if len(combined) > max_chars:
-    combined = combined[:max_chars].rstrip() + "...（已截斷）"
+    combined = _trim_to_limit(combined, max_chars)
   return combined
