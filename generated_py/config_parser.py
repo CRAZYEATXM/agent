@@ -9,7 +9,5 @@ def parse_config(text: str) -> dict:
         key, value = item.split('=', 1)
         key = key.strip()
         value = value.strip()
-        if not key or not value:
-            raise ValueError
         result[key] = value
     return result

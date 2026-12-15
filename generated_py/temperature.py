@@ -5,6 +5,6 @@ def c_to_f(c):
 
 
 def f_to_c(f):
-    if f < -459.67:
+    if f <= -459.67:
         raise ValueError
     return (f - 32) * 5 / 9

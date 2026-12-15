@@ -22,6 +22,8 @@ from datetime import datetime
 REPEATS = 3          # 舊題（會依它們的失敗來改程式）每題跑幾次
 HOLDOUT_REPEATS = 3  # 新題（只看不改）每題跑幾次；趕時間可以改成 1
 RUN = "all"          # "all" 全部、"train" 只跑舊題、"holdout" 只跑新題、"bench" 只跑新基準
+ONLY = ["temperature", "inventory"]           # 快篩用：例如 ["shop"] 或 ["shop", "library"]，只跑這些題（不管 RUN）；空的 [] 就照 RUN
+ONLY_REPEATS = 5     # ONLY 有填時，每題跑幾次
 # 解法庫："store" 只存不用（量基準，順便把庫存起來）；"use" 存也用，但不參考同一題自己存的解法
 # （避免拿自己的答案抄自己）；"off" 完全不碰解法庫
 LIBRARY = "store"
@@ -417,7 +419,14 @@ def classify(passed: bool, checks: list) -> str:
     return "pass" if passed else "own_tests_wrong"
 
 
-def selected_tasks(run: str = RUN) -> list[dict]:
+def selected_tasks(run: str = RUN, only: list = None) -> list[dict]:
+    only = ONLY if only is None else only
+    if only:
+        pool = TASKS + HOLDOUT_TASKS + BENCH_TASKS
+        unknown = [m for m in only if m not in {t["module"] for t in pool}]
+        if unknown:
+            print(f"⚠ ONLY 裡找不到這些題目：{unknown}（可用的有：{[t['module'] for t in pool]}）")
+        return [t for t in pool if t["module"] in only]
     return ((TASKS if run in ("all", "train") else []) + (HOLDOUT_TASKS if run in ("all", "holdout") else [])
             + (BENCH_TASKS if run in ("all", "bench") else []))
 
@@ -438,8 +447,9 @@ def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, 
             lib.use = LIBRARY == "use"
             lib.exclude_same_module = True
 
-    report: list[str] = [f"批次執行：{datetime.now():%Y-%m-%d %H:%M}，舊題每題 {repeats} 次、新題每題 {holdout_repeats} 次，"
-                         f"解法庫 {LIBRARY}（開始時可用 {len(lib.active()) if lib is not None and LIBRARY != 'off' else 0} 條）", ""]
+    report: list[str] = [f"批次執行：{datetime.now():%Y-%m-%d %H:%M}，"
+                         + (f"快篩 ONLY={ONLY} 每題 {ONLY_REPEATS} 次，" if ONLY else f"舊題每題 {repeats} 次、新題每題 {holdout_repeats} 次，")
+                         + f"解法庫 {LIBRARY}（開始時可用 {len(lib.active()) if lib is not None and LIBRARY != 'off' else 0} 條）", ""]
     full_log: list[str] = []
     totals: dict[str, int] = {}
     per_task: dict[str, list[str]] = {}
@@ -448,7 +458,7 @@ def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, 
     holdout_names = {t["module"] for t in tasks if t.get("holdout") and not t.get("bench")}
     bench_names = {t["module"] for t in tasks if t.get("bench")}
     for t in tasks:
-        n_rep = holdout_repeats if t.get("holdout") else repeats
+        n_rep = ONLY_REPEATS if ONLY else holdout_repeats if t.get("holdout") else repeats
         for k in range(1, n_rep + 1):
             tag = f"{'【新基準】' if t.get('bench') else '【新題】' if t.get('holdout') else ''}{t['module']} 第 {k}/{n_rep} 次"
             print(f"\n{'=' * 20} {tag} {'=' * 20}")

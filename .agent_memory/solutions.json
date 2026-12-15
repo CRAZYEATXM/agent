@@ -43,8 +43,8 @@
    ]
   ],
   "context": "",
-  "wins": 22,
-  "losses": 3,
+  "wins": 36,
+  "losses": 7,
   "retired": false,
   "created": "2026-12-11 22:02"
  },
@@ -112,117 +112,10 @@
    ]
   ],
   "context": "",
-  "wins": 24,
-  "losses": 5,
+  "wins": 37,
+  "losses": 9,
   "retired": false,
   "created": "2026-12-11 22:02"
- },
- {
-  "id": "stack.Stack.1796997845050",
-  "module": "stack",
-  "task": "寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試",
-  "name": "Stack",
-  "signature": "class Stack",
-  "doc": "__init__: 初始化一個空的堆疊；__init__: self.items 是一個空清單；push: 將 item 加入堆疊的頂端；pop: 從堆疊的頂端移除並回傳一個 item；pop: 如果堆疊為空，則丟出 IndexError；peek: 回傳堆疊頂端的 item，但不移除它；peek: 如果堆疊為空，則丟出 IndexError；is_empty: 回傳堆疊是否為空；size: 回傳堆疊中 item 的數量",
-  "rules": [
-   "__init__: 初始化一個空的堆疊",
-   "__init__: self.items 是一個空清單",
-   "push: 將 item 加入堆疊的頂端",
-   "pop: 從堆疊的頂端移除並回傳一個 item",
-   "pop: 如果堆疊為空，則丟出 IndexError",
-   "peek: 回傳堆疊頂端的 item，但不移除它",
-   "peek: 如果堆疊為空，則丟出 IndexError",
-   "is_empty: 回傳堆疊是否為空",
-   "size: 回傳堆疊中 item 的數量"
-  ],
-  "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if self.is_empty():\n            raise IndexError(\"pop from empty stack\")\n        return self.items.pop()\n\n    def peek(self):\n        if self.is_empty():\n            raise IndexError(\"peek from empty stack\")\n        return self.items[-1]\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def size(self):\n        return len(self.items)\n",
-  "examples": [
-   [
-    "s = Stack()\ns.is_empty()",
-    "True"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.items",
-    "[1]"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.push(3)\ns.items",
-    "[1, 2, 3]"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.pop()",
-    "1"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.pop()\ns.is_empty()",
-    "True"
-   ],
-   [
-    "s = Stack()\ns.pop()",
-    "raises IndexError"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.peek()",
-    "1"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.peek()\ns.items",
-    "[1]"
-   ],
-   [
-    "s = Stack()\ns.peek()",
-    "raises IndexError"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.push(3)\ns.size()",
-    "3"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.pop()\ns.peek()",
-    "1"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.pop()\ns.pop()\ns.is_empty()",
-    "True"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.push(3)\ns.pop()\ns.pop()\ns.pop()\ns.pop()",
-    "raises IndexError"
-   ],
-   [
-    "s = Stack()\ns.push(1)\ns.push(2)\ns.push(3)\ns.size()\ns.pop()\ns.pop()\ns.pop()\ns.size()",
-    "0"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.push('b')\ns.push('c')\ns.items",
-    "['a', 'b', 'c']"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.pop()\ns.items",
-    "[]"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.peek()\ns.items",
-    "['a']"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.size()",
-    "1"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.push('b')\ns.pop()\ns.peek()",
-    "'a'"
-   ],
-   [
-    "s = Stack()\ns.push('a')\ns.push('b')\ns.pop()\ns.pop()\ns.is_empty()",
-    "True"
-   ]
-  ],
-  "context": "",
-  "wins": 2,
-  "losses": 0,
-  "retired": false,
-  "created": "2026-12-11 22:04"
  },
  {
   "id": "shop.Item.1796998182647",
@@ -257,8 +150,8 @@
    ]
   ],
   "context": "",
-  "wins": 25,
-  "losses": 5,
+  "wins": 33,
+  "losses": 9,
   "retired": false,
   "created": "2026-12-11 22:09"
  },
@@ -311,8 +204,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError(\"Name must be a non-empty string\")\n        if not (isinstance(price, int) or isinstance(price, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False",
-  "wins": 19,
-  "losses": 1,
+  "wins": 29,
+  "losses": 2,
   "retired": false,
   "created": "2026-12-11 22:09"
  },
@@ -385,8 +278,8 @@
    ]
   ],
   "context": "",
-  "wins": 23,
-  "losses": 4,
+  "wins": 31,
+  "losses": 8,
   "retired": false,
   "created": "2026-12-11 22:11"
  },
@@ -447,8 +340,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False",
-  "wins": 19,
-  "losses": 1,
+  "wins": 29,
+  "losses": 2,
   "retired": false,
   "created": "2026-12-11 22:11"
  },
@@ -832,7 +725,7 @@
    ]
   ],
   "context": "",
-  "wins": 10,
+  "wins": 17,
   "losses": 1,
   "retired": false,
   "created": "2026-12-11 22:18"
@@ -929,7 +822,7 @@
    ]
   ],
   "context": "",
-  "wins": 18,
+  "wins": 26,
   "losses": 0,
   "retired": false,
   "created": "2026-12-11 22:19"
@@ -994,7 +887,7 @@
    ]
   ],
   "context": "",
-  "wins": 16,
+  "wins": 24,
   "losses": 0,
   "retired": false,
   "created": "2026-12-11 22:22"
@@ -1074,8 +967,8 @@
    ]
   ],
   "context": "",
-  "wins": 7,
-  "losses": 4,
+  "wins": 9,
+  "losses": 7,
   "retired": false,
   "created": "2026-12-11 22:23"
  },
@@ -1269,8 +1162,8 @@
    ]
   ],
   "context": "",
-  "wins": 19,
-  "losses": 10,
+  "wins": 29,
+  "losses": 12,
   "retired": false,
   "created": "2026-12-11 22:32"
  },
@@ -1414,8 +1307,8 @@
    ]
   ],
   "context": "",
-  "wins": 23,
-  "losses": 2,
+  "wins": 37,
+  "losses": 6,
   "retired": false,
   "created": "2026-12-11 22:50"
  },
@@ -1467,8 +1360,8 @@
    ]
   ],
   "context": "",
-  "wins": 27,
-  "losses": 2,
+  "wins": 42,
+  "losses": 4,
   "retired": false,
   "created": "2026-12-11 22:50"
  },
@@ -1529,8 +1422,8 @@
    ]
   ],
   "context": "",
-  "wins": 23,
-  "losses": 4,
+  "wins": 31,
+  "losses": 8,
   "retired": false,
   "created": "2026-12-11 22:56"
  },
@@ -1574,8 +1467,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
-  "wins": 23,
-  "losses": 3,
+  "wins": 40,
+  "losses": 5,
   "retired": false,
   "created": "2026-12-11 22:58"
  },
@@ -1739,8 +1632,8 @@
   ],
   "context": "",
   "wins": 15,
-  "losses": 15,
-  "retired": false,
+  "losses": 17,
+  "retired": true,
   "created": "2026-12-11 23:18"
  },
  {
@@ -1781,8 +1674,8 @@
   ],
   "context": "",
   "wins": 15,
-  "losses": 15,
-  "retired": false,
+  "losses": 17,
+  "retired": true,
   "created": "2026-12-11 23:19"
  },
  {
@@ -1855,8 +1748,8 @@
    ]
   ],
   "context": "",
-  "wins": 18,
-  "losses": 10,
+  "wins": 28,
+  "losses": 12,
   "retired": false,
   "created": "2026-12-11 23:22"
  },
@@ -1983,8 +1876,8 @@
    ]
   ],
   "context": "",
-  "wins": 18,
-  "losses": 10,
+  "wins": 28,
+  "losses": 12,
   "retired": false,
   "created": "2026-12-11 23:23"
  },
@@ -2032,8 +1925,8 @@
    ]
   ],
   "context": "",
-  "wins": 24,
-  "losses": 5,
+  "wins": 37,
+  "losses": 9,
   "retired": false,
   "created": "2026-12-11 23:41"
  },
@@ -2142,7 +2035,7 @@
    ]
   ],
   "context": "",
-  "wins": 2,
+  "wins": 9,
   "losses": 0,
   "retired": false,
   "created": "2026-12-11 23:46"
@@ -2278,7 +2171,7 @@
    ]
   ],
   "context": "",
-  "wins": 16,
+  "wins": 24,
   "losses": 0,
   "retired": false,
   "created": "2026-12-12 00:02"
@@ -2367,8 +2260,8 @@
    ]
   ],
   "context": "",
-  "wins": 7,
-  "losses": 4,
+  "wins": 9,
+  "losses": 7,
   "retired": false,
   "created": "2026-12-12 00:06"
  },
@@ -2805,8 +2698,8 @@
    ]
   ],
   "context": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(priority, int):\n            raise ValueError\n        self.name = name\n        self.priority = priority\n\n    def get_name(self):\n        return self.name\n\n    def get_priority(self):\n        return self.priority",
-  "wins": 21,
-  "losses": 1,
+  "wins": 29,
+  "losses": 3,
   "retired": false,
   "created": "2026-12-12 16:26"
  },
@@ -3052,8 +2945,8 @@
    ]
   ],
   "context": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(priority, int):\n            raise TypeError\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n\n    @priority.setter\n    def priority(self, value):\n        if not isinstance(value, int):\n            raise TypeError\n        self._priority = value",
-  "wins": 20,
-  "losses": 2,
+  "wins": 28,
+  "losses": 4,
   "retired": false,
   "created": "2026-12-12 17:08"
  },
@@ -3146,7 +3039,7 @@
    ]
   ],
   "context": "",
-  "wins": 2,
+  "wins": 9,
   "losses": 0,
   "retired": false,
   "created": "2026-12-12 17:27"
@@ -3258,8 +3151,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise ValueError\n        if not isinstance(price, (int, float)):\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price",
-  "wins": 20,
-  "losses": 0,
+  "wins": 30,
+  "losses": 1,
   "retired": false,
   "created": "2026-12-12 17:29"
  },
@@ -3421,8 +3314,8 @@
    ]
   ],
   "context": "",
-  "wins": 5,
-  "losses": 2,
+  "wins": 11,
+  "losses": 3,
   "retired": false,
   "created": "2026-12-12 18:09"
  },
@@ -3502,50 +3395,6 @@
   "wins": 0,
   "losses": 2,
   "retired": true,
-  "created": "2026-12-12 18:22"
- },
- {
-  "id": "temperature.f_to_c.1797070969071",
-  "module": "temperature",
-  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
-  "name": "f_to_c",
-  "signature": "def f_to_c(f)",
-  "doc": "f_to_c(32) 回傳 0.0；f_to_c(212) 回傳 100.0",
-  "rules": [
-   "f_to_c(32) 回傳 0.0",
-   "f_to_c(212) 回傳 100.0"
-  ],
-  "code": "def f_to_c(f):\n    if f < -459.67:\n        raise ValueError\n    return (f - 32) * 5 / 9\n",
-  "examples": [
-   [
-    "f_to_c(-459.68)",
-    "raises ValueError"
-   ],
-   [
-    "f_to_c(32)",
-    "0.0"
-   ],
-   [
-    "f_to_c(212)",
-    "100.0"
-   ],
-   [
-    "f_to_c(-459.67)",
-    "-273.15"
-   ],
-   [
-    "f_to_c(-459.69)",
-    "raises ValueError"
-   ],
-   [
-    "f_to_c(68)",
-    "20.0"
-   ]
-  ],
-  "context": "",
-  "wins": 2,
-  "losses": 1,
-  "retired": false,
   "created": "2026-12-12 18:22"
  },
  {
@@ -3805,8 +3654,8 @@
    ]
   ],
   "context": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise ValueError(\"Name must be a string\")\n        if not isinstance(priority, int):\n            raise ValueError(\"Priority must be an integer\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n\n    def __eq__(self, other):\n        if not isinstance(other, Task):\n            return False\n        return self._name == other._name and self._priority == other._priority",
-  "wins": 20,
-  "losses": 2,
+  "wins": 28,
+  "losses": 4,
   "retired": false,
   "created": "2026-12-12 18:52"
  },
@@ -3867,8 +3716,8 @@
    ]
   ],
   "context": "",
-  "wins": 23,
-  "losses": 0,
+  "wins": 39,
+  "losses": 2,
   "retired": false,
   "created": "2026-12-12 19:06"
  },
@@ -3920,8 +3769,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
-  "wins": 21,
-  "losses": 3,
+  "wins": 38,
+  "losses": 5,
   "retired": false,
   "created": "2026-12-12 19:14"
  },
@@ -4416,7 +4265,7 @@
    ]
   ],
   "context": "class Book:\n    def __init__(self, title, author):\n        if not title or not author:\n            raise ValueError\n        self.title = title\n        self.author = author\n\n    def get_title(self):\n        return self.title\n\n    def get_author(self):\n        return self.author",
-  "wins": 11,
+  "wins": 16,
   "losses": 0,
   "retired": false,
   "created": "2026-12-12 19:57"
@@ -5202,7 +5051,7 @@
    ]
   ],
   "context": "",
-  "wins": 7,
+  "wins": 14,
   "losses": 0,
   "retired": false,
   "created": "2026-12-13 14:01"
@@ -5972,7 +5821,7 @@
    ]
   ],
   "context": "class Book:\n    def __init__(self, title, author):\n        if not title or not author:\n            raise ValueError\n        self._title = title\n        self._author = author\n\n    def title(self):\n        return self._title\n\n    def author(self):\n        return self._author",
-  "wins": 10,
+  "wins": 15,
   "losses": 0,
   "retired": false,
   "created": "2026-12-13 15:39"
@@ -6098,73 +5947,6 @@
   "losses": 3,
   "retired": true,
   "created": "2026-12-13 16:05"
- },
- {
-  "id": "config_parser.parse_config.1797149946931",
-  "module": "config_parser",
-  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
-  "name": "parse_config",
-  "signature": "def parse_config(text: str) -> dict",
-  "doc": "parse_config('a=1;b=hello') -> {'a': '1', 'b': 'hello'}；parse_config('') -> {}；parse_config('a=1;b=hello;c=') -> {'a': '1', 'b': 'hello', 'c': ''}；parse_config('a=1;b=hello;c') -> ValueError；parse_config('a=1;b=hello;c=d=2') -> ValueError",
-  "rules": [
-   "parse_config('a=1;b=hello') -> {'a': '1', 'b': 'hello'}",
-   "parse_config('') -> {}",
-   "parse_config('a=1;b=hello;c=') -> {'a': '1', 'b': 'hello', 'c': ''}",
-   "parse_config('a=1;b=hello;c') -> ValueError",
-   "parse_config('a=1;b=hello;c=d=2') -> ValueError"
-  ],
-  "code": "def parse_config(text: str) -> dict:\n    result = {}\n    pairs = text.split(';')\n    for pair in pairs:\n        if '=' in pair:\n            key, value = pair.split('=', 1)\n            key = key.strip()\n            value = value.strip()\n            if key and not '=' in value:\n                result[key] = value\n            else:\n                raise ValueError\n        elif pair:\n            raise ValueError\n    return result\n",
-  "examples": [
-   [
-    "result = parse_config('a=1;b=hello')\nresult",
-    "{'a': '1', 'b': 'hello'}"
-   ],
-   [
-    "result = parse_config('')\nresult",
-    "{}"
-   ],
-   [
-    "result = parse_config('a=1;b=hello;c= ')\nresult",
-    "{'a': '1', 'b': 'hello', 'c': ''}"
-   ],
-   [
-    "parse_config('a=1;b=hello;c')",
-    "raises ValueError"
-   ],
-   [
-    "parse_config('a=1;b=hello;c=d=2')",
-    "raises ValueError"
-   ],
-   [
-    "result = parse_config('a=1; b=hello; c=world')\nresult",
-    "{'a': '1', 'b': 'hello', 'c': 'world'}"
-   ],
-   [
-    "result = parse_config('a=1; b=hello; c=; d= ')\nresult",
-    "{'a': '1', 'b': 'hello', 'c': '', 'd': ''}"
-   ],
-   [
-    "parse_config('a=1; b=hello; c=d=2; e=3')",
-    "raises ValueError"
-   ],
-   [
-    "result = parse_config('a=1; b=hello; c=d; e=2')\nresult",
-    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': '2'}"
-   ],
-   [
-    "parse_config('a=1; b=hello; c=d=2; e=3; f=')",
-    "raises ValueError"
-   ],
-   [
-    "parse_config('a=1; b=hello; c=d=2; e=3; f=g=4; h=5=6')",
-    "raises ValueError"
-   ]
-  ],
-  "context": "",
-  "wins": 4,
-  "losses": 3,
-  "retired": false,
-  "created": "2026-12-13 16:19"
  },
  {
   "id": "temperature.c_to_f.1797150057003",
@@ -6437,7 +6219,7 @@
    ]
   ],
   "context": "class Book:\n    def __init__(self, title, author):\n        if not title or not author:\n            raise ValueError\n        self.title = title\n        self.author = author\n\n    def title(self):\n        return self.title\n\n    def author(self):\n        return self.author",
-  "wins": 10,
+  "wins": 15,
   "losses": 0,
   "retired": false,
   "created": "2026-12-13 16:42"
@@ -6837,148 +6619,10 @@
    ]
   ],
   "context": "",
-  "wins": 4,
-  "losses": 0,
-  "retired": false,
-  "created": "2026-12-13 17:14"
- },
- {
-  "id": "bank.BankAccount.1797153293230",
-  "module": "bank",
-  "task": "寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試",
-  "name": "BankAccount",
-  "signature": "class BankAccount(owner, balance=0)",
-  "doc": "__init__: owner (str), balance (float); balance default to 0；deposit: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); if amount greater than balance, raise ValueError；get_balance: return balance (float)",
-  "rules": [
-   "__init__: owner (str), balance (float); balance default to 0",
-   "deposit: amount (float); amount must be greater than 0; if not, raise ValueError",
-   "withdraw: amount (float); amount must be greater than 0; if not, raise ValueError",
-   "withdraw: amount (float); if amount greater than balance, raise ValueError",
-   "get_balance: return balance (float)"
-  ],
-  "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError\n        if amount > self.balance:\n            raise ValueError\n        self.balance -= amount\n\n    def get_balance(self):\n        return self.balance\n",
-  "examples": [
-   [
-    "b = BankAccount('John')\nb.get_balance()",
-    "0"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(-10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(-10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.get_balance()",
-    "100"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.get_balance()\nb.withdraw(110)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(0)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(0)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John', balance=100)\nb.get_balance()\nb.deposit(50)\nb.get_balance()",
-    "150"
-   ]
-  ],
-  "context": "",
-  "wins": 1,
+  "wins": 6,
   "losses": 1,
   "retired": false,
   "created": "2026-12-13 17:14"
- },
- {
-  "id": "bank.BankAccount.1797153361632",
-  "module": "bank",
-  "task": "寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試",
-  "name": "BankAccount",
-  "signature": "class BankAccount(owner, balance=0)",
-  "doc": "__init__: owner (str), balance (float); balance default to 0；deposit: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); if amount greater than balance, raise ValueError；get_balance: return balance (float)",
-  "rules": [
-   "__init__: owner (str), balance (float); balance default to 0",
-   "deposit: amount (float); amount must be greater than 0; if not, raise ValueError",
-   "withdraw: amount (float); amount must be greater than 0; if not, raise ValueError",
-   "withdraw: amount (float); if amount greater than balance, raise ValueError",
-   "get_balance: return balance (float)"
-  ],
-  "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Deposit amount must be greater than 0\")\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Withdrawal amount must be greater than 0\")\n        if amount > self.balance:\n            raise ValueError(\"Insufficient funds\")\n        self.balance -= amount\n\n    def get_balance(self):\n        return self.balance\n",
-  "examples": [
-   [
-    "b = BankAccount('John')\nb.get_balance()",
-    "0"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(-10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(-10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(10)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.get_balance()",
-    "100"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.get_balance()\nb.withdraw(110)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.deposit(0)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(0)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.withdraw(101)",
-    "raises ValueError"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.deposit(50)\nb.get_balance()",
-    "150"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.withdraw(0.01)\nb.get_balance()",
-    "99.99"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.deposit(100)\nb.get_balance()",
-    "200"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.withdraw(100)\nb.get_balance()",
-    "0"
-   ],
-   [
-    "b = BankAccount('John', 100)\nb.get_balance()\nb.deposit(100.5)\nb.get_balance()",
-    "200.5"
-   ]
-  ],
-  "context": "",
-  "wins": 1,
-  "losses": 1,
-  "retired": false,
-  "created": "2026-12-13 17:16"
  },
  {
   "id": "temperature.c_to_f.1797154108118",
@@ -7338,8 +6982,8 @@
   ],
   "context": "",
   "wins": 1,
-  "losses": 2,
-  "retired": false,
+  "losses": 3,
+  "retired": true,
   "created": "2026-12-13 17:53"
  },
  {
@@ -7950,8 +7594,8 @@
   ],
   "context": "",
   "wins": 1,
-  "losses": 2,
-  "retired": false,
+  "losses": 3,
+  "retired": true,
   "created": "2026-12-13 19:07"
  },
  {
@@ -8742,8 +8386,8 @@
    ]
   ],
   "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError\n        if not (isinstance(price, int) or isinstance(price, float)) or price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
-  "wins": 1,
-  "losses": 1,
+  "wins": 17,
+  "losses": 4,
   "retired": false,
   "created": "2026-12-13 20:54"
  },
@@ -8870,8 +8514,8 @@
    ]
   ],
   "context": "",
-  "wins": 0,
-  "losses": 0,
+  "wins": 1,
+  "losses": 1,
   "retired": false,
   "created": "2026-12-13 21:04"
  },
@@ -9097,8 +8741,8 @@
    ]
   ],
   "context": "",
-  "wins": 2,
-  "losses": 1,
+  "wins": 14,
+  "losses": 3,
   "retired": false,
   "created": "2026-12-13 21:09"
  },
@@ -9146,52 +8790,6 @@
   "wins": 0,
   "losses": 3,
   "retired": true,
-  "created": "2026-12-13 21:10"
- },
- {
-  "id": "temperature.f_to_c.1797167428189",
-  "module": "temperature",
-  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
-  "name": "f_to_c",
-  "signature": "def f_to_c(f)",
-  "doc": "f_to_c(-459.67) 會丟 ValueError；f_to_c(-273.15) 會丟 ValueError；f_to_c(32) 回傳 0.0；f_to_c(212) 回傳 100.0",
-  "rules": [
-   "f_to_c(-459.67) 不會丟例外，照一般情況回傳結果（「低於 -459.67」不包含剛好等於 -459.67）",
-   "f_to_c(-273.15) 會丟 ValueError",
-   "f_to_c(32) 回傳 0.0",
-   "f_to_c(212) 回傳 100.0"
-  ],
-  "code": "def f_to_c(f):\n    if f <= -459.67:\n        return True\n    return (f - 32) * 5 / 9\n",
-  "examples": [
-   [
-    "f_to_c(32)",
-    "0.0"
-   ],
-   [
-    "f_to_c(212)",
-    "100.0"
-   ],
-   [
-    "(f_to_c(-459.67), True)[1]",
-    "True"
-   ],
-   [
-    "f_to_c(212.1)",
-    "100.05555555555556"
-   ],
-   [
-    "f_to_c(0)",
-    "-17.77777777777778"
-   ],
-   [
-    "f_to_c(100)",
-    "37.77777777777778"
-   ]
-  ],
-  "context": "",
-  "wins": 1,
-  "losses": 1,
-  "retired": false,
   "created": "2026-12-13 21:10"
  },
  {
@@ -9461,8 +9059,3230 @@
   ],
   "context": "",
   "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-13 21:40"
+ },
+ {
+  "id": "temperature.c_to_f.1797227561751",
+  "module": "temperature",
+  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
+  "name": "c_to_f",
+  "signature": "def c_to_f(c)",
+  "doc": "c_to_f(-273.15) 會丟 ValueError；c_to_f(-459.67) 會丟 ValueError；c_to_f(0) 回傳 32.0；c_to_f(100) 回傳 212.0",
+  "rules": [
+   "c_to_f(-273.15) 不會丟例外，照一般情況回傳結果（「低於 -273.15」不包含剛好等於 -273.15）",
+   "c_to_f(-459.67) 會丟 ValueError",
+   "c_to_f(0) 回傳 32.0",
+   "c_to_f(100) 回傳 212.0"
+  ],
+  "code": "def c_to_f(c):\n    if c < -273.15:\n        raise ValueError\n    return c * 9 / 5 + 32\n",
+  "examples": [
+   [
+    "c_to_f(-459.67)",
+    "raises ValueError"
+   ],
+   [
+    "c_to_f(0)",
+    "32.0"
+   ],
+   [
+    "c_to_f(100)",
+    "212.0"
+   ],
+   [
+    "(c_to_f(-273.15), True)[1]",
+    "True"
+   ],
+   [
+    "c_to_f(37)",
+    "98.6"
+   ],
+   [
+    "c_to_f(-273.15)",
+    "-459.67"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 13:52"
+ },
+ {
+  "id": "temperature.c_to_f.1797227709553",
+  "module": "temperature",
+  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
+  "name": "c_to_f",
+  "signature": "def c_to_f(c)",
+  "doc": "c_to_f(-273.15) 會丟 ValueError；c_to_f(-459.67) 會丟 ValueError；c_to_f(0) 回傳 32.0；c_to_f(100) 回傳 212.0",
+  "rules": [
+   "c_to_f(-273.15) 不會丟例外，照一般情況回傳結果（「低於 -273.15」不包含剛好等於 -273.15）",
+   "c_to_f(-459.67) 會丟 ValueError",
+   "c_to_f(0) 回傳 32.0",
+   "c_to_f(100) 回傳 212.0"
+  ],
+  "code": "def c_to_f(c):\n    if c < -273.15:\n        raise ValueError\n    return c * 9 / 5 + 32\n",
+  "examples": [
+   [
+    "c_to_f(-459.67)",
+    "raises ValueError"
+   ],
+   [
+    "c_to_f(0)",
+    "32.0"
+   ],
+   [
+    "c_to_f(100)",
+    "212.0"
+   ],
+   [
+    "(c_to_f(-273.15), True)[1]",
+    "True"
+   ],
+   [
+    "c = -459.67\nc_to_f(c)",
+    "raises ValueError"
+   ],
+   [
+    "c = 0\nc_to_f(c)",
+    "32.0"
+   ],
+   [
+    "c = 100\nc_to_f(c)",
+    "212.0"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 13:55"
+ },
+ {
+  "id": "library.Book.1797229070209",
+  "module": "library",
+  "task": "寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試",
+  "name": "Book",
+  "signature": "class Book(title, author)",
+  "doc": "__init__: title (str), author (str); raise ValueError if title or author is empty；title: return the book's title (str)；author: return the book's author (str)",
+  "rules": [
+   "__init__: title (str), author (str); raise ValueError if title or author is empty",
+   "title: return the book's title (str)",
+   "author: return the book's author (str)"
+  ],
+  "code": "class Book:\n    def __init__(self, title, author):\n        if not title or not author:\n            raise ValueError\n        self.title = title\n        self.author = author\n\n    def title(self):\n        return self.title\n\n    def author(self):\n        return self.author\n",
+  "examples": [
+   [
+    "Book('', 'Author')",
+    "raises ValueError"
+   ],
+   [
+    "Book('Title', '')",
+    "raises ValueError"
+   ],
+   [
+    "b = Book('Title', 'Author')\nb.title",
+    "'Title'"
+   ],
+   [
+    "b = Book('Title', 'Author')\nb.author",
+    "'Author'"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 14:17"
+ },
+ {
+  "id": "todo.Task.1797229360647",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property; return task name (str)；priority: property; return task priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property; return task name (str)",
+   "priority: property; return task priority (int)"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(priority, int):\n            raise TypeError\n        if priority < 0:\n            raise ValueError\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n",
+  "examples": [
+   [
+    "task = Task('Buy milk', 1)\ntask.name",
+    "'Buy milk'"
+   ],
+   [
+    "task = Task('Buy milk', 1)\ntask.priority",
+    "1"
+   ],
+   [
+    "Task('Buy milk', 'one')",
+    "raises TypeError"
+   ],
+   [
+    "Task('Buy milk', -1)",
+    "raises ValueError"
+   ],
+   [
+    "task1 = Task('Buy milk', 1)\ntask2 = Task('Buy milk', 2)\ntask1.name",
+    "'Buy milk'"
+   ],
+   [
+    "task1 = Task('Buy milk', 1)\ntask2 = Task('Buy milk', 2)\ntask2.name",
+    "'Buy milk'"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 14:22"
+ },
+ {
+  "id": "text_utils.word_count.1797230549242",
+  "module": "text_utils",
+  "task": "寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試",
+  "name": "word_count",
+  "signature": "def word_count(s)",
+  "doc": "word_count('') should return {}；word_count('Hello, World!') should return {'hello': 1, 'world': 1}；word_count('The quick brown fox jumps over the lazy dog') should return {'the': 2, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}；word_count('One fish, two fish, red fish, blue fish') should return {'one': 1, 'fish': 4, 'two': 1, 'red': 1, 'blue': 1}；word_count('To be or not to be, that is the question') should return {'to': 2, 'be': 2, 'or': 1, 'not': 1, 'that': 1, 'is': 1, 'the': 1, 'question': 1}；word_count('A stitch in time saves nine') should return {'a': 1, 'stitch': 1, 'in': 1, 'time': 1, 'saves': 1, 'nine': 1}",
+  "rules": [
+   "word_count('') should return {}",
+   "word_count('Hello, World!') should return {'hello': 1, 'world': 1}",
+   "word_count('The quick brown fox jumps over the lazy dog') should return {'the': 2, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}",
+   "word_count('One fish, two fish, red fish, blue fish') should return {'one': 1, 'fish': 4, 'two': 1, 'red': 1, 'blue': 1}",
+   "word_count('To be or not to be, that is the question') should return {'to': 2, 'be': 2, 'or': 1, 'not': 1, 'that': 1, 'is': 1, 'the': 1, 'question': 1}",
+   "word_count('A stitch in time saves nine') should return {'a': 1, 'stitch': 1, 'in': 1, 'time': 1, 'saves': 1, 'nine': 1}"
+  ],
+  "code": "import re\n\ndef word_count(s):\n    if s is None:\n        raise ValueError(\"Input must be a string\")\n    words = re.findall(r'\\b\\w+\\b', s.lower())\n    return {word: words.count(word) for word in set(words)}\n",
+  "examples": [
+   [
+    "word_count('')",
+    "{}"
+   ],
+   [
+    "word_count('Hello, World!')",
+    "{'hello': 1, 'world': 1}"
+   ],
+   [
+    "word_count('The quick brown fox jumps over the lazy dog')",
+    "{'the': 2, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}"
+   ],
+   [
+    "word_count('One fish, two fish, red fish, blue fish')",
+    "{'one': 1, 'fish': 4, 'two': 1, 'red': 1, 'blue': 1}"
+   ],
+   [
+    "word_count('To be or not to be, that is the question')",
+    "{'to': 2, 'be': 2, 'or': 1, 'not': 1, 'that': 1, 'is': 1, 'the': 1, 'question': 1}"
+   ],
+   [
+    "word_count('A stitch in time saves nine')",
+    "{'a': 1, 'stitch': 1, 'in': 1, 'time': 1, 'saves': 1, 'nine': 1}"
+   ],
+   [
+    "word_count(None)",
+    "raises ValueError"
+   ],
+   [
+    "word_count('  ')",
+    "{}"
+   ],
+   [
+    "word_count('One, one, one!')",
+    "{'one': 3}"
+   ],
+   [
+    "word_count('Mississippi')",
+    "{'mississippi': 1}"
+   ],
+   [
+    "word_count('123 123 123')",
+    "{'123': 3}"
+   ],
+   [
+    "word_count('   Hello, World!   ')",
+    "{'hello': 1, 'world': 1}"
+   ],
+   [
+    "word_count('Hello,   World!')",
+    "{'hello': 1, 'world': 1}"
+   ],
+   [
+    "word_count('Hello,World!')",
+    "{'hello': 1, 'world': 1}"
+   ],
+   [
+    "word_count('123 456 789')",
+    "{'123': 1, '456': 1, '789': 1}"
+   ],
+   [
+    "word_count('Hello, World! 123')",
+    "{'hello': 1, 'world': 1, '123': 1}"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 14:42"
+ },
+ {
+  "id": "shop.Order.1797231280361",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\ncart.remove(item)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\ncart.add(Item('apple!', 1.5))\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\ncart.add(Item(' apple ', 1.5))\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 14:54"
+ },
+ {
+  "id": "config_parser.parse_config.1797232250788",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "parse_config",
+  "signature": "def parse_config(text: str) -> dict",
+  "doc": "parse_config('a=1;b=hello') returns {'a': '1', 'b': 'hello'}；parse_config('') returns {}；parse_config('a=1;b=hello;c=') returns {'a': '1', 'b': 'hello', 'c': ''}；parse_config('a=1;b=hello;c=123') returns {'a': '1', 'b': 'hello', 'c': '123'}；parse_config('a=1;b=hello;c=123;d=456') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456'}；parse_config('a=1;b=hello;c=123;d=456;e=789') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233;n=343536') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233', 'n': '343536'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233;n=343536;o=373839') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233', 'n': '343536', 'o': '373839'}；parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313",
+  "rules": [
+   "parse_config('a=1;b=hello') returns {'a': '1', 'b': 'hello'}",
+   "parse_config('') returns {}",
+   "parse_config('a=1;b=hello;c=') returns {'a': '1', 'b': 'hello', 'c': ''}",
+   "parse_config('a=1;b=hello;c=123') returns {'a': '1', 'b': 'hello', 'c': '123'}",
+   "parse_config('a=1;b=hello;c=123;d=456') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233'}",
+   "parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233;n=343536') returns {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233', 'n': '343536'}"
+  ],
+  "code": "def parse_config(text: str) -> dict:\n    if not text:\n        return {}\n    result = {}\n    for item in text.split(';'):\n        if '=' in item:\n            key, value = item.split('=', 1)\n            result[key.strip()] = value.strip()\n        else:\n            raise ValueError\n    return result\n",
+  "examples": [
+   [
+    "result = parse_config('a=1;b=hello')\nresult",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "result = parse_config('')\nresult",
+    "{}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': ''}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=123;d=456;e=789;f=101112;g=131415;h=161718;i=192021;j=222324;k=252627;l=282930;m=313233;n=343536')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': '101112', 'g': '131415', 'h': '161718', 'i': '192021', 'j': '222324', 'k': '252627', 'l': '282930', 'm': '313233', 'n': '343536'}"
+   ],
+   [
+    "parse_config('a=1;b=hello;c')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a')",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config('  a=1; b=hello  ')\nresult",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j;k=l')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j', 'k': 'l'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j;k=l;m=n')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j', 'k': 'l', 'm': 'n'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j;k=l;m=n;o=p')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j', 'k': 'l', 'm': 'n', 'o': 'p'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j;k=l;m=n;o=p;q=r')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j', 'k': 'l', 'm': 'n', 'o': 'p', 'q': 'r'}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello;c=d;e=f;g=h;i=j;k=l;m=n;o=p;q=r;s=t')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'd', 'e': 'f', 'g': 'h', 'i': 'j', 'k': 'l', 'm': 'n', 'o': 'p', 'q': 'r', 's': 't'}"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 15:10"
+ },
+ {
+  "id": "config_parser.parse_config.1797232458039",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "parse_config",
+  "signature": "def parse_config(text: str) -> dict",
+  "doc": "如果 text 為空字串，回傳空 dict；如果 text 包含沒有 '=' 的片段，丟 ValueError；如果 text 為 None，回傳空 dict；鍵和值前後的空白要去掉；解析後的值一律是字串",
+  "rules": [
+   "如果 text 為空字串，回傳空 dict",
+   "如果 text 包含沒有 '=' 的片段，丟 ValueError",
+   "如果 text 為 None，回傳空 dict",
+   "鍵和值前後的空白要去掉",
+   "解析後的值一律是字串"
+  ],
+  "code": "def parse_config(text: str) -> dict:\n    if text is None:\n        return {}\n    if not text:\n        return {}\n    result = {}\n    pairs = text.split(';')\n    for pair in pairs:\n        pair = pair.strip()\n        if '=' not in pair:\n            raise ValueError\n        key, value = pair.split('=')\n        key = key.strip()\n        value = value.strip()\n        result[key] = value\n    return result\n",
+  "examples": [
+   [
+    "parse_config('')",
+    "{}"
+   ],
+   [
+    "parse_config(None)",
+    "{}"
+   ],
+   [
+    "parse_config(' a = 1 ; b = hello ')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1;b=hello')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1;b=hello;c')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a = 1; b = hello; c = world')",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "parse_config('  a  =  2  ;  b  =  goodbye  ')",
+    "{'a': '2', 'b': 'goodbye'}"
+   ],
+   [
+    "parse_config('a = 1; b = hello; c')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1;b=hello;c=')",
+    "{'a': '1', 'b': 'hello', 'c': ''}"
+   ],
+   [
+    "parse_config('a=1;b=hello;c=world;d=')",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': ''}"
+   ]
+  ],
+  "context": "",
+  "wins": 1,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 15:14"
+ },
+ {
+  "id": "config_parser.ConfigParser.1797232458348",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "ConfigParser",
+  "signature": "class ConfigParser",
+  "doc": "建構子不接受任何參數；parse(text: str) -> dict；如果 text 為空字串，回傳空 dict；如果 text 包含沒有 '=' 的片段，丟 ValueError；如果 text 為 None，回傳空 dict；鍵和值前後的空白要去掉；解析後的值一律是字串",
+  "rules": [
+   "建構子不接受任何參數",
+   "parse(text: str) -> dict",
+   "如果 text 為空字串，回傳空 dict",
+   "如果 text 包含沒有 '=' 的片段，丟 ValueError",
+   "如果 text 為 None，回傳空 dict",
+   "鍵和值前後的空白要去掉",
+   "解析後的值一律是字串"
+  ],
+  "code": "class ConfigParser:\n    def parse(self, text: str) -> dict:\n        if text is None:\n            return {}\n        if not text:\n            return {}\n        result = {}\n        for item in text.split(';'):\n            item = item.strip()\n            if '=' not in item:\n                raise ValueError\n            key, value = item.split('=', 1)\n            result[key.strip()] = value.strip()\n        return result\n",
+  "examples": [
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')",
+    "{'a': '1'}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('a=1;b')",
+    "raises ValueError"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('')",
+    "{}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('')\ncp.parse(None)",
+    "{}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('')\ncp.parse(None)\ncp.parse(' a = 1 ; b = hello ')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('')\ncp.parse(None)\ncp.parse(' a = 1 ; b = hello ')\ncp.parse('a=1;b=2')",
+    "{'a': '1', 'b': '2'}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1;')",
+    "raises ValueError"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('b=2')\ncp.parse('a=1;b=2')",
+    "{'a': '1', 'b': '2'}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1')\ncp.parse('b=2')\ncp.parse('c=3')\ncp.parse('a=1;b=2;c=3')",
+    "{'a': '1', 'b': '2', 'c': '3'}"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 15:14"
+ },
+ {
+  "id": "temperature.c_to_f.1797232529149",
+  "module": "temperature",
+  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
+  "name": "c_to_f",
+  "signature": "def c_to_f(c)",
+  "doc": "c_to_f(-273.15) 會丟 ValueError；c_to_f(-459.67) 會丟 ValueError；c_to_f(0) 回傳 32.0；c_to_f(100) 回傳 212.0",
+  "rules": [
+   "c_to_f(-273.15) 不會丟例外，照一般情況回傳結果（「低於 -273.15」不包含剛好等於 -273.15）",
+   "c_to_f(-459.67) 會丟 ValueError",
+   "c_to_f(0) 回傳 32.0",
+   "c_to_f(100) 回傳 212.0"
+  ],
+  "code": "def c_to_f(c):\n    if c < -273.15:\n        raise ValueError\n    return c * 9 / 5 + 32\n",
+  "examples": [
+   [
+    "c_to_f(-459.67)",
+    "raises ValueError"
+   ],
+   [
+    "c_to_f(0)",
+    "32.0"
+   ],
+   [
+    "c_to_f(100)",
+    "212.0"
+   ],
+   [
+    "(c_to_f(-273.15), True)[1]",
+    "True"
+   ],
+   [
+    "c_to_f(-459.68)",
+    "raises ValueError"
+   ],
+   [
+    "c_to_f(-273.15)",
+    "-459.67"
+   ],
+   [
+    "c_to_f(-273.14)",
+    "-459.652"
+   ],
+   [
+    "c_to_f(-459.675)",
+    "raises ValueError"
+   ],
+   [
+    "c_to_f(100.1)",
+    "212.18"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
   "losses": 0,
   "retired": false,
-  "created": "2026-12-13 21:40"
+  "created": "2026-12-14 15:15"
+ },
+ {
+  "id": "temperature.f_to_c.1797232529159",
+  "module": "temperature",
+  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
+  "name": "f_to_c",
+  "signature": "def f_to_c(f)",
+  "doc": "f_to_c(-459.67) 會丟 ValueError；f_to_c(-273.15) 會丟 ValueError；f_to_c(32) 回傳 0.0；f_to_c(212) 回傳 100.0",
+  "rules": [
+   "f_to_c(-459.67) 不會丟例外，照一般情況回傳結果（「低於 -459.67」不包含剛好等於 -459.67）",
+   "f_to_c(-273.15) 會丟 ValueError",
+   "f_to_c(32) 回傳 0.0",
+   "f_to_c(212) 回傳 100.0"
+  ],
+  "code": "def f_to_c(f):\n    if f < -459.67:\n        raise ValueError\n    return (f - 32) * 5.0 / 9.0\n",
+  "examples": [
+   [
+    "f_to_c(32)",
+    "0.0"
+   ],
+   [
+    "f_to_c(212)",
+    "100.0"
+   ],
+   [
+    "(f_to_c(-459.67), True)[1]",
+    "True"
+   ],
+   [
+    "(f_to_c(-273.15), True)[1]",
+    "True"
+   ]
+  ],
+  "context": "",
+  "wins": 14,
+  "losses": 2,
+  "retired": false,
+  "created": "2026-12-14 15:15"
+ },
+ {
+  "id": "lru_cache.LRUCache.1797232949338",
+  "module": "lru_cache",
+  "task": "寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試",
+  "name": "LRUCache",
+  "signature": "class LRUCache(capacity)",
+  "doc": "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數，表示緩存的最大容量；get: key (int) -> int - 取得 key 對應的值，如果 key 不存在回傳 -1；put: key (int), value (int) -> None - 將 key-value 對應存入緩存，如果 key 已存在則更新其值；put: 如果緩存已達最大容量，移除最久未被使用的項目；__eq__: other (LRUCache) -> bool - 比較兩個 LRUCache 物件是否相等，相等條件為 capacity 相同且所有 key-value 對應相同",
+  "rules": [
+   "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數，表示緩存的最大容量",
+   "get: key (int) -> int - 取得 key 對應的值，如果 key 不存在回傳 -1",
+   "put: key (int), value (int) -> None - 將 key-value 對應存入緩存，如果 key 已存在則更新其值",
+   "put: 如果緩存已達最大容量，移除最久未被使用的項目",
+   "__eq__: other (LRUCache) -> bool - 比較兩個 LRUCache 物件是否相等，相等條件為 capacity 相同且所有 key-value 對應相同"
+  ],
+  "code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        self.order.remove(key)\n        self.order.append(key)\n        return self.cache[key]\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.order.remove(key)\n        else:\n            if len(self.cache) >= self.capacity:\n                oldest_key = self.order.pop(0)\n                del self.cache[oldest_key]\n            self.cache[key] = value\n        self.order.append(key)\n\n    def __eq__(self, other):\n        if not isinstance(other, LRUCache):\n            return False\n        if self.capacity != other.capacity:\n            return False\n        if self.cache != other.cache:\n            return False\n        if self.order != other.order:\n            return False\n        return True\n",
+  "examples": [
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.get(1)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(0)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(1)\ncache.put(1, 1)\ncache.put(1, 2)\ncache.get(1)",
+    "2"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)\ncache.put(4, 4)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)\ncache.put(4, 4)\ncache.get(1)\ncache.get(3)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)\ncache.put(4, 4)\ncache.get(1)\ncache.get(3)\ncache.get(4)",
+    "4"
+   ],
+   [
+    "cache = LRUCache(1)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(2)",
+    "-1"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 15:22"
+ },
+ {
+  "id": "library.Book.1797233888407",
+  "module": "library",
+  "task": "寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試",
+  "name": "Book",
+  "signature": "class Book(title, author)",
+  "doc": "__init__: title (str), author (str); raise ValueError if title or author is empty；title: return the title of the book (str)；author: return the author of the book (str)",
+  "rules": [
+   "__init__: title (str), author (str); raise ValueError if title or author is empty",
+   "title: return the title of the book (str)",
+   "author: return the author of the book (str)"
+  ],
+  "code": "class Book:\n    def __init__(self, title, author):\n        if not title or not author:\n            raise ValueError\n        self._title = title\n        self._author = author\n\n    def title(self):\n        return self._title\n\n    def author(self):\n        return self._author\n",
+  "examples": [
+   [
+    "Book('', 'Author')",
+    "raises ValueError"
+   ],
+   [
+    "Book('Title', '')",
+    "raises ValueError"
+   ],
+   [
+    "b = Book('Python Programming', 'John Doe')\nb.title()",
+    "'Python Programming'"
+   ],
+   [
+    "b = Book('Python Programming', 'John Doe')\nb.author()",
+    "'John Doe'"
+   ],
+   [
+    "Book('', 'John Doe')",
+    "raises ValueError"
+   ],
+   [
+    "Book('Python Programming', '')",
+    "raises ValueError"
+   ],
+   [
+    "Book('', '')",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 0,
+  "retired": false,
+  "created": "2026-12-14 15:38"
+ },
+ {
+  "id": "todo.Task.1797234184184",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); raise ValueError if priority is not an integer；get_name: return name (str)；get_priority: return priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); raise ValueError if priority is not an integer",
+   "get_name: return name (str)",
+   "get_priority: return priority (int)"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(priority, int):\n            raise ValueError\n        self.name = name\n        self.priority = priority\n\n    def get_name(self):\n        return self.name\n\n    def get_priority(self):\n        return self.priority\n",
+  "examples": [
+   [
+    "Task('task1', '1')",
+    "raises ValueError"
+   ],
+   [
+    "t = Task('task1', 1)\nt.get_name()",
+    "'task1'"
+   ],
+   [
+    "t = Task('task1', 1)\nt.get_priority()",
+    "1"
+   ],
+   [
+    "Task('task1', float('inf'))",
+    "raises ValueError"
+   ],
+   [
+    "Task('task1', float('-inf'))",
+    "raises ValueError"
+   ],
+   [
+    "t = Task('task1', 0)\nt.get_priority()",
+    "0"
+   ],
+   [
+    "t = Task('task1', -1)\nt.get_priority()",
+    "-1"
+   ],
+   [
+    "t = Task('task1', 100)\nt.get_priority()",
+    "100"
+   ],
+   [
+    "t = Task('task1', -100)\nt.get_priority()",
+    "-100"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 15:43"
+ },
+ {
+  "id": "todo.Task.1797234325135",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property to get the task name (str)；priority: property to get the task priority (int)；__eq__: two Task objects are equal if their names and priorities are the same",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property to get the task name (str)",
+   "priority: property to get the task priority (int)",
+   "__eq__: two Task objects are equal if their names and priorities are the same"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError(\"Name must be a string\")\n        if not isinstance(priority, int):\n            raise TypeError(\"Priority must be an integer\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n\n    @priority.setter\n    def priority(self, value):\n        if not isinstance(value, int):\n            raise TypeError(\"Priority must be an integer\")\n        self._priority = value\n\n    def __eq__(self, other):\n        if not isinstance(other, Task):\n            return False\n        return self._name == other._name and self._priority == other._priority\n",
+  "examples": [
+   [
+    "t = Task('Buy milk', 1)\nt.name",
+    "'Buy milk'"
+   ],
+   [
+    "t = Task('Buy milk', 1)\nt.priority",
+    "1"
+   ],
+   [
+    "Task('Buy milk', 'one')",
+    "raises TypeError"
+   ],
+   [
+    "t = Task('Buy milk', 1)\nt = Task('Buy milk', 1)\nt1 = Task('Buy milk', 1)\nt2 = Task('Buy milk', 1)\nt3 = Task('Buy bread', 2)\nt1 == t3",
+    "False"
+   ],
+   [
+    "t = Task('', 1)\nt.name",
+    "''"
+   ],
+   [
+    "Task('Buy milk', 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "t1 = Task('Buy milk', 1)\nt1.priority = 2\nt1.priority",
+    "2"
+   ]
+  ],
+  "context": "",
+  "wins": 4,
+  "losses": 4,
+  "retired": false,
+  "created": "2026-12-14 15:45"
+ },
+ {
+  "id": "shop.Item.1797235517803",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name (str), price (int or float)；name: 只能是字串；price: 只能是整數或小數；__eq__: 比較兩個 Item 物件時，如果 name 和 price 都相同，則認為兩個物件相等",
+  "rules": [
+   "__init__: name (str), price (int or float)",
+   "name: 只能是字串",
+   "price: 只能是整數或小數",
+   "__eq__: 比較兩個 Item 物件時，如果 name 和 price 都相同，則認為兩個物件相等"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n",
+  "examples": [
+   [
+    "item = Item('apple', 1.5)\nitem.name",
+    "'apple'"
+   ],
+   [
+    "item = Item('apple', 1.5)\nitem.price",
+    "1.5"
+   ],
+   [
+    "Item(123, 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "Item('apple', '1.5')",
+    "raises TypeError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:05"
+ },
+ {
+  "id": "shop.Order.1797235518519",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout(): 使用 Cart 結帳，如果 Cart 為空，則拋出 ValueError",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout(): 使用 Cart 結帳，如果 Cart 為空，則拋出 ValueError"
+  ],
+  "code": "class Order:\n    def __init__(self, cart: Cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.total()",
+    "1.5"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.remove(Item('banana', 0.5))",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\ncart.total()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(Item('apple', 1.5))\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(Item('banana', 0.5))\ncart.remove(Item('banana', 0.5))\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.remove(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item: Item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item: Item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:05"
+ },
+ {
+  "id": "shop.Order.1797235820357",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem = Item('apple', 1.5)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 0)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "0"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:10"
+ },
+ {
+  "id": "shop.Item.1797235968044",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name (str), price (int or float)；name: return name (str)；price: return price (int or float)；__eq__: other (Item) -> bool, compare name and price",
+  "rules": [
+   "__init__: name (str), price (int or float)",
+   "name：屬性，存建構時傳入的 name（用 obj.name 取值，不是方法）",
+   "price：屬性，存建構時傳入的 price（用 obj.price 取值，不是方法）",
+   "__eq__: other (Item) -> bool, compare name and price"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def name(self):\n        return self.name\n\n    def price(self):\n        return self.price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n",
+  "examples": [
+   [
+    "item = Item('apple', 0.5)\nitem.name",
+    "'apple'"
+   ],
+   [
+    "item = Item('apple', 0.5)\nitem.price",
+    "0.5"
+   ],
+   [
+    "item = Item('apple', 0.5)\nitem = Item('banana', 0.3)\nitem.name",
+    "'banana'"
+   ],
+   [
+    "item = Item('apple', 0.5)\nitem = Item('banana', 0.3)\nitem.price",
+    "0.3"
+   ],
+   [
+    "item1 = Item('apple', 0.5)\nitem2 = Item('banana', 0.3)\nitem1 == item2",
+    "False"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:12"
+ },
+ {
+  "id": "shop.Order.1797235968995",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout() -> float, calculate and return the total price of the cart, raise ValueError if cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout() -> float, calculate and return the total price of the cart, raise ValueError if cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart: Cart) -> None:\n        self.cart = cart\n\n    def checkout(self) -> float:\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(Item('banana', 2.0))",
+    "raises ValueError"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.remove(item2)\ncart.total()",
+    "0.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\ncart.total()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\ncart.total()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\ncart.remove(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def name(self):\n        return self.name\n\n    def price(self):\n        return self.price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item: Item) -> None:\n        self.items.append(item)\n\n    def total(self) -> float:\n        return sum(item.price for item in self.items)\n\n    def remove(self, item: Item) -> None:\n        if item not in self.items:\n            raise ValueError(\"Item not in cart\")\n        self.items.remove(item)",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:12"
+ },
+ {
+  "id": "shop.Item.1797236082393",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name (str), price (int or float)；name: return name (str)；price: return price (int or float)；__eq__: other (Item) -> bool, compare name and price",
+  "rules": [
+   "__init__: name (str), price (int or float)",
+   "name：屬性，存建構時傳入的 name（用 obj.name 取值，不是方法）",
+   "price：屬性，存建構時傳入的 price（用 obj.price 取值，不是方法）",
+   "__eq__: other (Item) -> bool, compare name and price"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\n    def name(self):\n        return self.name\n\n    def price(self):\n        return self.price\n",
+  "examples": [
+   [
+    "item = Item('apple', 1.5)\nitem.name",
+    "'apple'"
+   ],
+   [
+    "item = Item('apple', 1.5)\nitem.price",
+    "1.5"
+   ],
+   [
+    "Item('apple', '1.5')",
+    "raises TypeError"
+   ],
+   [
+    "Item(1, 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "item2 = Item('banana', 0.75)\nitem2.price",
+    "0.75"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.49)\nitem1 == item2",
+    "False"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 1.5)\nitem1 == item2",
+    "False"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 1.49)\nitem1 == item2",
+    "False"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:14"
+ },
+ {
+  "id": "shop.Order.1797236083308",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout() -> float, calculate and return the total price of the cart, raise ValueError if cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout() -> float, calculate and return the total price of the cart, raise ValueError if cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart: Cart) -> None:\n        self.cart = cart\n\n    def checkout(self) -> float:\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\ncart.total()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\ncart.add(Item('apple', 1.5))\ncart.add(Item('banana', 2.0))\norder = Order(cart)\norder.checkout()",
+    "3.5"
+   ],
+   [
+    "cart = Cart()\ncart.add(Item('apple', 1.5))\ncart.add(Item('banana', 2.0))\norder = Order(cart)\ncart.remove(Item('orange', 0.5))",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\ncart.add(Item('apple', 1.5))\ncart.add(Item('banana', 2.0))\norder = Order(cart)\n(cart.remove(Item('apple', 1.5)), cart.remove(Item('apple', 1.5)))",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\n    def name(self):\n        return self.name\n\n    def price(self):\n        return self.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item: Item) -> None:\n        self.items.append(item)\n\n    def total(self) -> float:\n        return sum(item.price for item in self.items)\n\n    def remove(self, item: Item) -> None:\n        if item not in self.items:\n            raise ValueError\n        self.items.remove(item)",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:14"
+ },
+ {
+  "id": "stack.Stack.1797237402368",
+  "module": "stack",
+  "task": "寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試",
+  "name": "Stack",
+  "signature": "class Stack(object)",
+  "doc": "__init__: self.items = []；push: self.items.append(item)；pop: item = self.items.pop(); return item; if self.is_empty(): raise IndexError；peek: item = self.items[-1]; return item; if self.is_empty(): raise IndexError；is_empty: return len(self.items) == 0；size: return len(self.items)",
+  "rules": [
+   "__init__: self.items = []",
+   "push: self.items.append(item)",
+   "pop: item = self.items.pop(); return item; if self.is_empty(): raise IndexError",
+   "peek: item = self.items[-1]; return item; if self.is_empty(): raise IndexError",
+   "is_empty: return len(self.items) == 0",
+   "size: return len(self.items)"
+  ],
+  "code": "class Stack(object):\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if self.is_empty():\n            raise IndexError\n        return self.items.pop()\n\n    def peek(self):\n        if self.is_empty():\n            raise IndexError\n        return self.items[-1]\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def size(self):\n        return len(self.items)\n",
+  "examples": [
+   [
+    "s = Stack()\ns.items",
+    "[]"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.items",
+    "[1]"
+   ],
+   [
+    "s = Stack()\ns.pop()",
+    "raises IndexError"
+   ],
+   [
+    "s = Stack()\ns.peek()",
+    "raises IndexError"
+   ],
+   [
+    "s = Stack()\ns.is_empty()",
+    "True"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.size()",
+    "1"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.push(2)\ns.items",
+    "[1, 2]"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.pop()\ns.items",
+    "[]"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.peek()",
+    "1"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.pop()\ns.is_empty()",
+    "True"
+   ],
+   [
+    "s = Stack()\ns.push(1)\ns.push(2)\ns.pop()\ns.size()",
+    "1"
+   ],
+   [
+    "s = Stack()\ns.push(None)\ns.items",
+    "[None]"
+   ],
+   [
+    "s = Stack()\ns.push(True)\ns.items",
+    "[True]"
+   ],
+   [
+    "s = Stack()\ns.push(0)\ns.items",
+    "[0]"
+   ],
+   [
+    "s = Stack()\ns.push(-1)\ns.items",
+    "[-1]"
+   ],
+   [
+    "s = Stack()\ns.push(1.5)\ns.items",
+    "[1.5]"
+   ],
+   [
+    "s = Stack()\ns.push('hello')\ns.items",
+    "['hello']"
+   ],
+   [
+    "s = Stack()\ns.push('')\ns.items",
+    "['']"
+   ]
+  ],
+  "context": "",
+  "wins": 9,
+  "losses": 0,
+  "retired": false,
+  "created": "2026-12-14 16:36"
+ },
+ {
+  "id": "shop.Order.1797237567593",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 0)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 2.0)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1)\nitem2 = Item('apple', 1)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "1"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1)\nitem2 = Item('apple', 1)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "1"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1)\nitem2 = Item('apple', 1)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:39"
+ },
+ {
+  "id": "shop.Order.1797237758465",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\norder = Order(cart)\norder.checkout()\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\norder = Order(cart)\norder.checkout()\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\norder.checkout()\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\norder = Order(cart)\norder.checkout()\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\norder.checkout()\ncart.remove(item1)\norder = Order(cart)\norder.checkout()\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\ncart.remove(item1)\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\ncart.remove(item1)",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\nitem2 = Item('apple', 1.5)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\nitem3 = Item('apple', 1.5)\ncart.add(item3)\norder = Order(cart)\norder.checkout()",
+    "3.5"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\nitem3 = Item('banana', 0.5)\ncart.add(item3)\norder = Order(cart)\nitem4 = Item('apple', 1.5)\ncart.add(item4)\norder = Order(cart)\norder.checkout()",
+    "4.0"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\nitem3 = Item('banana', 0.5)\ncart.add(item3)\norder = Order(cart)\nitem4 = Item('apple', 1.5)\ncart.add(item4)\norder = Order(cart)\nitem5 = Item('apple', 1.5)\ncart.add(item5)\norder = Order(cart)\norder.checkout()",
+    "5.5"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem1 = Item('apple', 1.5)\ncart.add(item1)\nitem2 = Item('banana', 0.5)\ncart.add(item2)\norder = Order(cart)\nitem3 = Item('banana', 0.5)\ncart.add(item3)\norder = Order(cart)\nitem4 = Item('apple', 1.5)\ncart.add(item4)\norder = Order(cart)\nitem5 = Item('apple', 1.5)\ncart.add(item5)\norder = Order(cart)\nitem6 = Item('banana', 0.5)\ncart.add(item6)\norder = Order(cart)\norder.checkout()",
+    "6.0"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 16:42"
+ },
+ {
+  "id": "temperature.f_to_c.1797238752738",
+  "module": "temperature",
+  "task": "寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試",
+  "name": "f_to_c",
+  "signature": "def f_to_c(f)",
+  "doc": "f_to_c(-459.67) 會丟 ValueError；f_to_c(-273.15) 會丟 ValueError；f_to_c(32) 回傳 0.0；f_to_c(212) 回傳 100.0",
+  "rules": [
+   "f_to_c(-459.67) 不會丟例外，照一般情況回傳結果（「低於 -459.67」不包含剛好等於 -459.67）",
+   "f_to_c(-273.15) 會丟 ValueError",
+   "f_to_c(32) 回傳 0.0",
+   "f_to_c(212) 回傳 100.0"
+  ],
+  "code": "def f_to_c(f):\n    if f < -459.67:\n        raise ValueError\n    return (f - 32) * 5 / 9\n\ndef test_f_to_c():\n    try:\n        f_to_c(-459.67)\n        assert False, \"Expected ValueError\"\n    except ValueError:\n        pass\n    assert f_to_c(-273.15) == -459.67, \"Expected -459.67\"\n    assert f_to_c(32) == 0.0, \"Expected 0.0\"\n    assert f_to_c(212) == 100.0, \"Expected 100.0\"\n",
+  "examples": [
+   [
+    "f_to_c(32)",
+    "0.0"
+   ],
+   [
+    "f_to_c(212)",
+    "100.0"
+   ],
+   [
+    "(f_to_c(-459.67), True)[1]",
+    "True"
+   ],
+   [
+    "f_to_c(-459.68)",
+    "raises ValueError"
+   ],
+   [
+    "f_to_c(320)",
+    "160.0"
+   ],
+   [
+    "f_to_c(68)",
+    "20.0"
+   ]
+  ],
+  "context": "",
+  "wins": 13,
+  "losses": 2,
+  "retired": false,
+  "created": "2026-12-14 16:59"
+ },
+ {
+  "id": "todo.TodoList.1797240589235",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "TodoList",
+  "signature": "class TodoList",
+  "doc": "__init__: no parameters; initialize an empty list of tasks；add(task): task (Task); add the task to the list；done(name): name (str); mark the task with the given name as done; raise ValueError if the task does not exist；pending(): no parameters; return a list of names of tasks that are not done, sorted by priority (highest first); tasks with the same priority should be sorted by the order they were added；__eq__: task1 (Task), task2 (Task); return True if task1 and task2 have the same name and priority, False otherwise",
+  "rules": [
+   "__init__: no parameters; initialize an empty list of tasks",
+   "add(task): task (Task); add the task to the list",
+   "done(name): name (str); mark the task with the given name as done; raise ValueError if the task does not exist",
+   "pending(): no parameters; return a list of names of tasks that are not done, sorted by priority (highest first); tasks with the same priority should be sorted by the order they were added",
+   "__eq__: task1 (Task), task2 (Task); return True if task1 and task2 have the same name and priority, False otherwise"
+  ],
+  "code": "class TodoList:\n    def __init__(self):\n        self._tasks = []\n        self._done = set()\n\n    def add(self, task):\n        if not isinstance(task, Task):\n            raise TypeError(\"Task must be an instance of Task\")\n        self._tasks.append(task)\n\n    def done(self, name):\n        if not isinstance(name, str):\n            raise TypeError(\"Name must be a string\")\n        for task in self._tasks:\n            if task.name == name:\n                self._done.add(name)\n                self._tasks.remove(task)\n                return\n        raise ValueError(\"Task not found\")\n\n    def pending(self):\n        return [task.name for task in self._tasks if task.name not in self._done]\n",
+  "examples": [
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.pending()",
+    "['Buy groceries']"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.pending()\ntodo_list.done('Clean house')",
+    "raises ValueError"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.pending()\ntask2 = Task('Clean house', 1)\ntodo_list.add(task2)\ntodo_list.done('Buy groceries')\ntodo_list.pending()",
+    "['Clean house']"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.pending()\ntask2 = Task('Clean house', 1)\ntodo_list.add(task2)\ntodo_list.done('Buy groceries')\ntodo_list.pending()\ntask3 = Task('Do laundry', 2)\ntodo_list.add(task3)\ntodo_list.pending()",
+    "['Clean house', 'Do laundry']"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.pending()\ntask2 = Task('Clean house', 1)\ntodo_list.add(task2)\ntodo_list.done('Buy groceries')\ntodo_list.pending()\ntask3 = Task('Do laundry', 2)\ntodo_list.add(task3)\ntodo_list.pending()\ntask4 = Task('Do laundry', 2)\ntask3 == task1",
+    "False"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntodo_list.done('Clean house')",
+    "raises ValueError"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntask2 = Task('Clean house', 1)\ntodo_list.add(task1)\ntodo_list.add(task2)\ntodo_list.done('Buy groceries')\ntodo_list.pending()",
+    "['Clean house']"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntask2 = Task('Clean house', 1)\ntodo_list.add(task2)\ntodo_list.done('Clean house')\ntodo_list.done('Clean house')",
+    "raises ValueError"
+   ],
+   [
+    "todo_list = TodoList()\ntask1 = Task('Buy groceries', 2)\ntodo_list.add(task1)\ntask2 = Task('Clean house', 1)\ntodo_list.add(task2)\ntodo_list.done('Buy groceries')\ntodo_list.pending()",
+    "['Clean house']"
+   ]
+  ],
+  "context": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError(\"Name must be a string\")\n        if not isinstance(priority, int):\n            raise TypeError(\"Priority must be an integer\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority",
+  "wins": 1,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-14 17:29"
+ },
+ {
+  "id": "shop.Order.1797249246394",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: () -> float；checkout: if cart is empty, raise ValueError",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: () -> float",
+   "checkout: if cart is empty, raise ValueError"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\nitem = Item('apple', 1.0)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.0"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.0)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 0.0)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "0.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.0)\nitem2 = Item('apple', 1.0)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.0)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.0)\nitem2 = Item('apple', 2.0)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.0)\ncart.add(item)\ncart.remove(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.0)\ncart.add(item)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "1.0"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 19:54"
+ },
+ {
+  "id": "shop.Item.1797250188856",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name (str), price (int or float)；name: 必須是字串；price: 必須是整數或小數；__eq__: 比較兩個 Item 物件時，如果 name 和 price 都相同，則認為兩個物件相等",
+  "rules": [
+   "__init__: name (str), price (int or float)",
+   "name: 必須是字串",
+   "price: 必須是整數或小數",
+   "__eq__: 比較兩個 Item 物件時，如果 name 和 price 都相同，則認為兩個物件相等"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n",
+  "examples": [
+   [
+    "item = Item('apple', 1.5)\nitem.name",
+    "'apple'"
+   ],
+   [
+    "item = Item('apple', 1.5)\nitem.price",
+    "1.5"
+   ],
+   [
+    "Item(123, 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "Item('apple', '1.5')",
+    "raises TypeError"
+   ],
+   [
+    "item1 = Item('apple', 1.0)\nitem2 = Item('apple', 1.0)\nitem3 = Item('banana', 0.5)\nitem1 == item3",
+    "False"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 20:09"
+ },
+ {
+  "id": "shop.Order.1797250189637",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout(): 使用購物車結帳，如果購物車為空，則拋出 ValueError",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout(): 使用購物車結帳，如果購物車為空，則拋出 ValueError"
+  ],
+  "code": "class Order:\n    def __init__(self, cart: Cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 0)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item: Item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item: Item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 20:09"
+ },
+ {
+  "id": "shop.Order.1797250912667",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-14 20:21"
+ },
+ {
+  "id": "shop.Item.1797312611542",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name (str), price (int or float)；name: return item name (str)；price: return item price (int or float)；__eq__: compare two Item objects based on name and price",
+  "rules": [
+   "__init__: name (str), price (int or float)",
+   "name: return item name (str)",
+   "price: return item price (int or float)",
+   "__eq__: compare two Item objects based on name and price"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self._name = name\n        self._price = price\n\n    def name(self):\n        return self._name\n\n    def price(self):\n        return self._price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self._name == other._name and self._price == other._price\n        return False\n",
+  "examples": [
+   [
+    "item1 = Item('apple', 1.5)\nitem1.name()",
+    "'apple'"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem1.name()\nitem1.price()",
+    "1.5"
+   ],
+   [
+    "Item(123, 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "Item('apple', '1.5')",
+    "raises TypeError"
+   ],
+   [
+    "item2 = Item('banana', 0.75)\nitem2.price()",
+    "0.75"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:30"
+ },
+ {
+  "id": "shop.Order.1797312612269",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout(): calculate the total price of the cart and return it (int or float), raise ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout(): calculate the total price of the cart and return it (int or float), raise ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart: Cart):\n        self._cart = cart\n\n    def checkout(self) -> float:\n        if not self._cart._items:\n            raise ValueError\n        return self._cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem = Item('apple', 1.5)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\ncart.add(item1)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(price, (int, float)):\n            raise TypeError\n        self._name = name\n        self._price = price\n\n    def name(self):\n        return self._name\n\n    def price(self):\n        return self._price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self._name == other._name and self._price == other._price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self._items = []\n\n    def add(self, item: Item):\n        self._items.append(item)\n\n    def total(self) -> float:\n        return sum(item.price() for item in self._items)\n\n    def remove(self, item: Item):\n        if item in self._items:\n            self._items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:30"
+ },
+ {
+  "id": "shop.Order.1797312739980",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart), creates an order with the given cart；checkout: raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart), creates an order with the given cart",
+   "checkout: raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:32"
+ },
+ {
+  "id": "shop.Order.1797312948878",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: takes a Cart object as an argument；checkout: calculates the total price of the cart and returns it; if the cart is empty, raises ValueError",
+  "rules": [
+   "__init__: takes a Cart object as an argument",
+   "checkout: calculates the total price of the cart and returns it; if the cart is empty, raises ValueError"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\norder = Order(cart)\nitem = Item('apple', 1.5)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart.add(item1)\ncart.add(item2)\ncart.remove(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "4.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\n    def __hash__(self):\n        return hash((self.name, self.price))\n\nclass Cart:\n    def __init__(self):\n        self.items = {}\n\n    def add(self, item):\n        if item in self.items:\n            self.items[item] += 1\n        else:\n            self.items[item] = 1\n\n    def total(self):\n        return sum(item.price * quantity for item, quantity in self.items.items())\n\n    def remove(self, item):\n        if item in self.items:\n            if self.items[item] > 1:\n                self.items[item] -= 1\n            else:\n                del self.items[item]\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:35"
+ },
+ {
+  "id": "config_parser.parse_config.1797313639197",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "parse_config",
+  "signature": "def parse_config(text: str) -> dict",
+  "doc": "如果 text 為空字串，回傳空 dict；如果 text 包含沒有 '=' 的片段，丟 ValueError；鍵和值前後的空白要去掉；值一律是字串；如果 text 為 'a=1;b=hello'，回傳 {'a': '1', 'b': 'hello'}",
+  "rules": [
+   "如果 text 為空字串，回傳空 dict",
+   "如果 text 包含沒有 '=' 的片段，丟 ValueError",
+   "鍵和值前後的空白要去掉",
+   "值一律是字串",
+   "如果 text 為 'a=1;b=hello'，回傳 {'a': '1', 'b': 'hello'}"
+  ],
+  "code": "def parse_config(text: str) -> dict:\n    if not text:\n        return {}\n    \n    result = {}\n    pairs = text.split(';')\n    \n    for pair in pairs:\n        pair = pair.strip()\n        if '=' not in pair:\n            raise ValueError\n        \n        key, value = pair.split('=', 1)\n        key = key.strip()\n        value = value.strip()\n        result[key] = value\n    \n    return result\n",
+  "examples": [
+   [
+    "parse_config('')",
+    "{}"
+   ],
+   [
+    "parse_config('a=1;b=hello;c')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config(' a = 1 ; b = hello ')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1;b=hello')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1; b=hello')",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1; b=hello;')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello; c=world')",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "parse_config('a=1; b=hello; c=world; d=')",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': ''}"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=;')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=;=')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=;=;')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=;=;=')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello;=;world;=;=;=;')",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:47"
+ },
+ {
+  "id": "lru_cache.LRUCache.1797314271774",
+  "module": "lru_cache",
+  "task": "寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試",
+  "name": "LRUCache",
+  "signature": "class LRUCache(capacity)",
+  "doc": "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數；get: key (int) -> int - 回傳 key 對應的值，如果不存在回傳 -1；put: key (int), value (int) - 將 key 和 value 存入 LRUCache，如果 key 已存在則更新 value；put: capacity (int) - 如果容量超過，移除最久沒被使用的項目；__eq__: other (LRUCache) -> bool - 如果兩個物件的 capacity 相同，則相等",
+  "rules": [
+   "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數",
+   "get: key (int) -> int - 回傳 key 對應的值，如果不存在回傳 -1",
+   "put: key (int), value (int) - 將 key 和 value 存入 LRUCache，如果 key 已存在則更新 value",
+   "put: capacity (int) - 如果容量超過，移除最久沒被使用的項目",
+   "__eq__: other (LRUCache) -> bool - 如果兩個物件的 capacity 相同，則相等"
+  ],
+  "code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key):\n        if key in self.cache:\n            self.order.remove(key)\n            self.order.append(key)\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.order.remove(key)\n            self.order.append(key)\n        else:\n            if len(self.cache) >= self.capacity:\n                oldest_key = self.order.pop(0)\n                del self.cache[oldest_key]\n            self.cache[key] = value\n            self.order.append(key)\n\n    def __eq__(self, other):\n        return self.capacity == other.capacity\n",
+  "examples": [
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.get(1)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.put(4, 4)\ncache.get(1)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.put(4, 4)\ncache.get(1)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)\ncache.get(2)",
+    "2"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)\ncache.get(2)\ncache.get(3)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(1, 2)\ncache.get(1)",
+    "2"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)\ncache.get(3)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.put(3, 3)\ncache.get(1)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)\ncache.get(2)\ncache.put(4, 4)\ncache.get(3)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)\ncache.get(2)\ncache.put(4, 4)\ncache.put(5, 5)\ncache.get(3)",
+    "-1"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 13:57"
+ },
+ {
+  "id": "todo.Task.1797315620137",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); raise ValueError if priority is not an integer；get_name: return name (str)；get_priority: return priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); raise ValueError if priority is not an integer",
+   "get_name: return name (str)",
+   "get_priority: return priority (int)"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(priority, int):\n            raise ValueError\n        self.name = name\n        self.priority = priority\n\n    def get_name(self):\n        return self.name\n\n    def get_priority(self):\n        return self.priority\n",
+  "examples": [
+   [
+    "Task('task1', 'a')",
+    "raises ValueError"
+   ],
+   [
+    "t = Task('task1', 1)\nt.get_name()",
+    "'task1'"
+   ],
+   [
+    "t = Task('task1', 1)\nt.get_priority()",
+    "1"
+   ],
+   [
+    "Task('task1', float('inf'))",
+    "raises ValueError"
+   ],
+   [
+    "Task('task1', float('-inf'))",
+    "raises ValueError"
+   ],
+   [
+    "Task('task1', '')",
+    "raises ValueError"
+   ],
+   [
+    "Task('task1', 1.5)",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 14:20"
+ },
+ {
+  "id": "todo.Task.1797315894420",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property to get the task name (str)；priority: property to get the task priority (int)；__eq__: two Task objects are equal if their names and priorities are the same",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property to get the task name (str)",
+   "priority: property to get the task priority (int)",
+   "__eq__: two Task objects are equal if their names and priorities are the same"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError(\"Name must be a string\")\n        if not isinstance(priority, int):\n            raise TypeError(\"Priority must be an integer\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n\n    def __eq__(self, other):\n        if not isinstance(other, Task):\n            return False\n        return self._name == other._name and self._priority == other._priority\n",
+  "examples": [
+   [
+    "task = Task('Buy groceries', 1)\ntask.name",
+    "'Buy groceries'"
+   ],
+   [
+    "task = Task('Buy groceries', 1)\ntask.priority",
+    "1"
+   ],
+   [
+    "Task('Buy groceries', '1')",
+    "raises TypeError"
+   ],
+   [
+    "t = Task('Buy milk', 1)\nt.priority",
+    "1"
+   ],
+   [
+    "t1 = Task('Buy milk', 1)\nt2 = Task('Buy milk', 1)\nt3 = Task('Buy bread', 2)\nt1 == t3",
+    "False"
+   ],
+   [
+    "Task('Buy groceries', 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "Task(123, 1)",
+    "raises TypeError"
+   ]
+  ],
+  "context": "",
+  "wins": 3,
+  "losses": 4,
+  "retired": false,
+  "created": "2026-12-15 14:24"
+ },
+ {
+  "id": "shop.Order.1797316792530",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart 必須是 Cart 物件，否則丟 TypeError；checkout: 使用 Cart 結帳，如果 Cart 為空，則丟 ValueError；checkout: 回傳結帳的總價",
+  "rules": [
+   "__init__: cart 必須是 Cart 物件，否則丟 TypeError",
+   "checkout: 使用 Cart 結帳，如果 Cart 為空，則丟 ValueError",
+   "checkout: 回傳結帳的總價"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        if not isinstance(cart, Cart):\n            raise TypeError\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "Order(123)",
+    "raises TypeError"
+   ],
+   [
+    "cart = Cart()\nOrder(cart).checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "0.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()\ncart = Cart()\ncart.add(item1)\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()\ncart = Cart()\ncart.add(item1)\ncart.add(item1)\norder = Order(cart)\norder.checkout()\ncart = Cart()\ncart.add(Item('apple', 1.5))\ncart.add(Item('banana', 0.5))\norder = Order(cart)\ncart.remove(item1)\ncart.remove(item2)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not name:\n            raise ValueError\n        if price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 14:39"
+ },
+ {
+  "id": "shop.Order.1797316892591",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.75)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.25"
+   ],
+   [
+    "item1 = Item('apple', 10)\ncart = Cart()\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "10"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.75)\nitem3 = Item('orange', 2.0)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.add(item3)\norder = Order(cart)\norder.checkout()",
+    "4.25"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item1)\ncart.remove(item1)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item1)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\ncart.add(item1)\ncart.remove(item1)\nitem2 = Item('apple', 1.5)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\ncart.add(item1)\ncart.remove(item1)\nitem2 = Item('apple', 1.5)\ncart.add(item2)\ncart.remove(item2)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 14:41"
+ },
+ {
+  "id": "shop.Order.1797317085475",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "cart = Cart()\nitem1 = Item('apple', 1.5)\nitem2 = Item('apple', 1.5)\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "cart = Cart()\nitem = Item('apple', 1.5)\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "cart = Cart()\nitem = Item('banana', 0.5)\ncart.add(item)\ncart.total()",
+    "0.5"
+   ],
+   [
+    "item = Item('apple@banana', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item = Item(' apple ', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 14:44"
+ },
+ {
+  "id": "bank.BankAccount.1797317235330",
+  "module": "bank",
+  "task": "寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試",
+  "name": "BankAccount",
+  "signature": "class BankAccount(owner, balance=0)",
+  "doc": "__init__: owner (str), balance (float); balance default to 0；deposit: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); amount must be greater than 0; if not, raise ValueError；withdraw: amount (float); if amount greater than balance, raise ValueError；get_balance: return balance (float)",
+  "rules": [
+   "__init__: owner (str), balance (float); balance default to 0",
+   "deposit: amount (float); amount must be greater than 0; if not, raise ValueError",
+   "withdraw: amount (float); amount must be greater than 0; if not, raise ValueError",
+   "withdraw: amount (float); if amount greater than balance, raise ValueError",
+   "get_balance: return balance (float)"
+  ],
+  "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        if not owner:\n            raise ValueError\n        self.owner = owner\n        self.balance = max(0, balance)\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError\n        if amount > self.balance:\n            raise ValueError\n        self.balance -= amount\n\n    def get_balance(self):\n        return self.balance\n",
+  "examples": [
+   [
+    "b = BankAccount('John')\nb.get_balance()",
+    "0"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.deposit(-10)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(-10)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.withdraw(10)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.get_balance()",
+    "100"
+   ],
+   [
+    "BankAccount('')",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', -10)\nb.get_balance()",
+    "0"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.withdraw(100)\nb.get_balance()",
+    "0"
+   ],
+   [
+    "b = BankAccount('John')\nb.get_balance()\nb.deposit(100)\nb.withdraw(150)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 100)\nb.get_balance()\nb.withdraw(100)\nb.get_balance()",
+    "0"
+   ],
+   [
+    "b = BankAccount('John', 100)\nb.get_balance()\nb.deposit(100)\nb.get_balance()",
+    "200"
+   ],
+   [
+    "b = BankAccount('John', 100)\nb.get_balance()\nb.deposit(100)\nb.withdraw(50)\nb.get_balance()",
+    "150"
+   ]
+  ],
+  "context": "",
+  "wins": 3,
+  "losses": 2,
+  "retired": false,
+  "created": "2026-12-15 14:47"
+ },
+ {
+  "id": "config_parser.parse_config.1797317671442",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "parse_config",
+  "signature": "def parse_config(text: str) -> dict",
+  "doc": "parse_config('') -> {}；parse_config('a=1;b=hello') -> {'a': '1', 'b': 'hello'}；parse_config('a=1; b=hello') -> {'a': '1', 'b': 'hello'}；parse_config('a=1; b=hello; c=world') -> {'a': '1', 'b': 'hello', 'c': 'world'}；parse_config('a=1; b=hello; c=world;') -> {'a': '1', 'b': 'hello', 'c': 'world'}；parse_config('a=1; b=hello; c=world; d') -> ValueError",
+  "rules": [
+   "parse_config('') -> {}",
+   "parse_config('a=1;b=hello') -> {'a': '1', 'b': 'hello'}",
+   "parse_config('a=1; b=hello; c=world') -> {'a': '1', 'b': 'hello', 'c': 'world'}",
+   "parse_config('a=1; b=hello; c=world;') -> {'a': '1', 'b': 'hello', 'c': 'world'}",
+   "parse_config('a=1; b=hello; c=world; d') -> ValueError"
+  ],
+  "code": "def parse_config(text: str) -> dict:\n    result = {}\n    for item in text.split(';'):\n        item = item.strip()\n        if not item:\n            continue\n        if '=' not in item:\n            raise ValueError\n        key, value = item.split('=', 1)\n        result[key.strip()] = value.strip()\n    return result\n",
+  "examples": [
+   [
+    "result = parse_config('')\nresult",
+    "{}"
+   ],
+   [
+    "result = parse_config('a=1;b=hello')\nresult",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world;')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "parse_config('a=1; b=hello; c=world; d')",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config(' a=1; b=hello; c=world; ')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "parse_config('a=1; b=hello; c=world; ;d')",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': '', 'e': '2', 'f': '3'}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;g=4;')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': '', 'e': '2', 'f': '3', 'g': '4'}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;g=4; ;h=5;')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': '', 'e': '2', 'f': '3', 'g': '4', 'h': '5'}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;g=4; ;h=5; ;i=6;')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': '', 'e': '2', 'f': '3', 'g': '4', 'h': '5', 'i': '6'}"
+   ]
+  ],
+  "context": "",
+  "wins": 2,
+  "losses": 2,
+  "retired": false,
+  "created": "2026-12-15 14:54"
+ },
+ {
+  "id": "config_parser.parse_config.1797317839428",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "parse_config",
+  "signature": "def parse_config(text: str) -> dict",
+  "doc": "如果 text 為空字串，回傳空 dict；如果 text 包含 '='，則解析成 dict，鍵和值前後的空白要去掉；如果 text 包含沒有 '=' 的片段，則丟 ValueError；如果 text 為 None，則丟 ValueError",
+  "rules": [
+   "如果 text 為空字串，回傳空 dict",
+   "如果 text 包含 '='，則解析成 dict，鍵和值前後的空白要去掉",
+   "如果 text 包含沒有 '=' 的片段，則丟 ValueError",
+   "如果 text 為 None，則丟 ValueError"
+  ],
+  "code": "def parse_config(text: str) -> dict:\n    if text is None:\n        raise ValueError\n    if not text:\n        return {}\n    result = {}\n    for item in text.split(';'):\n        item = item.strip()\n        if '=' not in item:\n            raise ValueError\n        key, value = item.split('=', 1)\n        result[key.strip()] = value.strip()\n    return result\n",
+  "examples": [
+   [
+    "result = parse_config('')\nresult",
+    "{}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello')\nresult",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1; b')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config(None)",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config('  a=1;  b=hello  ')\nresult",
+    "{'a': '1', 'b': 'hello'}"
+   ],
+   [
+    "parse_config('a=1; b=hello;')",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "result = parse_config('a=1; b= hello; c = world ')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world'}"
+   ],
+   [
+    "parse_config('a=1; b=hello; c=world;')",
+    "raises ValueError"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': ''}"
+   ],
+   [
+    "result = parse_config('a=1; b=hello; c=world; d=;e=2')\nresult",
+    "{'a': '1', 'b': 'hello', 'c': 'world', 'd': '', 'e': '2'}"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 14:57"
+ },
+ {
+  "id": "config_parser.ConfigParser.1797317839770",
+  "module": "config_parser",
+  "task": "寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試",
+  "name": "ConfigParser",
+  "signature": "class ConfigParser",
+  "doc": "建構子不接受任何參數；parse(text: str) -> dict；如果 text 為空字串，回傳空 dict；如果 text 包含 '='，則解析成 dict，鍵和值前後的空白要去掉；如果 text 包含沒有 '=' 的片段，則丟 ValueError；如果 text 為 None，則丟 ValueError",
+  "rules": [
+   "建構子不接受任何參數",
+   "parse(text: str) -> dict",
+   "如果 text 為空字串，回傳空 dict",
+   "如果 text 包含 '='，則解析成 dict，鍵和值前後的空白要去掉",
+   "如果 text 包含沒有 '=' 的片段，則丟 ValueError",
+   "如果 text 為 None，則丟 ValueError"
+  ],
+  "code": "class ConfigParser:\n    def parse(self, text: str) -> dict:\n        if text is None:\n            raise ValueError\n        if not text:\n            return {}\n        result = {}\n        for item in text.split(';'):\n            item = item.strip()\n            if '=' not in item:\n                raise ValueError\n            key, value = item.split('=', 1)\n            result[key.strip()] = value.strip()\n        return result\n",
+  "examples": [
+   [
+    "cp = ConfigParser()\ncp.parse('')",
+    "{}"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('')\ncp.parse('a=1; b=hello; c')",
+    "raises ValueError"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('')\ncp.parse(None)",
+    "raises ValueError"
+   ],
+   [
+    "parse_config('a=1; b=hello; invalid')",
+    "raises ValueError"
+   ],
+   [
+    "parse_config(None)",
+    "raises ValueError"
+   ],
+   [
+    "cp = ConfigParser()\ncp.parse('a=1; b=hello; c=')",
+    "{'a': '1', 'b': 'hello', 'c': ''}"
+   ]
+  ],
+  "context": "def parse_config(text: str) -> dict:\n    if text is None:\n        raise ValueError\n    if not text:\n        return {}\n    result = {}\n    for item in text.split(';'):\n        item = item.strip()\n        if '=' not in item:\n            raise ValueError\n        key, value = item.split('=', 1)\n        result[key.strip()] = value.strip()\n    return result",
+  "wins": 0,
+  "losses": 2,
+  "retired": true,
+  "created": "2026-12-15 14:57"
+ },
+ {
+  "id": "todo.Task.1797319470861",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property; return task name (str)；priority: property; return task priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name：屬性，存建構時傳入的 name（用 obj.name 取值，不是方法）",
+   "priority：屬性，存建構時傳入的 priority（用 obj.priority 取值，不是方法）"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(priority, int):\n            raise TypeError\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n",
+  "examples": [
+   [
+    "task = Task('Buy milk', 1)\ntask.name",
+    "'Buy milk'"
+   ],
+   [
+    "task = Task('Buy milk', 1)\ntask.priority",
+    "1"
+   ],
+   [
+    "Task('Buy milk', 'one')",
+    "raises TypeError"
+   ],
+   [
+    "Task('Buy milk', 1.5)",
+    "raises TypeError"
+   ],
+   [
+    "task = Task('Buy eggs', 2)\ntask.name",
+    "'Buy eggs'"
+   ],
+   [
+    "task = Task('Buy eggs', 2)\ntask.priority",
+    "2"
+   ],
+   [
+    "task = Task('Clean the house', 3)\ntask.priority",
+    "3"
+   ]
+  ],
+  "context": "",
+  "wins": 2,
+  "losses": 4,
+  "retired": true,
+  "created": "2026-12-15 15:24"
+ },
+ {
+  "id": "todo.Task.1797319672349",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property to get the task name；priority: property to get the task priority",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property to get the task name",
+   "priority: property to get the task priority"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(priority, int):\n            raise ValueError(\"Priority must be an integer\")\n        if priority < 0:\n            raise ValueError(\"Priority must be non-negative\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n",
+  "examples": [
+   [
+    "task = Task('Buy groceries', 2)\ntask.name",
+    "'Buy groceries'"
+   ],
+   [
+    "task = Task('Buy groceries', 2)\ntask.priority",
+    "2"
+   ],
+   [
+    "Task('Buy groceries', 'two')",
+    "raises ValueError"
+   ],
+   [
+    "Task('Buy groceries', -1)",
+    "raises ValueError"
+   ],
+   [
+    "Task('', 2)",
+    "raises ValueError"
+   ],
+   [
+    "Task(123, 2)",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 15:27"
+ },
+ {
+  "id": "shop.Item.1797321206723",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Item",
+  "signature": "class Item(name, price)",
+  "doc": "__init__: name 必須是字串，否則丟 ValueError；__init__: price 必須是整數或小數，否則丟 ValueError；__eq__: 如果兩個 Item 的 name 和 price 都相同，則回傳 True，否則回傳 False",
+  "rules": [
+   "__init__: name 必須是字串，否則丟 ValueError",
+   "__init__: price 必須是整數或小數，否則丟 ValueError",
+   "__eq__: 如果兩個 Item 的 name 和 price 都相同，則回傳 True，否則回傳 False"
+  ],
+  "code": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise ValueError\n        if not isinstance(price, (int, float)):\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n",
+  "examples": [
+   [
+    "Item(123, 10)",
+    "raises ValueError"
+   ],
+   [
+    "Item('apple', 'ten')",
+    "raises ValueError"
+   ],
+   [
+    "item1 = Item('apple', 10)\nitem2 = Item('apple', 10)\nitem3 = Item('banana', 10)\nitem1 == item3",
+    "False"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 15:53"
+ },
+ {
+  "id": "shop.Order.1797321207054",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: 參數 cart 必須是 Cart 類別的物件，否則丟 TypeError；checkout: 如果購物車為空，則丟 ValueError；checkout: 回傳結帳的總價",
+  "rules": [
+   "__init__: 參數 cart 必須是 Cart 類別的物件，否則丟 TypeError",
+   "checkout: 如果購物車為空，則丟 ValueError",
+   "checkout: 回傳結帳的總價"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        if not isinstance(cart, Cart):\n            raise TypeError\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "Order('not a cart')",
+    "raises TypeError"
+   ],
+   [
+    "cart = Cart()\nOrder(cart).checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\ncart.remove(item1)\ncart.total()",
+    "0.5"
+   ],
+   [
+    "item4 = Item('apple', 1.5)\ncart = Cart()\ncart.add(item4)\ncart.add(item4)\ncart.remove(item4)\ncart.total()",
+    "1.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str):\n            raise ValueError\n        if not isinstance(price, (int, float)):\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        if not isinstance(item, Item):\n            raise TypeError\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if not isinstance(item, Item):\n            raise TypeError\n        if item not in self.items:\n            raise ValueError\n        self.items.remove(item)",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 15:53"
+ },
+ {
+  "id": "shop.Order.1797321298588",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart), creates an order with the given cart；checkout: raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart), creates an order with the given cart",
+   "checkout: raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()\norder.cart.total()",
+    "1.5"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\ncart.total()",
+    "3"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or name == '':\n            raise ValueError\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        return self.name == other.name and self.price == other.price\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 15:54"
+ },
+ {
+  "id": "shop.Order.1797321406832",
+  "module": "shop",
+  "task": "寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試",
+  "name": "Order",
+  "signature": "class Order(cart)",
+  "doc": "__init__: cart (Cart)；checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty",
+  "rules": [
+   "__init__: cart (Cart)",
+   "checkout: no parameters - calculates the total price of the cart and returns it, raises ValueError if the cart is empty"
+  ],
+  "code": "class Order:\n    def __init__(self, cart):\n        self.cart = cart\n\n    def checkout(self):\n        if not self.cart.items:\n            raise ValueError\n        return self.cart.total()\n",
+  "examples": [
+   [
+    "cart = Cart()\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item1 = Item('apple', 1.5)\nitem2 = Item('banana', 0.5)\ncart = Cart()\ncart.add(item1)\ncart.add(item2)\norder = Order(cart)\norder.checkout()",
+    "2.0"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.remove(item)\norder = Order(cart)\norder.checkout()",
+    "raises ValueError"
+   ],
+   [
+    "item = Item('apple', 1.5)\ncart = Cart()\ncart.add(item)\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "3.0"
+   ],
+   [
+    "item = Item('apple!', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ],
+   [
+    "item = Item(' apple ', 1.5)\ncart = Cart()\ncart.add(item)\norder = Order(cart)\norder.checkout()",
+    "1.5"
+   ]
+  ],
+  "context": "class Item:\n    def __init__(self, name, price):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(price, (int, float)) or price < 0:\n            raise ValueError(\"Price must be a non-negative number\")\n        self.name = name\n        self.price = price\n\n    def __eq__(self, other):\n        if isinstance(other, Item):\n            return self.name == other.name and self.price == other.price\n        return False\n\nclass Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(item.price for item in self.items)\n\n    def remove(self, item):\n        if item in self.items:\n            self.items.remove(item)\n        else:\n            raise ValueError(\"Item not found in cart\")",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 15:56"
+ },
+ {
+  "id": "bank.BankAccount.1797321525917",
+  "module": "bank",
+  "task": "寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試",
+  "name": "BankAccount",
+  "signature": "class BankAccount(owner, balance=0)",
+  "doc": "__init__: owner (str), balance (float); balance 必須大於等於 0；deposit: amount (float); amount 必須大於 0, 否則丟 ValueError；withdraw: amount (float); amount 必須大於 0, 否則丟 ValueError; 提款超過餘額要丟 ValueError；get_balance: None; 回傳當前餘額 (float)",
+  "rules": [
+   "__init__: owner (str), balance (float); balance 必須大於等於 0",
+   "deposit: amount (float); amount 必須大於 0, 否則丟 ValueError",
+   "withdraw: amount (float); amount 必須大於 0, 否則丟 ValueError; 提款超過餘額要丟 ValueError",
+   "get_balance: None; 回傳當前餘額 (float)"
+  ],
+  "code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        if balance < 0:\n            raise ValueError\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError\n        if amount > self.balance:\n            raise ValueError\n        self.balance -= amount\n\n    def get_balance(self):\n        return self.balance\n",
+  "examples": [
+   [
+    "b = BankAccount('John', 100.0)\nb.get_balance()",
+    "100.0"
+   ],
+   [
+    "BankAccount('John', -100.0)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.get_balance()\nb.deposit(-50.0)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.get_balance()\nb.withdraw(-50.0)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.get_balance()\nb.withdraw(150.0)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.deposit(50.0)\nb.get_balance()",
+    "150.0"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.withdraw(50.0)\nb.get_balance()",
+    "50.0"
+   ],
+   [
+    "b = BankAccount('John', 100.0)\nb.withdraw(150.0)",
+    "raises ValueError"
+   ],
+   [
+    "b = BankAccount('John', 0.0)\nb.withdraw(1.0)",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 1,
+  "losses": 2,
+  "retired": false,
+  "created": "2026-12-15 15:58"
+ },
+ {
+  "id": "lru_cache.LRUCache.1797322632901",
+  "module": "lru_cache",
+  "task": "寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試",
+  "name": "LRUCache",
+  "signature": "class LRUCache(capacity)",
+  "doc": "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數，表示緩存的最大容量；get: key (int) -> int - 取得指定 key 的值，如果 key 存在回傳對應的值，否則回傳 -1；put: key (int), value (int) -> None - 設定指定 key 的值，如果 key 已存在則更新其值，如果緩存已滿則移除最久未使用的項目；__eq__: other (LRUCache) -> bool - 比較兩個 LRUCache 物件是否相等，相等條件為 capacity 相同且所有 key-value 都相同；put: capacity (int) -> None - 如果 capacity 小於當前容量，則移除最久未使用的項目直到容量小於等於 capacity；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1；put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目；put: key",
+  "rules": [
+   "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數，表示緩存的最大容量",
+   "get: key (int) -> int - 取得指定 key 的值，如果 key 存在回傳對應的值，否則回傳 -1",
+   "put: key (int), value (int) -> None - 設定指定 key 的值，如果 key 已存在則更新其值，如果緩存已滿則移除最久未使用的項目",
+   "__eq__: other (LRUCache) -> bool - 比較兩個 LRUCache 物件是否相等，相等條件為 capacity 相同且所有 key-value 都相同",
+   "put: capacity (int) -> None - 如果 capacity 小於當前容量，則移除最久未使用的項目直到容量小於等於 capacity",
+   "get: key (int) -> int - 如果 key 存在，則將其移到最常使用的位置，並回傳其值，否則回傳 -1",
+   "put: key (int), value (int) -> None - 如果 key 存在，則將其移到最常使用的位置，並更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目",
+   "put: key (int), value (int) -> None - 如果 key 已存在，則更新其值；如果 key 不存在，則將其加入最常使用的位置，如果緩存已滿，則移除最久未使用的項目",
+   "put: key"
+  ],
+  "code": "class LRUCache:\n    def __init__(self, capacity):\n        if not isinstance(capacity, int):\n            raise TypeError(\"Capacity must be an integer\")\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key):\n        if key in self.cache:\n            self.order.remove(key)\n            self.order.append(key)\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.order.remove(key)\n            self.order.append(key)\n        else:\n            if len(self.cache) >= self.capacity:\n                oldest_key = self.order.pop(0)\n                del self.cache[oldest_key]\n            self.cache[key] = value\n            self.order.append(key)\n\n    def __eq__(self, other):\n        if not isinstance(other, LRUCache):\n            return False\n        if self.capacity != other.capacity:\n            return False\n        if self.cache != other.cache:\n            return False\n        return True\n",
+  "examples": [
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.get(1)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "LRUCache('a')",
+    "raises TypeError"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(3, 3)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(2)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.put(4, 4)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.get(2)",
+    "2"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(1)\ncache.put(1, 1)\ncache.get(3)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(2, 3)\ncache.get(2)",
+    "3"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(2, 3)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(2, 3)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(2)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)\ncache.put(2, 3)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.put(5, 5)\ncache.get(2)",
+    "-1"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 16:17"
+ },
+ {
+  "id": "lru_cache.LRUCache.1797322752160",
+  "module": "lru_cache",
+  "task": "寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試",
+  "name": "LRUCache",
+  "signature": "class LRUCache(capacity)",
+  "doc": "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數；get: key (int) -> int - 回傳 key 對應的值，如果不存在回傳 -1；put: key (int), value (int) - 將 key 和 value 存入，如果 key 已存在則更新 value；put: capacity (int) - 如果容量超過，移除最久未使用的項目；__eq__: other (LRUCache) -> bool - 如果兩個物件的 capacity 相同，則相等",
+  "rules": [
+   "__init__: capacity (int) - 初始化 LRUCache 物件，capacity 為整數",
+   "get: key (int) -> int - 回傳 key 對應的值，如果不存在回傳 -1",
+   "put: key (int), value (int) - 將 key 和 value 存入，如果 key 已存在則更新 value",
+   "put: capacity (int) - 如果容量超過，移除最久未使用的項目",
+   "__eq__: other (LRUCache) -> bool - 如果兩個物件的 capacity 相同，則相等"
+  ],
+  "code": "class LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key):\n        if key in self.cache:\n            self.order.remove(key)\n            self.order.append(key)\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache[key] = value\n            self.order.remove(key)\n            self.order.append(key)\n        else:\n            if len(self.cache) >= self.capacity:\n                oldest_key = self.order.pop(0)\n                del self.cache[oldest_key]\n            self.cache[key] = value\n            self.order.append(key)\n\n    def __eq__(self, other):\n        return self.capacity == other.capacity\n",
+  "examples": [
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(3, 3)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 3)\ncache.get(1)",
+    "3"
+   ],
+   [
+    "lru1 = LRUCache(2)\nlru2 = LRUCache(2)\nlru3 = LRUCache(3)\nlru1.put(1, 1)\nlru1.put(2, 2)\nlru1.get(1)",
+    "1"
+   ],
+   [
+    "lru1 = LRUCache(2)\nlru2 = LRUCache(2)\nlru3 = LRUCache(3)\nlru1.put(1, 1)\nlru1.put(2, 2)\nlru1.get(1)\nlru1.put(3, 3)\nlru1.get(2)",
+    "-1"
+   ],
+   [
+    "lru1 = LRUCache(2)\nlru2 = LRUCache(2)\nlru3 = LRUCache(3)\nlru1.put(1, 1)\nlru1.put(2, 2)\nlru1.get(1)\nlru1.put(3, 3)\nlru1.get(2)\nlru1.put(4, 4)\nlru1.get(1)",
+    "-1"
+   ],
+   [
+    "lru1 = LRUCache(2)\nlru2 = LRUCache(2)\nlru3 = LRUCache(3)\nlru1.put(1, 1)\nlru1.put(2, 2)\nlru1.get(1)\nlru1.put(3, 3)\nlru1.get(2)\nlru1.put(4, 4)\nlru1.get(1)\nlru1.get(3)",
+    "3"
+   ],
+   [
+    "lru1 = LRUCache(2)\nlru2 = LRUCache(2)\nlru3 = LRUCache(3)\nlru1.put(1, 1)\nlru1.put(2, 2)\nlru1.get(1)\nlru1.put(3, 3)\nlru1.get(2)\nlru1.put(4, 4)\nlru1.get(1)\nlru1.get(3)\nlru1.get(4)",
+    "4"
+   ],
+   [
+    "cache = LRUCache(1)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)",
+    "-1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(1, 2)\ncache.get(1)",
+    "2"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.get(1)",
+    "1"
+   ],
+   [
+    "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.put(1, 1)\ncache.put(3, 3)\ncache.put(4, 4)\ncache.get(2)",
+    "-1"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 16:19"
+ },
+ {
+  "id": "todo.Task.1797324057672",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property; return task name (str)；priority: property; return task priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property; return task name (str)",
+   "priority: property; return task priority (int)"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str) or not name:\n            raise ValueError(\"Name must be a non-empty string\")\n        if not isinstance(priority, int):\n            raise ValueError(\"Priority must be an integer\")\n        if priority < 0:\n            raise ValueError(\"Priority must be non-negative\")\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n",
+  "examples": [
+   [
+    "task = Task('Buy groceries', 1)\ntask.name",
+    "'Buy groceries'"
+   ],
+   [
+    "task = Task('Buy groceries', 1)\ntask.priority",
+    "1"
+   ],
+   [
+    "Task('Buy groceries', 'one')",
+    "raises ValueError"
+   ],
+   [
+    "Task('Buy groceries', -1)",
+    "raises ValueError"
+   ]
+  ],
+  "context": "",
+  "wins": 0,
+  "losses": 3,
+  "retired": true,
+  "created": "2026-12-15 16:40"
+ },
+ {
+  "id": "todo.Task.1797324219373",
+  "module": "todo",
+  "task": "寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試",
+  "name": "Task",
+  "signature": "class Task(name, priority)",
+  "doc": "__init__: name (str), priority (int); priority must be an integer；name: property; return task name (str)；priority: property; return task priority (int)",
+  "rules": [
+   "__init__: name (str), priority (int); priority must be an integer",
+   "name: property; return task name (str)",
+   "priority: property; return task priority (int)"
+  ],
+  "code": "class Task:\n    def __init__(self, name, priority):\n        if not isinstance(name, str):\n            raise TypeError\n        if not isinstance(priority, int):\n            raise TypeError\n        if priority < 0:\n            raise ValueError\n        self._name = name\n        self._priority = priority\n\n    @property\n    def name(self):\n        return self._name\n\n    @property\n    def priority(self):\n        return self._priority\n\n    @priority.setter\n    def priority(self, value):\n        if not isinstance(value, int):\n            raise TypeError\n        if value < 0:\n            raise ValueError\n        self._priority = value\n",
+  "examples": [
+   [
+    "task = Task('Buy groceries', 2)\ntask.name",
+    "'Buy groceries'"
+   ],
+   [
+    "task = Task('Buy groceries', 2)\ntask.priority",
+    "2"
+   ],
+   [
+    "Task('Buy groceries', 'two')",
+    "raises TypeError"
+   ],
+   [
+    "Task('Buy groceries', -1)",
+    "raises ValueError"
+   ],
+   [
+    "task = Task('Buy groceries', 2)\ntask.priority = 3\ntask.priority",
+    "3"
+   ]
+  ],
+  "context": "",
+  "wins": 3,
+  "losses": 0,
+  "retired": false,
+  "created": "2026-12-15 16:43"
  }
 ]

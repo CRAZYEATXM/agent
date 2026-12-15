@@ -1,7 +1,5 @@
 class BankAccount:
     def __init__(self, owner, balance=0):
-        if not owner:
-            raise ValueError
         if balance < 0:
             raise ValueError
         self.owner = owner

@@ -1,14 +1,16 @@
 class Item:
     def __init__(self, name, price):
-        if not isinstance(name, str) or name == '':
-            raise ValueError
-        if not (isinstance(price, int) or isinstance(price, float)) or price < 0:
-            raise ValueError
+        if not isinstance(name, str) or not name:
+            raise ValueError("Name must be a non-empty string")
+        if not isinstance(price, (int, float)) or price < 0:
+            raise ValueError("Price must be a non-negative number")
         self.name = name
         self.price = price
 
     def __eq__(self, other):
-        return self.name == other.name and self.price == other.price
+        if isinstance(other, Item):
+            return self.name == other.name and self.price == other.price
+        return False
 
 
 class Cart:
@@ -25,7 +27,7 @@ class Cart:
         if item in self.items:
             self.items.remove(item)
         else:
-            raise ValueError
+            raise ValueError("Item not found in cart")
 
 
 class Order:
@@ -35,9 +37,4 @@ class Order:
     def checkout(self):
         if not self.cart.items:
             raise ValueError
-        total = self.cart.total()
-        self.cart = Cart()  # Clear the cart after checkout
-        return total
-
-    def total(self):
         return self.cart.total()

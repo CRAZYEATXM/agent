@@ -1,4 +1,4 @@
-class Stack(object):
+class Stack:
     def __init__(self):
         self.items = []
 
@@ -7,12 +7,12 @@ class Stack(object):
 
     def pop(self):
         if self.is_empty():
-            raise IndexError("stack is empty")
+            raise IndexError("pop from empty stack")
         return self.items.pop()
 
     def peek(self):
         if self.is_empty():
-            raise IndexError("stack is empty")
+            raise IndexError("peek from empty stack")
         return self.items[-1]
 
     def is_empty(self):

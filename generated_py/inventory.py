@@ -14,5 +14,5 @@ class Inventory:
         if qty <= 0:
             raise ValueError("qty must be positive")
         if name not in self.items or self.items[name] < qty:
-            raise ValueError("not enough inventory")
+            raise ValueError("not enough items in inventory")
         self.items[name] -= qty

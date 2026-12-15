@@ -2,38 +2,35 @@ class Book:
     def __init__(self, title, author):
         if not title or not author:
             raise ValueError
-        self._title = title
-        self._author = author
+        self.title = title
+        self.author = author
 
     def title(self):
-        return self._title
+        return self.title
 
     def author(self):
-        return self._author
+        return self.author
 
 
 class Library:
     def __init__(self):
-        self._books = []
+        self.books = []
+        self.borrowed = {}
 
     def add_book(self, book):
-        if book in self._books:
+        if book in self.books:
             raise ValueError
-        self._books.append(book)
+        self.books.append(book)
 
     def borrow(self, title):
-        for book in self._books:
-            if book.title() == title:
-                self._books.remove(book)
-                return book
-        raise ValueError
+        if title not in self.books or title in self.borrowed:
+            raise ValueError
+        self.borrowed[title] = True
 
     def return_book(self, title):
-        for book in self._books:
-            if book.title() == title:
-                self._books.append(book)
-                return
-        raise ValueError
+        if title not in self.books or title not in self.borrowed:
+            raise ValueError
+        del self.borrowed[title]
 
     def available(self):
-        return [book.title() for book in self._books]
+        return [book.title for book in self.books if book.title not in self.borrowed]

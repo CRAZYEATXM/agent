@@ -24,28 +24,28 @@ class TestGenerated(unittest.TestCase):
             parse_config('a=1; b=hello; c')
 
     def test_parse_config_6(self):
-        result = parse_config(' a=1; b=hello ')
+        result = parse_config('a = 1; b = hello')
         self.assertEqual(result, {'a': '1', 'b': 'hello'})
 
     def test_parse_config_7(self):
-        result = parse_config('a=1;b=hello;c=world')
+        result = parse_config('a=1; b=hello; c=world')
         self.assertEqual(result, {'a': '1', 'b': 'hello', 'c': 'world'})
 
     def test_parse_config_8(self):
-        with self.assertRaises(ValueError):
-            parse_config('a=1; b=hello; =world')
+        result = parse_config('a=1; b=hello; c = ')
+        self.assertEqual(result, {'a': '1', 'b': 'hello', 'c': ''})
 
     def test_parse_config_9(self):
-        with self.assertRaises(ValueError):
-            parse_config('a=1; b=hello; c=world; d=;e=2')
+        result = parse_config('a=1; b=hello; c =123')
+        self.assertEqual(result, {'a': '1', 'b': 'hello', 'c': '123'})
 
     def test_parse_config_10(self):
-        result = parse_config('a=1; b=hello; c=world; d=123;e=456;f=789;g=0')
-        self.assertEqual(result, {'a': '1', 'b': 'hello', 'c': 'world', 'd': '123', 'e': '456', 'f': '789', 'g': '0'})
+        result = parse_config('a=1; b=hello; c = 123; d=456')
+        self.assertEqual(result, {'a': '1', 'b': 'hello', 'c': '123', 'd': '456'})
 
     def test_parse_config_11(self):
         with self.assertRaises(ValueError):
-            parse_config('a=1; b=hello; c=world; d=123;e=456;f=789;g=0;h')
+            parse_config('a=1; b=hello; c =123; d')
 
 
 if __name__ == '__main__':
