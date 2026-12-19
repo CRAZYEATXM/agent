@@ -18,19 +18,23 @@ class Library:
         self.borrowed = {}
 
     def add_book(self, book):
-        if book in self.books:
+        if book.title in (b.title for b in self.books):
             raise ValueError
         self.books.append(book)
 
     def borrow(self, title):
-        if title not in self.books or title in self.borrowed:
+        if title not in (b.title for b in self.books):
+            raise ValueError
+        if title in self.borrowed:
             raise ValueError
         self.borrowed[title] = True
 
     def return_book(self, title):
-        if title not in self.books or title not in self.borrowed:
+        if title not in (b.title for b in self.books):
+            raise ValueError
+        if title not in self.borrowed:
             raise ValueError
         del self.borrowed[title]
 
     def available(self):
-        return [book.title for book in self.books if book.title not in self.borrowed]
+        return [b.title for b in self.books if b.title not in self.borrowed]

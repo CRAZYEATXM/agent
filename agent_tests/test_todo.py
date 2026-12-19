@@ -1,71 +1,72 @@
+import os as _os
+import shutil as _shutil
+import tempfile as _tempfile
 import unittest
 from todo import Task, TodoList
 
 
 class TestGenerated(unittest.TestCase):
+    # 每個測試在自己的暫存資料夾裡跑：寫出的檔案不會影響其他測試，也不會留在專案資料夾
+    def setUp(self):
+        self._old_cwd = _os.getcwd()
+        self._tmp_dir = _tempfile.mkdtemp()
+        _os.chdir(self._tmp_dir)
+
+    def tearDown(self):
+        _os.chdir(self._old_cwd)
+        _shutil.rmtree(self._tmp_dir, ignore_errors=True)
+
     def test_Task_1(self):
-        task = Task('Buy milk', 1)
-        self.assertEqual(task.name, 'Buy milk')
+        task = Task('Buy groceries', 2)
+        self.assertEqual(task.name, 'Buy groceries')
 
     def test_Task_2(self):
-        task = Task('Buy milk', 1)
-        self.assertEqual(task.priority, 1)
+        task = Task('Buy groceries', 2)
+        self.assertEqual(task.priority, 2)
 
     def test_Task_3(self):
         with self.assertRaises(TypeError):
-            Task('Buy milk', '1')
+            Task('Buy groceries', 'two')
 
     def test_Task_4(self):
+        with self.assertRaises(TypeError):
+            Task('Buy groceries', 2.5)
+
+    def test_TodoList_5(self):
+        todo_list = TodoList()
+        task = Task('Buy groceries', 2)
+        todo_list.add(task)
+        self.assertEqual(todo_list.pending(), ['Buy groceries'])
+
+    def test_TodoList_6(self):
+        todo_list = TodoList()
+        task = Task('Buy groceries', 2)
+        todo_list.add(task)
         with self.assertRaises(ValueError):
-            Task('', 1)
+            todo_list.done('Clean house')
 
-    def test_Task_5(self):
-        with self.assertRaises(TypeError):
-            Task(123, 1)
+    def test_TodoList_7(self):
+        todo_list = TodoList()
+        task1 = Task('Buy groceries', 2)
+        task2 = Task('Clean house', 1)
+        todo_list.add(task1)
+        todo_list.add(task2)
+        todo_list.done('Buy groceries')
+        self.assertEqual(todo_list.pending(), ['Clean house'])
 
-    def test_Task_6(self):
-        with self.assertRaises(TypeError):
-            Task('Buy milk', 1.5)
-
-    def test_Task_7(self):
-        task = Task('Buy milk', 1)
-        task._priority = 2
-        self.assertEqual(task.priority, 2)
-
-    def test_Task_8(self):
-        task = Task('Buy milk', 1)
-        task._name = 'Buy eggs'
-        self.assertEqual(task.name, 'Buy eggs')
+    def test_TodoList_8(self):
+        todo_list = TodoList()
+        task1 = Task('Buy groceries', 2)
+        task2 = Task('Clean house', 1)
+        todo_list.add(task1)
+        todo_list.add(task2)
+        self.assertEqual(todo_list.pending(), ['Clean house', 'Buy groceries'])
 
     def test_TodoList_9(self):
-        todo_list = TodoList()
-        task = Task('Buy milk', 1)
-        todo_list.add(task)
-        self.assertEqual(todo_list.pending(), ['Buy milk'])
-
-    def test_TodoList_10(self):
-        todo_list = TodoList()
-        task = Task('Buy milk', 1)
-        todo_list.add(task)
-        with self.assertRaises(ValueError):
-            todo_list.done('Buy bread')
-
-    def test_TodoList_11(self):
-        todo_list = TodoList()
-        task1 = Task('Buy milk', 1)
-        task2 = Task('Buy bread', 2)
-        todo_list.add(task1)
-        todo_list.add(task2)
-        todo_list.done('Buy milk')
-        self.assertEqual(todo_list.pending(), ['Buy bread'])
-
-    def test_TodoList_12(self):
-        todo_list = TodoList()
-        task1 = Task('Buy milk', 2)
-        task2 = Task('Buy bread', 1)
-        todo_list.add(task1)
-        todo_list.add(task2)
-        self.assertEqual(todo_list.pending(), ['Buy bread', 'Buy milk'])
+        t1 = Task('task1', 1)
+        t2 = Task('task1', 1)
+        t3 = Task('task2', 2)
+        self.assertEqual(t1 == t3, False)
 
 
 if __name__ == '__main__':

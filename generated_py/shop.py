@@ -1,6 +1,6 @@
 class Item:
     def __init__(self, name, price):
-        if not isinstance(name, str) or not name:
+        if not isinstance(name, str) or name == '':
             raise ValueError("Name must be a non-empty string")
         if not isinstance(price, (int, float)) or price < 0:
             raise ValueError("Price must be a non-negative number")

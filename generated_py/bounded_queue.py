@@ -6,12 +6,12 @@ class BoundedQueue:
         self.queue = []
 
     def enqueue(self, x):
-        if self.is_full():
+        if len(self.queue) >= self.capacity:
             raise OverflowError
         self.queue.append(x)
 
     def dequeue(self):
-        if self.is_empty():
+        if len(self.queue) == 0:
             raise IndexError
         return self.queue.pop(0)
 
@@ -25,4 +25,6 @@ class BoundedQueue:
         return len(self.queue)
 
     def __eq__(self, other):
+        if not isinstance(other, BoundedQueue):
+            return False
         return self.capacity == other.capacity and self.queue == other.queue

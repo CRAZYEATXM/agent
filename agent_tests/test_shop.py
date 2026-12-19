@@ -1,8 +1,21 @@
+import os as _os
+import shutil as _shutil
+import tempfile as _tempfile
 import unittest
 from shop import Item, Cart, Order
 
 
 class TestGenerated(unittest.TestCase):
+    # 每個測試在自己的暫存資料夾裡跑：寫出的檔案不會影響其他測試，也不會留在專案資料夾
+    def setUp(self):
+        self._old_cwd = _os.getcwd()
+        self._tmp_dir = _tempfile.mkdtemp()
+        _os.chdir(self._tmp_dir)
+
+    def tearDown(self):
+        _os.chdir(self._old_cwd)
+        _shutil.rmtree(self._tmp_dir, ignore_errors=True)
+
     def test_Item_1(self):
         item = Item('apple', 1.5)
         self.assertEqual(item.name, 'apple')
@@ -19,180 +32,75 @@ class TestGenerated(unittest.TestCase):
         with self.assertRaises(ValueError):
             Item('apple', -1.5)
 
-    def test_Item_5(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('banana', 1.5)
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_5(self):
+        c = Cart()
+        self.assertEqual(c.total(), 0)
 
-    def test_Item_6(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 2.5)
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_6(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        self.assertAlmostEqual(c.total(), 1.5)
 
-    def test_Item_7(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('Apple', 1.5)
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_7(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        c.add(Item('banana', 0.5))
+        self.assertAlmostEqual(c.total(), 2.0)
 
-    def test_Item_8(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        item2.price = 2.5
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_8(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        with self.assertRaises(ValueError):
+            c.remove(Item('banana', 0.5))
 
-    def test_Item_9(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('banana', 1.5)
-        item2.price = 1.5
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_9(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        c.remove(Item('apple', 1.5))
+        self.assertEqual(c.total(), 0)
 
-    def test_Item_10(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('Apple', 1.5)
-        item2.price = 1.5
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_10(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        c.add(Item('apple', 1.5))
+        self.assertAlmostEqual(c.total(), 3.0)
 
-    def test_Item_11(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        item2.name = 'banana'
-        self.assertEqual(item1 == item2, False)
+    def test_Cart_11(self):
+        c = Cart()
+        c.add(Item('apple', 1.5))
+        c.add(Item('banana', 0.5))
+        c.remove(Item('apple', 1.5))
+        self.assertAlmostEqual(c.total(), 0.5)
 
     def test_Cart_12(self):
         c = Cart()
-        self.assertEqual(c.total(), 0)
+        c.add(Item('apple', 1.5))
+        c.add(Item('banana', 0.5))
+        c.remove(Item('banana', 0.5))
+        self.assertAlmostEqual(c.total(), 1.5)
 
     def test_Cart_13(self):
         c = Cart()
-        c.total()
-        item = Item('apple', 1.5)
-        c.add(item)
-        self.assertAlmostEqual(c.total(), 1.5)
-
-    def test_Cart_14(self):
-        c = Cart()
-        c.total()
-        item = Item('apple', 1.5)
-        c.add(item)
-        c.total()
-        item = Item('banana', 0.75)
-        c.add(item)
-        self.assertAlmostEqual(c.total(), 2.25)
-
-    def test_Cart_15(self):
-        c = Cart()
-        c.total()
-        item = Item('apple', 1.5)
-        c.add(item)
-        c.total()
-        item = Item('banana', 0.75)
-        c.add(item)
-        c.total()
-        with self.assertRaises(ValueError):
-            c.remove(Item('orange', 0.5))
-
-    def test_Cart_16(self):
-        c = Cart()
-        item = Item('apple', 100)
-        c.add(item)
-        self.assertEqual(c.total(), 100)
-
-    def test_Cart_17(self):
-        c = Cart()
-        item = Item('apple', 1.5)
-        c.add(item)
-        c.add(item)
-        self.assertAlmostEqual(c.total(), 3.0)
-
-    def test_Cart_18(self):
-        c = Cart()
-        item = Item('apple', 1.5)
-        c.add(item)
-        c.remove(item)
+        c.add(Item('apple', 1.5))
+        c.add(Item('banana', 0.5))
+        c.remove(Item('apple', 1.5))
+        c.remove(Item('banana', 0.5))
         self.assertEqual(c.total(), 0)
 
-    def test_Cart_19(self):
-        c = Cart()
-        item = Item('apple', 1.5)
-        c.add(item)
-        c.remove(item)
-        with self.assertRaises(ValueError):
-            c.remove(item)
-
-    def test_Cart_20(self):
-        c = Cart()
-        item = Item('apple', 0)
-        c.add(item)
-        self.assertEqual(c.total(), 0)
-
-    def test_Cart_21(self):
-        c = Cart()
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        c.add(item1)
-        c.add(item2)
-        self.assertAlmostEqual(c.total(), 3.0)
-
-    def test_Cart_22(self):
-        c = Cart()
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        c.add(item1)
-        c.add(item2)
-        c.remove(item1)
-        self.assertAlmostEqual(c.total(), 1.5)
-
-    def test_Cart_23(self):
-        c = Cart()
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        c.add(item1)
-        c.add(item2)
-        c.remove(item2)
-        self.assertAlmostEqual(c.total(), 1.5)
-
-    def test_Cart_24(self):
-        c = Cart()
-        item1 = Item('apple', 1.5)
-        item2 = Item('apple', 1.5)
-        c.add(item1)
-        c.add(item2)
-        c.remove(item1)
-        c.remove(item2)
-        self.assertEqual(c.total(), 0)
-
-    def test_Order_25(self):
+    def test_Order_14(self):
         cart = Cart()
         order = Order(cart)
         with self.assertRaises(ValueError):
             order.checkout()
 
-    def test_Order_26(self):
+    def test_Order_15(self):
         item = Item('apple', 1.5)
         cart = Cart()
         cart.add(item)
         order = Order(cart)
         self.assertAlmostEqual(order.checkout(), 1.5)
 
-    def test_Order_27(self):
-        item1 = Item('apple', 1.5)
-        item2 = Item('banana', 0.5)
-        cart = Cart()
-        cart.add(item1)
-        cart.add(item2)
-        order = Order(cart)
-        self.assertAlmostEqual(order.checkout(), 2.0)
-
-    def test_Order_28(self):
-        item = Item('apple', 1.5)
-        cart = Cart()
-        cart.add(item)
-        cart.remove(item)
-        order = Order(cart)
-        with self.assertRaises(ValueError):
-            order.checkout()
-
-    def test_Order_29(self):
+    def test_Order_16(self):
         item = Item('apple', 1.5)
         cart = Cart()
         cart.add(item)
@@ -200,19 +108,31 @@ class TestGenerated(unittest.TestCase):
         order = Order(cart)
         self.assertAlmostEqual(order.checkout(), 3.0)
 
-    def test_Order_30(self):
-        item = Item('apple!', 1.5)
+    def test_Order_17(self):
         cart = Cart()
-        cart.add(item)
+        item1 = Item('apple', 1.5)
+        item2 = Item('banana', 0.5)
+        cart.add(item1)
+        cart.add(item2)
         order = Order(cart)
-        self.assertAlmostEqual(order.checkout(), 1.5)
+        self.assertAlmostEqual(order.checkout(), 2.0)
 
-    def test_Order_31(self):
-        item = Item(' apple ', 1.5)
+    def test_Order_18(self):
         cart = Cart()
+        item = Item('apple', 1.5)
         cart.add(item)
+        cart.remove(item)
+        with self.assertRaises(ValueError):
+            cart.remove(item)
+
+    def test_Order_19(self):
+        cart = Cart()
+        item = Item('apple', 1.5)
+        cart.add(item)
+        cart.remove(item)
         order = Order(cart)
-        self.assertAlmostEqual(order.checkout(), 1.5)
+        with self.assertRaises(ValueError):
+            order.checkout()
 
 
 if __name__ == '__main__':

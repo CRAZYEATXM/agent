@@ -21,8 +21,8 @@ from datetime import datetime
 # ───────────────────────── 設定 ─────────────────────────
 REPEATS = 3          # 舊題（會依它們的失敗來改程式）每題跑幾次
 HOLDOUT_REPEATS = 3  # 新題（只看不改）每題跑幾次；趕時間可以改成 1
-RUN = "all"          # "all" 全部、"train" 只跑舊題、"holdout" 只跑新題、"bench" 只跑新基準
-ONLY = ["temperature", "inventory"]           # 快篩用：例如 ["shop"] 或 ["shop", "library"]，只跑這些題（不管 RUN）；空的 [] 就照 RUN
+RUN = "all"          # "all" 全部（不含中等題）、"train" 只跑舊題、"holdout" 只跑新題、"bench" 只跑新基準、"medium" 只跑中等題
+ONLY=["lru_cache","inventory","stats_fix","text_tools","library","todo"]           # 快篩用：例如 ["shop"] 或 ["shop", "library"]，只跑這些題（不管 RUN）；空的 [] 就照 RUN
 ONLY_REPEATS = 5     # ONLY 有填時，每題跑幾次
 # 解法庫："store" 只存不用（量基準，順便把庫存起來）；"use" 存也用，但不參考同一題自己存的解法
 # （避免拿自己的答案抄自己）；"off" 完全不碰解法庫
@@ -305,6 +305,123 @@ for _t in BENCH_TASKS:
     _t["holdout"] = True
     _t["bench"] = True
 
+# ───────────── 中等題（試 7B 的天花板，只看不改；不算在 "all" 裡，要用 RUN="medium" 或 ONLY 才會跑） ─────────────
+ORDER_SETUP = """class Product:
+    def __init__(self, sku, name, price):
+        if price < 0:
+            raise ValueError("price must be >= 0")
+        self.sku = sku
+        self.name = name
+        self.price = price
+
+
+class Catalog:
+    def __init__(self):
+        self._items = {}
+
+    def add(self, product):
+        if product.sku in self._items:
+            raise ValueError("duplicate sku")
+        self._items[product.sku] = product
+
+    def get(self, sku):
+        if sku not in self._items:
+            raise KeyError(sku)
+        return self._items[sku]
+
+    def skus(self):
+        return sorted(self._items)
+
+
+class Order:
+    def __init__(self, catalog):
+        self.catalog = catalog
+        self.lines = {}
+
+    def add_item(self, sku, qty=1):
+        if qty <= 0:
+            raise ValueError("qty must be positive")
+        self.catalog.get(sku)
+        self.lines[sku] = self.lines.get(sku, 0) + qty
+
+    def remove_item(self, sku):
+        if sku not in self.lines:
+            raise KeyError(sku)
+        del self.lines[sku]
+
+    def subtotal(self):
+        return round(sum(self.catalog.get(s).price * q for s, q in self.lines.items()), 2)
+
+    def total(self):
+        return self.subtotal()
+
+    def summary(self):
+        rows = []
+        for sku in sorted(self.lines):
+            p = self.catalog.get(sku)
+            rows.append(f"{p.name} x{self.lines[sku]} = {round(p.price * self.lines[sku], 2)}")
+        rows.append(f"total = {self.total()}")
+        return "\\n".join(rows)
+"""
+_TMP = "__import__('os').path.join(__import__('tempfile').mkdtemp(), 'ledger.json')"   # 每個檢查用全新的檔案路徑
+_CAT = "(lambda c: (c.add(Product('a', 'Apple', 10)), c.add(Product('b', 'Bread', 2.5)), c)[2])(Catalog())"
+MEDIUM_TASKS = [
+    {
+        "module": "csv_report",
+        "goal": "寫 csv_report 模組:summarize(csv_text, key, value) 讀入有標題列的 CSV 文字(要能處理用雙引號包起來、裡面有逗號的欄位),"
+                "依 key 欄分組,把 value 欄轉成 float 加總,回傳 dict;key 或 value 欄位不存在要丟 ValueError;"
+                "format_report(summary) 回傳多行字串,每行是「分組: 總和」,依總和由大到小排序,總和相同時依分組名稱排序,並寫測試",
+        "checks": [
+            "summarize('name,dept,amount\\na,x,10\\nb,y,5\\nc,x,2.5\\n', 'dept', 'amount') == {'x': 12.5, 'y': 5.0}",
+            "summarize('dept,amount\\n', 'dept', 'amount') == {}",
+            "summarize('dept,amount\\n\"x, inc\",3\\n', 'dept', 'amount') == {'x, inc': 3.0}",
+            "raises(ValueError, lambda: summarize('a,b\\n1,2\\n', 'c', 'b'))",
+            "raises(ValueError, lambda: summarize('a,b\\n1,2\\n', 'a', 'z'))",
+            "format_report({'x': 12.5, 'y': 5.0}) == 'x: 12.5\\ny: 5.0'",
+            "format_report({'y': 5.0, 'x': 12.5}) == 'x: 12.5\\ny: 5.0'",
+            "format_report({'b': 1.0, 'a': 1.0}) == 'a: 1.0\\nb: 1.0'",
+        ],
+    },
+    {
+        "module": "ledger",
+        "goal": "寫 ledger 模組:Ledger(path) 記帳本,資料存在 path 指定的 JSON 檔(檔案不存在就當作空的);"
+                "add(desc, amount) 新增一筆並回傳編號(從 1 開始遞增,刪除後編號也不重複使用);remove(id) 刪除該筆,不存在要丟 ValueError;"
+                "balance() 回傳所有 amount 的總和;find(keyword) 回傳 desc 含有 keyword(不分大小寫)的 desc list(依新增順序);"
+                "每次 add、remove 後都要立刻寫回檔案,用同一個 path 建立新的 Ledger 要看得到之前的資料,並寫測試",
+        "checks": [
+            f"(lambda l: (l.add('lunch', -120), l.add('salary', 30000), l.balance()))(Ledger({_TMP}))[2] == 29880",
+            f"(lambda l: (l.add('a', 1), l.add('b', 2)))(Ledger({_TMP})) == (1, 2)",
+            f"Ledger({_TMP}).balance() == 0",
+            f"(lambda p: (Ledger(p).add('a', 5), Ledger(p).balance()))({_TMP})[1] == 5",
+            f"(lambda l: (l.add('a', 1), l.add('b', 2), l.remove(2), l.add('c', 3)))(Ledger({_TMP}))[3] == 3",
+            f"(lambda p: (lambda l: (l.add('a', 1), l.add('b', 2), l.remove(1)))(Ledger(p)) and Ledger(p).balance())({_TMP}) == 2",
+            f"raises(ValueError, lambda: Ledger({_TMP}).remove(99))",
+            f"(lambda l: (l.add('Lunch at cafe', -80), l.add('dinner', -200), l.find('lunch')))(Ledger({_TMP}))[2] == ['Lunch at cafe']",
+        ],
+    },
+    {
+        "module": "order_system",
+        "setup": ORDER_SETUP,
+        "goal": "修改 order_system.py:在 Order 加上 apply_coupon(code):'SAVE10' 打 9 折、'SAVE20' 打 8 折,其他代碼丟 ValueError;"
+                "一張訂單只能套用一個優惠碼,再套用第二個要丟 ValueError;套用後 total() 回傳折扣後金額(四捨五入到小數 2 位),"
+                "subtotal() 不變;summary() 最後一行的 total 也要是折扣後金額;原本其他行為都不能改變,並寫測試",
+        "checks": [
+            f"(lambda o: (o.add_item('a', 2), o.add_item('b'), o.apply_coupon('SAVE10'), o.total()))(Order({_CAT}))[3] == 20.25",
+            f"(lambda o: (o.add_item('a', 2), o.add_item('b'), o.apply_coupon('SAVE20'), o.total()))(Order({_CAT}))[3] == 18.0",
+            f"(lambda o: (o.add_item('a', 2), o.add_item('b'), o.apply_coupon('SAVE10'), o.subtotal()))(Order({_CAT}))[3] == 22.5",
+            f"raises(ValueError, lambda: Order({_CAT}).apply_coupon('FREE'))",
+            f"(lambda o: (o.add_item('a'), o.apply_coupon('SAVE10'), raises(ValueError, lambda: o.apply_coupon('SAVE20'))))(Order({_CAT}))[2]",
+            f"(lambda o: (o.add_item('a', 2), o.add_item('b'), o.apply_coupon('SAVE10'), o.summary().splitlines()[-1]))(Order({_CAT}))[3] == 'total = 20.25'",
+            f"(lambda o: (o.add_item('a', 2), o.add_item('b'), o.total(), o.summary()))(Order({_CAT}))[2:] == (22.5, 'Apple x2 = 20\\nBread x1 = 2.5\\ntotal = 22.5')",
+            f"raises(KeyError, lambda: Order({_CAT}).add_item('zzz'))",
+            "raises(ValueError, lambda: (lambda c: (c.add(Product('a', 'A', 1)), c.add(Product('a', 'B', 2))))(Catalog()))",
+        ],
+    },
+]
+for _t in MEDIUM_TASKS:
+    _t["holdout"] = True
+    _t["medium"] = True
+
 REPORT_FILE = "batch_report.txt"
 FULL_LOG_FILE = "batch_full_log.txt"
 SHOW_CODE = True   # 報告裡附上每次產出的模組程式碼
@@ -325,6 +442,23 @@ class _Tee(io.TextIOBase):
     def flush(self):
         for st in self.streams:
             st.flush()
+
+
+class _LiveFile(io.TextIOBase):
+    """邊跑邊把輸出接在檔案後面，每次都馬上寫進磁碟（當機時才看得到停在哪一步）"""
+
+    def __init__(self, path):
+        self.path = path
+
+    def write(self, s):
+        try:
+            with open(self.path, "a", encoding="utf-8") as f:
+                f.write(s)
+                f.flush()
+                os.fsync(f.fileno())
+        except OSError:
+            pass
+        return len(s)
 
 
 _CHECK_SCRIPT = r'''
@@ -422,13 +556,13 @@ def classify(passed: bool, checks: list) -> str:
 def selected_tasks(run: str = RUN, only: list = None) -> list[dict]:
     only = ONLY if only is None else only
     if only:
-        pool = TASKS + HOLDOUT_TASKS + BENCH_TASKS
+        pool = TASKS + HOLDOUT_TASKS + BENCH_TASKS + MEDIUM_TASKS
         unknown = [m for m in only if m not in {t["module"] for t in pool}]
         if unknown:
             print(f"⚠ ONLY 裡找不到這些題目：{unknown}（可用的有：{[t['module'] for t in pool]}）")
         return [t for t in pool if t["module"] in only]
     return ((TASKS if run in ("all", "train") else []) + (HOLDOUT_TASKS if run in ("all", "holdout") else [])
-            + (BENCH_TASKS if run in ("all", "bench") else []))
+            + (BENCH_TASKS if run in ("all", "bench") else []) + (MEDIUM_TASKS if run == "medium" else []))
 
 
 def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, full_log_file=FULL_LOG_FILE,
@@ -451,16 +585,18 @@ def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, 
                          + (f"快篩 ONLY={ONLY} 每題 {ONLY_REPEATS} 次，" if ONLY else f"舊題每題 {repeats} 次、新題每題 {holdout_repeats} 次，")
                          + f"解法庫 {LIBRARY}（開始時可用 {len(lib.active()) if lib is not None and LIBRARY != 'off' else 0} 條）", ""]
     full_log: list[str] = []
+    _save(full_log_file, [f"（批次 {datetime.now():%Y-%m-%d %H:%M} 開始，跑完每一次會整理成完整內容）"])
     totals: dict[str, int] = {}
     per_task: dict[str, list[str]] = {}
     check_totals: dict[str, list[int]] = {}
 
-    holdout_names = {t["module"] for t in tasks if t.get("holdout") and not t.get("bench")}
+    holdout_names = {t["module"] for t in tasks if t.get("holdout") and not t.get("bench") and not t.get("medium")}
     bench_names = {t["module"] for t in tasks if t.get("bench")}
+    medium_names = {t["module"] for t in tasks if t.get("medium")}
     for t in tasks:
         n_rep = ONLY_REPEATS if ONLY else holdout_repeats if t.get("holdout") else repeats
         for k in range(1, n_rep + 1):
-            tag = f"{'【新基準】' if t.get('bench') else '【新題】' if t.get('holdout') else ''}{t['module']} 第 {k}/{n_rep} 次"
+            tag = f"{'【中等】' if t.get('medium') else '【新基準】' if t.get('bench') else '【新題】' if t.get('holdout') else ''}{t['module']} 第 {k}/{n_rep} 次"
             print(f"\n{'=' * 20} {tag} {'=' * 20}")
             clean(t["module"], GENERATED_CODE_DIR, GENERATED_TEST_DIR)
             if t.get("setup"):   # 修改模式的題目：先放好既有檔案
@@ -470,7 +606,9 @@ def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, 
             buf = io.StringIO()
             start = time.time()
             err = ""
-            with contextlib.redirect_stdout(_Tee(sys.stdout, buf)):
+            live = _LiveFile(full_log_file)
+            live.write(f"\n{'=' * 20} {tag}（{datetime.now():%H:%M:%S} 開始）{'=' * 20}\n")
+            with contextlib.redirect_stdout(_Tee(sys.stdout, buf, live)):
                 try:
                     agent.run(t["goal"])
                 except Exception as e:   # 單次失敗不要中斷整批
@@ -515,18 +653,20 @@ def run_batch(agent=None, tasks=None, repeats=REPEATS, report_file=REPORT_FILE, 
             report.append("")
 
             # 每跑完一次就存檔，中途關掉也不會全部白跑
-            _save(report_file, report + _footer(per_task, check_totals, totals, holdout_names, bench_names))
+            _save(report_file, report + _footer(per_task, check_totals, totals, holdout_names, bench_names, medium_names))
             _save(full_log_file, full_log)
 
     print(f"\n完成，報告：{os.path.abspath(report_file)}")
     return per_task, totals
 
 
-def _footer(per_task, check_totals, totals, holdout_names=frozenset(), bench_names=frozenset()) -> list[str]:
+def _footer(per_task, check_totals, totals, holdout_names=frozenset(), bench_names=frozenset(),
+            medium_names=frozenset()) -> list[str]:
     out = ["", "=" * 50, "總表", "=" * 50]
-    for title, group in (("舊題（會依失敗來改程式）", [m for m in per_task if m not in holdout_names | bench_names]),
+    for title, group in (("舊題（會依失敗來改程式）", [m for m in per_task if m not in holdout_names | bench_names | medium_names]),
                          ("新題（只看不改）", [m for m in per_task if m in holdout_names]),
-                         ("新基準（只看不改；修改既有檔案、多類別）", [m for m in per_task if m in bench_names])):
+                         ("新基準（只看不改；修改既有檔案、多類別）", [m for m in per_task if m in bench_names]),
+                         ("中等題（試天花板，只看不改）", [m for m in per_task if m in medium_names])):
         if not group:
             continue
         out.append(f"── {title}")

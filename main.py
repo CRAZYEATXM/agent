@@ -75,6 +75,9 @@ PROTECTED_CORE_FILES = {
 # ======================================================================
 
 K_SAMPLES = 5
+BASE_DIR = "code_library"   # 底稿庫：放你準備好的程式，寫新元件時找最像的一份當基礎改寫
+BASE_MIN_SCORE = 0.70       # 相似度門檻（第一批：真的相似 0.74～0.80，不相干的最高 0.69；log 會印出每次的分數）
+BASE_EMBED_CHARS = 1200     # 一份底稿送去轉向量的字元上限
 SAMPLE_TEMPS = [0.1, 0.6, 0.7, 0.8, 0.8]
 ENOUGH_PASSING = 2
 MAX_DEBUG = 3
@@ -116,6 +119,7 @@ class Unit:
     others: frozenset = frozenset()                  # 同模組其他元件的名稱：這個元件的程式碼裡不准出現它們的定義
     lessons_used: list = field(default_factory=list)   # 這次除錯時放進提示詞的 lessons 條目
     refs: list = field(default_factory=list)   # 從解法庫找到的類似元件（只放進實作腦的提示詞）
+    base: dict | None = None   # 底稿庫找到的相近程式（多寫一份「以底稿改寫」的版本，和一般版本一起比）
     deps: list[str] = field(default_factory=list)    # 這個元件用到的同模組其他元件（含間接）
     context: str = ""                                 # 那些元件目前的程式碼（驗證時一起放進檔案）
     rules: list[str] = field(default_factory=list)   # 規則步驟列出的規則（一條一行）
@@ -453,12 +457,16 @@ def extract_code(text: str, name: str) -> str | None:
 
 # ───────────────────────── 子行程驗證 ─────────────────────────
 _EVAL_SCRIPT = r'''
-import ast, json, math, sys
+import ast, json, math, os, sys
 data = json.load(sys.stdin)
 res = []
-for ex in data["examples"]:
+base = os.getcwd()
+for i, ex in enumerate(data["examples"]):
     ns = {"__name__": "candidate"}
     try:
+        d = os.path.join(base, str(i))   # 每個範例在自己的空資料夾裡跑，寫出的檔案不會留給下一個範例
+        os.makedirs(d, exist_ok=True)
+        os.chdir(d)
         exec(compile(data["code"], "<candidate>", "exec"), ns)
         tree = ast.parse(ex["snippet"])
         *head, last = tree.body
@@ -1688,6 +1696,17 @@ def too_many_suspects(n: int, picked: list[Example], unit: "Unit") -> bool:
 def implement_unit(unit: Unit, llm, log=print, lesson_store=None) -> None:
   """產生 k 份、驗證、排除可疑範例、必要時除錯；結果寫回 unit"""
   cands: list[tuple[str, list[dict]]] = []  # (code, results)
+  base_code = None
+  if unit.base:   # 底稿版放在第一個：通過數一樣時優先選它
+    text = llm(base_prompt(unit), temperature=SAMPLE_TEMPS[0])
+    code = _code_for(unit, text)
+    if code:
+      res = _ev(unit, code, unit.examples)
+      log(f"   · 底稿版：通過 {sum(r['ok'] for r in res)}/{len(res)}")
+      cands.append((code, res))
+      base_code = code
+    else:
+      log(f"   · 底稿版：沒有可用的程式碼（{why_no_code(text, unit.name)}）")
   for i in range(K_SAMPLES):
     text = llm(impl_prompt(unit), temperature=SAMPLE_TEMPS[i % len(SAMPLE_TEMPS)])
     code = _code_for(unit, text)
@@ -1738,6 +1757,8 @@ def implement_unit(unit: Unit, llm, log=print, lesson_store=None) -> None:
     cands = [(c, _ev(unit, c, keep)) for c, _ in cands]
   best_code, best_res = max(cands, key=lambda it: sum(r["ok"] for r in it[1]))
   best_n = sum(r["ok"] for r in best_res)
+  if base_code is not None and best_code == base_code:
+    log("   · 選用底稿版本")
 
   rounds = 0
   notes: list[str] = []          # 本次執行累積的教訓：lessons 解法、各輪診斷
@@ -1999,10 +2020,21 @@ def build_module_source(units: list[Unit]) -> str:
 
 def build_test_source(module: str, units: list[Unit], star: bool = False) -> str:
   names = ", ".join(u.name for u in units if u.code)
-  lines = ["import unittest"] + ([f"from {module} import {names}"] if names else [])
+  lines = ["import os as _os", "import shutil as _shutil", "import tempfile as _tempfile", "import unittest"]
+  lines += [f"from {module} import {names}"] if names else []
   if star:   # 修改模式的範例可能也用到檔案裡其他既有名稱
     lines.append(f"from {module} import *  # noqa: F401,F403")
-  lines += ["", "", "class TestGenerated(unittest.TestCase):"]
+  lines += ["", "", "class TestGenerated(unittest.TestCase):",
+            "    # 每個測試在自己的暫存資料夾裡跑：寫出的檔案不會影響其他測試，也不會留在專案資料夾",
+            "    def setUp(self):",
+            "        self._old_cwd = _os.getcwd()",
+            "        self._tmp_dir = _tempfile.mkdtemp()",
+            "        _os.chdir(self._tmp_dir)",
+            "",
+            "    def tearDown(self):",
+            "        _os.chdir(self._old_cwd)",
+            "        _shutil.rmtree(self._tmp_dir, ignore_errors=True)",
+            ""]
   n = 0
   for u in units:
     if not u.code:
@@ -2235,6 +2267,8 @@ _STAT_PATTERNS = [   # (名稱, log 訊息裡的特徵字)
     ("規格:名稱對不上重問", "名稱對不上"),
     ("規格:邊界範例", "邊界腦："),
     ("規格:矛盾範例", "矛盾範例："),
+    ("底稿:找到", "📚 底稿："),
+    ("底稿:採用", "選用底稿版本"),
     ("實作:可疑範例排除", "範例可疑已排除"),
     ("實作:lessons命中", "Lessons 命中"),
     ("實作:lessons奏效", "經驗再度奏效"),
@@ -2340,6 +2374,72 @@ def _unit_summary(units: list[Unit]) -> list[dict]:
   ]
 
 
+class BaseLibrary:
+  """底稿庫：把資料夾裡每個 .py 的頂層類別／函式切成一份一份底稿（附上檔案開頭的說明和 import），
+  用 embedding 找和新元件最像的一份。embed(texts) -> 向量 list"""
+
+  def __init__(self, folder: str, embed):
+    self.embed = embed
+    self.items: list[dict] = []
+    for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+      if not fn.endswith(".py") or fn.startswith("_"):
+        continue
+      try:
+        with open(os.path.join(folder, fn), encoding="utf-8") as f:
+          src = f.read()
+        tree = ast.parse(src)
+      except (OSError, SyntaxError, UnicodeDecodeError):
+        continue
+      doc = ast.get_docstring(tree) or ""
+      imports = "\n".join(ast.get_source_segment(src, n) for n in tree.body
+                          if isinstance(n, (ast.Import, ast.ImportFrom)))
+      for n in tree.body:
+        if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and not n.name.startswith("_"):
+          seg = ast.get_source_segment(src, n) or ""
+          code = (imports + "\n\n\n" if imports else "") + seg
+          self.items.append({"file": fn[:-3], "name": n.name, "code": code,
+                             "text": (doc + "\n" + seg)[:BASE_EMBED_CHARS]})
+    self.vecs = [self._norm(v) for v in embed([it["text"] for it in self.items])] if self.items else []
+
+  @staticmethod
+  def _norm(v) -> list[float]:
+    v = [float(x) for x in v]
+    n = math.sqrt(sum(x * x for x in v)) or 1.0
+    return [x / n for x in v]
+
+  def search(self, query: str):
+    """回傳 (相似度, 底稿) 或 None"""
+    if not self.items:
+      return None
+    q = self._norm(self.embed([query])[0])
+    scored = [(sum(a * b for a, b in zip(q, v)), it) for v, it in zip(self.vecs, self.items)]
+    return max(scored, key=lambda x: x[0])
+
+
+def find_base(unit: Unit, bases, log=print) -> None:
+  """新建元件時找最像的底稿；不論有沒有採用都把分數印出來（用來校準門檻）"""
+  unit.base = None
+  if bases is None or unit.existing:
+    return
+  hit = bases.search(f"{unit.signature}\n{unit.doc}")
+  if hit is None:
+    return
+  score, it = hit
+  if score >= BASE_MIN_SCORE:
+    unit.base = it
+    log(f"   📚 底稿：{unit.name} ← {it['file']}.{it['name']}（相似度 {score:.2f}）")
+  else:
+    log(f"   · 底稿：{unit.name} 最像 {it['file']}.{it['name']}（相似度 {score:.2f}，未達 {BASE_MIN_SCORE}，不採用）")
+
+
+def base_prompt(unit: Unit) -> str:
+  return impl_prompt(unit) + (
+      "\n底稿（一份做類似事情的現成程式，請以它為基礎改寫成上面要求的元件）：\n"
+      f"```python\n{unit.base['code'].rstrip()}\n```\n"
+      f"改寫時：名稱改成 {unit.name}；參數、回傳值、丟出的例外一律照上面的題目、說明和範例；"
+      "題目沒要求的方法和行為刪掉；底稿裡和題目要求相同的做法可以照用。\n")
+
+
 def find_refs(unit: Unit, solutions, module: str, log=print) -> None:
   """從解法庫找類似的元件，只給實作腦參考寫法"""
   unit.refs = []
@@ -2391,6 +2491,7 @@ def run_pipeline(
     existing_path: str | None = None,
     test_path: str | None = None,
     solutions=None,
+    bases=None,
 ) -> dict:
   """llm(prompt, temperature=...) -> str。回傳摘要 dict。
   existing_path 指向既有檔案時進入修改模式：只改需要改的元件，其餘原封不動。"""
@@ -2507,6 +2608,8 @@ def run_pipeline(
         u.assemble = lambda code, ctx_code=u.context: ctx_code + "\n\n" + code
     log(f"🛠 實作腦：{u.name}")
     find_refs(u, solutions, module, log)
+    if not modify:
+      find_base(u, bases, log)
     implement_unit(u, llm, log, lesson_store)
     if not modify and u.deps and u.code and not u.passed_all:
       dep_units = [x for x in units if x.name in u.deps and x.code]
@@ -2632,6 +2735,16 @@ class CodeAgent:
     self.lesson_store = LessonStore(cache_dir=cache_dir)
     # 解法庫：存下自己寫過、通過測試的元件，寫類似的東西時參考
     self.solutions = SolutionLibrary(cache_dir=cache_dir)
+    # 底稿庫：code_library/ 裡你準備的程式（用同一個 embedding 模型，不另外佔顯存）
+    self.bases = None
+    if os.path.isdir(BASE_DIR):
+      try:
+        model = self.retriever.model
+        self.bases = BaseLibrary(BASE_DIR, lambda texts: model.encode(texts, normalize_embeddings=True))
+        print(f"📚 底稿庫：{len(self.bases.items)} 份（{BASE_DIR}/）")
+      except Exception as e:
+        print(f"⚠️ 底稿庫載入失敗（{e}），這次不使用")
+        self.bases = None
     # 記錄最近一次 run() 的任務摘要，供後續跨輪任務接續參考
     self.last_run_summary: dict | None = None
 
@@ -2822,7 +2935,7 @@ class CodeAgent:
       result = run_pipeline(
           goal, llm, log=print, lesson_store=self.lesson_store if USE_LESSONS else None, avoid_names=taken,
           existing_path=target_file if target_exists else None, test_path=test_file,
-          solutions=getattr(self, "solutions", None),
+          solutions=getattr(self, "solutions", None), bases=getattr(self, "bases", None),
       )
     except Exception as e:   # 程式本身出錯：也要留下記錄，再照常往外丟
       import traceback

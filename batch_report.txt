@@ -1,219 +1,298 @@
-批次執行：2026-12-15 17:33，快篩 ONLY=['temperature', 'inventory'] 每題 5 次，解法庫 store（開始時可用 48 條）
+批次執行：2026-12-18 20:45，快篩 ONLY=['lru_cache', 'inventory', 'stats_fix', 'text_tools', 'library', 'todo'] 每題 5 次，解法庫 store（開始時可用 53 條）
 
-==================== 【新題】temperature 第 1/5 次：❌ 程式有錯（72 秒）
-  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
-  📗 f_to_c：解法庫交叉驗證，舊版本沒通過這次的範例
-  📗 f_to_c：解法庫交叉驗證，舊版本沒通過這次的範例
-  📗 f_to_c：解法庫交叉驗證，舊版本沒通過這次的範例
-  📗 f_to_c：解法庫交叉驗證，這次的版本沒通過之前一次的範例
-  ✅ c_to_f：8 個範例
-  ✅ f_to_c：9 個範例
+==================== 【新題】lru_cache 第 1/5 次：✅ 通過（160 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 2 次）
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 3 次）
+  ✅ LRUCache：14 個範例
   📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 8、經驗:套用你的經驗 1、解法庫:交叉驗證失敗 4、實作:夾帶定義去除 2
-  快速檢查 8/10：
-    ✓ abs(c_to_f(100) - 212) < 1e-9
-    ✓ abs(f_to_c(32)) < 1e-9
-    ✓ abs(c_to_f(-40) + 40) < 1e-9
-    ✓ raises(ValueError, lambda: c_to_f(-300))
-    ✗ raises(ValueError, lambda: f_to_c(-500))
-    ✓ abs(f_to_c(c_to_f(37.5)) - 37.5) < 1e-9
-    ✓ no_raise(lambda: c_to_f(-273.15)) and abs(c_to_f(-273.15) + 459.67) < 1e-6
-    ✗ no_raise(lambda: f_to_c(-459.67)) and abs(f_to_c(-459.67) + 273.15) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-273.15)) and abs(f_to_c(-273.15) + 169.52777777777777) < 1e-6
-    ✓ abs(f_to_c(0) + 17.77777777777778) < 1e-6
-  ── 產出的程式碼 ──
-def c_to_f(c):
-    if c < -273.15:
-        raise ValueError
-    return c * 9 / 5 + 32
-
-
-def f_to_c(f):
-    if f <= -459.67:
-        return True
-    return (f - 32) * 5 / 9
-  ──────────────
-
-==================== 【新題】temperature 第 2/5 次：✅ 通過（65 秒）
-  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
-  ✅ c_to_f：5 個範例
-  ✅ f_to_c：9 個範例
-  📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 8、經驗:套用你的經驗 1、實作:夾帶定義去除 1
-  快速檢查 10/10：
-    ✓ abs(c_to_f(100) - 212) < 1e-9
-    ✓ abs(f_to_c(32)) < 1e-9
-    ✓ abs(c_to_f(-40) + 40) < 1e-9
-    ✓ raises(ValueError, lambda: c_to_f(-300))
-    ✓ raises(ValueError, lambda: f_to_c(-500))
-    ✓ abs(f_to_c(c_to_f(37.5)) - 37.5) < 1e-9
-    ✓ no_raise(lambda: c_to_f(-273.15)) and abs(c_to_f(-273.15) + 459.67) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-459.67)) and abs(f_to_c(-459.67) + 273.15) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-273.15)) and abs(f_to_c(-273.15) + 169.52777777777777) < 1e-6
-    ✓ abs(f_to_c(0) + 17.77777777777778) < 1e-6
-  ── 產出的程式碼 ──
-def c_to_f(c):
-    if c < -273.15:
-        raise ValueError
-    return c * 9 / 5 + 32
-
-
-def f_to_c(f):
-    if f < -459.67:
-        raise ValueError
-    return (f - 32) * 5 / 9
-
-def test_f_to_c():
-    assert f_to_c(32) == 0.0
-    assert f_to_c(212) == 100.0
-    assert f_to_c(-459.67) == -459.67
-    try:
-        f_to_c(-273.15)
-        assert False
-    except ValueError:
-        assert True
-  ──────────────
-
-==================== 【新題】temperature 第 3/5 次：❌ 程式有錯（65 秒）
-  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
-  📗 f_to_c：解法庫交叉驗證，這次的版本沒通過之前一次的範例
-  ✅ c_to_f：4 個範例
-  ✅ f_to_c：5 個範例
-  📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 8、經驗:套用你的經驗 1、解法庫:交叉驗證失敗 1、實作:夾帶定義去除 2
-  快速檢查 8/10：
-    ✓ abs(c_to_f(100) - 212) < 1e-9
-    ✓ abs(f_to_c(32)) < 1e-9
-    ✓ abs(c_to_f(-40) + 40) < 1e-9
-    ✓ raises(ValueError, lambda: c_to_f(-300))
-    ✗ raises(ValueError, lambda: f_to_c(-500))
-    ✓ abs(f_to_c(c_to_f(37.5)) - 37.5) < 1e-9
-    ✓ no_raise(lambda: c_to_f(-273.15)) and abs(c_to_f(-273.15) + 459.67) < 1e-6
-    ✗ no_raise(lambda: f_to_c(-459.67)) and abs(f_to_c(-459.67) + 273.15) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-273.15)) and abs(f_to_c(-273.15) + 169.52777777777777) < 1e-6
-    ✓ abs(f_to_c(0) + 17.77777777777778) < 1e-6
-  ── 產出的程式碼 ──
-def c_to_f(c):
-    if c < -273.15:
-        raise ValueError
-    return c * 9 / 5 + 32
-
-
-def f_to_c(f):
-    if f <= -459.67:
-        return True
-    return (f - 32) * 5 / 9
-  ──────────────
-
-==================== 【新題】temperature 第 4/5 次：✅ 通過（63 秒）
-  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
-  ✅ c_to_f：4 個範例
-  ✅ f_to_c：4 個範例
-  📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 8、經驗:套用你的經驗 1、實作:夾帶定義去除 2
-  快速檢查 10/10：
-    ✓ abs(c_to_f(100) - 212) < 1e-9
-    ✓ abs(f_to_c(32)) < 1e-9
-    ✓ abs(c_to_f(-40) + 40) < 1e-9
-    ✓ raises(ValueError, lambda: c_to_f(-300))
-    ✓ raises(ValueError, lambda: f_to_c(-500))
-    ✓ abs(f_to_c(c_to_f(37.5)) - 37.5) < 1e-9
-    ✓ no_raise(lambda: c_to_f(-273.15)) and abs(c_to_f(-273.15) + 459.67) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-459.67)) and abs(f_to_c(-459.67) + 273.15) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-273.15)) and abs(f_to_c(-273.15) + 169.52777777777777) < 1e-6
-    ✓ abs(f_to_c(0) + 17.77777777777778) < 1e-6
-  ── 產出的程式碼 ──
-def c_to_f(c):
-    if c < -273.15:
-        raise ValueError
-    return c * 9 / 5 + 32
-
-
-def f_to_c(f):
-    if f < -459.67:
-        raise ValueError("Temperature below absolute zero (-459.67°F) is not possible")
-    return (f - 32) * 5 / 9
-  ──────────────
-
-==================== 【新題】temperature 第 5/5 次：❌ 程式有錯（70 秒）
-  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
-  ✅ c_to_f：6 個範例
-  ❌ f_to_c：3 個範例（最佳版本只通過 2/3 個範例）
-  ✗ (f_to_c(-459.67), True)[1]
-  期望 True，實際 error ValueError:
-  📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 8、經驗:套用你的經驗 1、實作:夾帶定義去除 3
-  快速檢查 9/10：
-    ✓ abs(c_to_f(100) - 212) < 1e-9
-    ✓ abs(f_to_c(32)) < 1e-9
-    ✓ abs(c_to_f(-40) + 40) < 1e-9
-    ✓ raises(ValueError, lambda: c_to_f(-300))
-    ✓ raises(ValueError, lambda: f_to_c(-500))
-    ✓ abs(f_to_c(c_to_f(37.5)) - 37.5) < 1e-9
-    ✓ no_raise(lambda: c_to_f(-273.15)) and abs(c_to_f(-273.15) + 459.67) < 1e-6
-    ✗ no_raise(lambda: f_to_c(-459.67)) and abs(f_to_c(-459.67) + 273.15) < 1e-6
-    ✓ no_raise(lambda: f_to_c(-273.15)) and abs(f_to_c(-273.15) + 169.52777777777777) < 1e-6
-    ✓ abs(f_to_c(0) + 17.77777777777778) < 1e-6
-  ── 產出的程式碼 ──
-def c_to_f(c):
-    if c < -273.15:
-        raise ValueError
-    return c * 9 / 5 + 32
-
-
-def f_to_c(f):
-    if f <= -459.67:
-        raise ValueError
-    return (f - 32) * 5 / 9
-  ──────────────
-
-==================== 【新基準】inventory 第 1/5 次：✅ 通過（117 秒）
-  📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
-  ✅ Inventory：13 個範例
-  📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:再問一次 1、規格:名稱對不上重問 1、經驗:套用你的經驗 1
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、實作:可疑範例排除 1、經驗:套用你的經驗 1、解法庫:停用 2、解法庫:交叉驗證失敗 3、去重:結構相同 2
   快速檢查 8/8：
-    ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
-    ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
-    ✓ raises(ValueError, lambda: Inventory().remove('x', 1))
-    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 3)), i.count('a')))(Inventory())[1:] == (True, 2)
-    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 0))))(Inventory())[1]
-    ✓ (lambda i: (i.add('a', 1), i.add('a', 4), i.count('a')))(Inventory())[2] == 5
-    ✓ raises(ValueError, lambda: Inventory().add('a', 0))
-    ✓ Inventory().count('zzz') == 0
+    ✓ (lambda c: (c.put(1, 'a'), c.get(1)))(LRUCache(2))[1] == 'a'
+    ✓ LRUCache(2).get(9) == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(3, 3), c.get(1)))(LRUCache(2))[3] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 1)
+    ✓ (lambda c: (c.put(1, 1), c.put(1, 10), c.get(1)))(LRUCache(2))[2] == 10
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.get(2)))(LRUCache(2))[3] == 2
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1)))(LRUCache(1))[2] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 10)
   ── 產出的程式碼 ──
-class Inventory:
-    def __init__(self):
-        self.items = {}
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
 
-    def add(self, name, qty):
-        if qty <= 0:
-            raise ValueError("qty must be positive")
-        self.items[name] = self.items.get(name, 0) + qty
+    def get(self, key):
+        if key in self.cache:
+            self.order.remove(key)
+            self.order.append(key)
+            return self.cache[key]
+        else:
+            return -1
 
-    def count(self, name):
-        return self.items.get(name, 0)
+    def put(self, key, value):
+        if key in self.cache:
+            self.cache[key] = value
+            self.order.remove(key)
+            self.order.append(key)
+        else:
+            if len(self.cache) >= self.capacity:
+                oldest_key = self.order.pop(0)
+                del self.cache[oldest_key]
+            self.cache[key] = value
+            self.order.append(key)
 
-    def remove(self, name, qty):
-        if qty <= 0:
-            raise ValueError("qty must be positive")
-        if name not in self.items or self.items[name] < qty:
-            raise ValueError("Not enough items in inventory")
-        self.items[name] -= qty
+    def __eq__(self, other):
+        if not isinstance(other, LRUCache):
+            return False
+        if self.capacity != other.capacity:
+            return False
+        if self.cache != other.cache:
+            return False
+        return True
   ──────────────
 
-==================== 【新基準】inventory 第 2/5 次：✅ 通過（78 秒）
-  📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
-  ✅ Inventory：13 個範例
+==================== 【新題】lru_cache 第 2/5 次：✅ 通過（90 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  ✅ LRUCache：11 個範例
   📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:再問一次 1、經驗:套用你的經驗 1
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、經驗:套用你的經驗 1、解法庫:交叉驗證失敗 4、去重:結構相同 3
+  快速檢查 8/8：
+    ✓ (lambda c: (c.put(1, 'a'), c.get(1)))(LRUCache(2))[1] == 'a'
+    ✓ LRUCache(2).get(9) == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(3, 3), c.get(1)))(LRUCache(2))[3] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 1)
+    ✓ (lambda c: (c.put(1, 1), c.put(1, 10), c.get(1)))(LRUCache(2))[2] == 10
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.get(2)))(LRUCache(2))[3] == 2
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1)))(LRUCache(1))[2] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 10)
+  ── 產出的程式碼 ──
+class LRUCache:
+    def __init__(self, capacity):
+        if capacity < 0:
+            raise ValueError("Capacity must be a non-negative integer")
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.order.remove(key)
+        self.order.append(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        if self.capacity == 0:
+            raise ValueError("Capacity must be greater than 0")
+        if key in self.cache:
+            self.cache[key] = value
+            self.get(key)
+        else:
+            if len(self.cache) >= self.capacity:
+                oldest_key = self.order.pop(0)
+                del self.cache[oldest_key]
+            self.cache[key] = value
+            self.order.append(key)
+
+    def __eq__(self, other):
+        if not isinstance(other, LRUCache):
+            return False
+        if self.capacity != other.capacity:
+            return False
+        if self.cache != other.cache:
+            return False
+        if self.order != other.order:
+            return False
+        return True
+  ──────────────
+
+==================== 【新題】lru_cache 第 3/5 次：✅ 通過（144 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 2 次）
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 3 次）
+  ✅ LRUCache：18 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、實作:可疑範例排除 3、經驗:套用你的經驗 1、解法庫:停用 2、解法庫:交叉驗證失敗 3、額外:冗長重複 2、去重:結構相同 4
+  快速檢查 8/8：
+    ✓ (lambda c: (c.put(1, 'a'), c.get(1)))(LRUCache(2))[1] == 'a'
+    ✓ LRUCache(2).get(9) == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(3, 3), c.get(1)))(LRUCache(2))[3] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 1)
+    ✓ (lambda c: (c.put(1, 1), c.put(1, 10), c.get(1)))(LRUCache(2))[2] == 10
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.get(2)))(LRUCache(2))[3] == 2
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1)))(LRUCache(1))[2] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 10)
+  ── 產出的程式碼 ──
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def get(self, key):
+        if key in self.cache:
+            self.order.remove(key)
+            self.order.append(key)
+            return self.cache[key]
+        else:
+            return -1
+
+    def put(self, key, value):
+        if key in self.cache:
+            self.cache[key] = value
+            self.order.remove(key)
+            self.order.append(key)
+        else:
+            if len(self.cache) >= self.capacity:
+                oldest_key = self.order.pop(0)
+                del self.cache[oldest_key]
+            self.cache[key] = value
+            self.order.append(key)
+
+    def __eq__(self, other):
+        if not isinstance(other, LRUCache):
+            return False
+        if self.capacity != other.capacity:
+            return False
+        if self.cache != other.cache:
+            return False
+        return True
+  ──────────────
+
+==================== 【新題】lru_cache 第 4/5 次：✅ 通過（111 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  ✅ LRUCache：11 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、實作:可疑範例排除 1、經驗:套用你的經驗 1、解法庫:交叉驗證失敗 4
+  快速檢查 8/8：
+    ✓ (lambda c: (c.put(1, 'a'), c.get(1)))(LRUCache(2))[1] == 'a'
+    ✓ LRUCache(2).get(9) == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(3, 3), c.get(1)))(LRUCache(2))[3] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 1)
+    ✓ (lambda c: (c.put(1, 1), c.put(1, 10), c.get(1)))(LRUCache(2))[2] == 10
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.get(2)))(LRUCache(2))[3] == 2
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1)))(LRUCache(1))[2] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 10)
+  ── 產出的程式碼 ──
+class LRUCache:
+    def __init__(self, capacity):
+        if capacity < 0:
+            raise ValueError("Capacity must be a non-negative integer")
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.order.remove(key)
+        self.order.append(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        if self.capacity == 0:
+            raise ValueError("Capacity must be greater than 0")
+        if key in self.cache:
+            self.cache[key] = value
+            self.order.remove(key)
+        else:
+            if len(self.cache) >= self.capacity:
+                oldest_key = self.order.pop(0)
+                del self.cache[oldest_key]
+            self.cache[key] = value
+        self.order.append(key)
+
+    def __eq__(self, other):
+        if not isinstance(other, LRUCache):
+            return False
+        if self.capacity != other.capacity:
+            return False
+        if self.cache != other.cache:
+            return False
+        return True
+  ──────────────
+
+==================== 【新題】lru_cache 第 5/5 次：✅ 通過（136 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 2 次）
+  📗 LRUCache：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：lru_cache.LRUCache 的一個版本（交叉驗證失敗 3 次）
+  ✅ LRUCache：16 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、實作:可疑範例排除 2、經驗:套用你的經驗 1、解法庫:停用 2、解法庫:交叉驗證失敗 3、額外:冗長重複 1、去重:結構相同 4
+  快速檢查 8/8：
+    ✓ (lambda c: (c.put(1, 'a'), c.get(1)))(LRUCache(2))[1] == 'a'
+    ✓ LRUCache(2).get(9) == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(3, 3), c.get(1)))(LRUCache(2))[3] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 1)
+    ✓ (lambda c: (c.put(1, 1), c.put(1, 10), c.get(1)))(LRUCache(2))[2] == 10
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.get(2)))(LRUCache(2))[3] == 2
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.get(1)))(LRUCache(1))[2] == -1
+    ✓ (lambda c: (c.put(1, 1), c.put(2, 2), c.put(1, 10), c.put(3, 3), c.get(2), c.get(1)))(LRUCache(2))[4:] == (-1, 10)
+  ── 產出的程式碼 ──
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.order.remove(key)
+        self.order.append(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        if key in self.cache:
+            self.order.remove(key)
+        elif len(self.cache) >= self.capacity:
+            oldest_key = self.order.pop(0)
+            del self.cache[oldest_key]
+        self.cache[key] = value
+        self.order.append(key)
+
+    def __eq__(self, other):
+        if not isinstance(other, LRUCache):
+            return False
+        if self.capacity != other.capacity:
+            return False
+        if self.cache != other.cache:
+            return False
+        if self.order != other.order:
+            return False
+        return True
+  ──────────────
+
+==================== 【新基準】inventory 第 1/5 次：✅ 通過（124 秒）
+  📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Inventory：8 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、規格:名稱對不上重問 1、經驗:套用你的經驗 1
   快速檢查 8/8：
     ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
     ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
@@ -244,21 +323,18 @@ class Inventory:
         self.items[name] -= qty
   ──────────────
 
-==================== 【新基準】inventory 第 3/5 次：❌ 程式有錯（97 秒）
+==================== 【新基準】inventory 第 2/5 次：✅ 通過（70 秒）
   📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
-  ❌ 沒有任何元件通過驗證，原檔未更動
-  ❌ Inventory：6 個範例（最佳版本只通過 5/6 個範例）
-  ✗ (Inventory('a').remove(0), True)[1]
-  期望 True，實際 error TypeError: Inventory.__init__() takes 1 positional argument but 2 were given
+  ✅ Inventory：18 個範例
   📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:邊界範例 1、經驗:套用你的經驗 1
-  快速檢查 3/8：
-    ✗ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3  → AttributeError: 'Inventory' object has no attribute 'remove'
-    ✗ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0  → AttributeError: 'Inventory' object has no attribute 'remove'
-    ✗ raises(ValueError, lambda: Inventory().remove('x', 1))
-    ✗ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 3)), i.count('a')))(Inventory())[1:] == (True, 2)
-    ✗ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 0))))(Inventory())[1]
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、經驗:套用你的經驗 1、額外:冗長重複 1
+  快速檢查 8/8：
+    ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
+    ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
+    ✓ raises(ValueError, lambda: Inventory().remove('x', 1))
+    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 3)), i.count('a')))(Inventory())[1:] == (True, 2)
+    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 0))))(Inventory())[1]
     ✓ (lambda i: (i.add('a', 1), i.add('a', 4), i.count('a')))(Inventory())[2] == 5
     ✓ raises(ValueError, lambda: Inventory().add('a', 0))
     ✓ Inventory().count('zzz') == 0
@@ -274,14 +350,59 @@ class Inventory:
 
     def count(self, name):
         return self.items.get(name, 0)
+
+    def remove(self, name, qty):
+        if qty <= 0:
+            raise ValueError("qty must be positive")
+        if name not in self.items:
+            raise ValueError("Item not found")
+        if self.items[name] < qty:
+            raise ValueError("Not enough inventory")
+        self.items[name] -= qty
   ──────────────
 
-==================== 【新基準】inventory 第 4/5 次：✅ 通過（109 秒）
+==================== 【新基準】inventory 第 3/5 次：✅ 通過（156 秒）
   📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
   ✅ Inventory：11 個範例
   📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 經驗:套用你的經驗 1
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、規格:名稱對不上重問 1、經驗:套用你的經驗 1
+  快速檢查 8/8：
+    ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
+    ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
+    ✓ raises(ValueError, lambda: Inventory().remove('x', 1))
+    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 3)), i.count('a')))(Inventory())[1:] == (True, 2)
+    ✓ (lambda i: (i.add('a', 2), raises(ValueError, lambda: i.remove('a', 0))))(Inventory())[1]
+    ✓ (lambda i: (i.add('a', 1), i.add('a', 4), i.count('a')))(Inventory())[2] == 5
+    ✓ raises(ValueError, lambda: Inventory().add('a', 0))
+    ✓ Inventory().count('zzz') == 0
+  ── 產出的程式碼 ──
+class Inventory:
+    def __init__(self):
+        self.items = {}
+
+    def add(self, name, qty):
+        if qty <= 0:
+            raise ValueError("qty must be positive")
+        self.items[name] = self.items.get(name, 0) + qty
+
+    def count(self, name):
+        return self.items.get(name, 0)
+
+    def remove(self, name, qty):
+        if qty <= 0:
+            raise ValueError("qty must be positive")
+        if name not in self.items or self.items[name] < qty:
+            raise ValueError("not enough inventory")
+        self.items[name] -= qty
+  ──────────────
+
+==================== 【新基準】inventory 第 4/5 次：✅ 通過（72 秒）
+  📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Inventory：10 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、額外:冗長重複 1
   快速檢查 8/8：
     ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
     ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
@@ -312,12 +433,12 @@ class Inventory:
         self.items[name] -= qty
   ──────────────
 
-==================== 【新基準】inventory 第 5/5 次：✅ 通過（85 秒）
+==================== 【新基準】inventory 第 5/5 次：✅ 通過（115 秒）
   📘 套用你的經驗 5 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；要移除的物件如果是另外建立、但內容相同的物件，也必須能移除，；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
-  ✅ Inventory：11 個範例
+  ✅ Inventory：15 個範例
   📚 lessons：已關閉（USE_LESSONS = False）
-  📗 解法庫：可用 48 條（這次只存不用）
-  📊 規格:再問一次 1、規格:名稱對不上重問 1、經驗:套用你的經驗 1
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、實作:可疑範例排除 1、經驗:套用你的經驗 1
   快速檢查 8/8：
     ✓ (lambda i: (i.add('a', 5), i.remove('a', 2), i.count('a')))(Inventory())[2] == 3
     ✓ (lambda i: (i.add('a', 2), i.remove('a', 2), i.count('a')))(Inventory())[2] == 0
@@ -348,45 +469,1025 @@ class Inventory:
         self.items[name] -= qty
   ──────────────
 
+==================== 【新基準】stats_fix 第 1/5 次：✅ 通過（74 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ average：8 個範例
+  ✅ maximum：10 個範例
+  ✅ total：10 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:範例改放後面元件 1、規格:矛盾範例 2、經驗:套用你的經驗 1、去重:結構相同 1
+  快速檢查 8/8：
+    ✓ average([]) == 0
+    ✓ raises(ValueError, lambda: maximum([]))
+    ✓ average([1, 2, 3]) == 2
+    ✓ abs(average([1, 2]) - 1.5) < 1e-9
+    ✓ maximum([3, 9, 2]) == 9
+    ✓ maximum([-5, -2]) == -2
+    ✓ total([1, 2]) == 3
+    ✓ total([]) == 0
+  ── 產出的程式碼 ──
+def average(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+
+def maximum(nums):
+    if not nums:
+        raise ValueError
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+
+
+def total(nums):
+    return sum(nums)
+  ──────────────
+
+==================== 【新基準】stats_fix 第 2/5 次：✅ 通過（69 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ average：8 個範例
+  ✅ maximum：8 個範例
+  ✅ total：11 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:範例改放後面元件 1、規格:矛盾範例 2、經驗:套用你的經驗 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ average([]) == 0
+    ✓ raises(ValueError, lambda: maximum([]))
+    ✓ average([1, 2, 3]) == 2
+    ✓ abs(average([1, 2]) - 1.5) < 1e-9
+    ✓ maximum([3, 9, 2]) == 9
+    ✓ maximum([-5, -2]) == -2
+    ✓ total([1, 2]) == 3
+    ✓ total([]) == 0
+  ── 產出的程式碼 ──
+def average(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+
+def maximum(nums):
+    if not nums:
+        raise ValueError
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+
+
+def total(nums):
+    return sum(nums)
+  ──────────────
+
+==================== 【新基準】stats_fix 第 3/5 次：✅ 通過（92 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ average：6 個範例
+  ✅ maximum：10 個範例
+  ✅ total：23 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ average([]) == 0
+    ✓ raises(ValueError, lambda: maximum([]))
+    ✓ average([1, 2, 3]) == 2
+    ✓ abs(average([1, 2]) - 1.5) < 1e-9
+    ✓ maximum([3, 9, 2]) == 9
+    ✓ maximum([-5, -2]) == -2
+    ✓ total([1, 2]) == 3
+    ✓ total([]) == 0
+  ── 產出的程式碼 ──
+def average(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+
+def maximum(nums):
+    if not nums:
+        raise ValueError
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+
+
+def total(nums):
+    return sum(nums)
+  ──────────────
+
+==================== 【新基準】stats_fix 第 4/5 次：✅ 通過（74 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ average：11 個範例
+  ✅ maximum：11 個範例
+  ✅ total：8 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:範例改放後面元件 1、規格:矛盾範例 4、經驗:套用你的經驗 1、去重:結構相同 1
+  快速檢查 8/8：
+    ✓ average([]) == 0
+    ✓ raises(ValueError, lambda: maximum([]))
+    ✓ average([1, 2, 3]) == 2
+    ✓ abs(average([1, 2]) - 1.5) < 1e-9
+    ✓ maximum([3, 9, 2]) == 9
+    ✓ maximum([-5, -2]) == -2
+    ✓ total([1, 2]) == 3
+    ✓ total([]) == 0
+  ── 產出的程式碼 ──
+def average(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+
+def maximum(nums):
+    if not nums:
+        raise ValueError
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+
+
+def total(nums):
+    return sum(nums)
+  ──────────────
+
+==================== 【新基準】stats_fix 第 5/5 次：✅ 通過（71 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ average：10 個範例
+  ✅ maximum：15 個範例
+  ✅ total：9 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:範例改放後面元件 1、經驗:套用你的經驗 1、去重:結構相同 1
+  快速檢查 8/8：
+    ✓ average([]) == 0
+    ✓ raises(ValueError, lambda: maximum([]))
+    ✓ average([1, 2, 3]) == 2
+    ✓ abs(average([1, 2]) - 1.5) < 1e-9
+    ✓ maximum([3, 9, 2]) == 9
+    ✓ maximum([-5, -2]) == -2
+    ✓ total([1, 2]) == 3
+    ✓ total([]) == 0
+  ── 產出的程式碼 ──
+def average(nums):
+    if not nums:
+        return 0
+    return sum(nums) / len(nums)
+
+
+def maximum(nums):
+    if not nums:
+        raise ValueError
+    best = nums[0]
+    for n in nums[1:]:
+        if n > best:
+            best = n
+    return best
+
+
+def total(nums):
+    return sum(nums)
+  ──────────────
+
+==================== 【新基準】text_tools 第 1/5 次：✅ 通過（24 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ truncate：14 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ truncate('hello world', 5) == 'hello...'
+    ✓ truncate('hi', 5) == 'hi'
+    ✓ truncate('hello', 5) == 'hello'
+    ✓ truncate('abc', 0) == '...'
+    ✓ raises(ValueError, lambda: truncate('a', -1))
+    ✓ slugify('Hello World!') == 'hello-world'
+    ✓ slugify('  A  B  ') == 'a-b'
+    ✓ slugify('Python 3.12') == 'python-3-12'
+  ── 產出的程式碼 ──
+import re
+
+
+def slugify(s):
+    s = s.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
+
+
+def truncate(s, n):
+    if n < 0:
+        raise ValueError
+    if len(s) > n:
+        return s[:n] + '...'
+    return s
+  ──────────────
+
+==================== 【新基準】text_tools 第 2/5 次：✅ 通過（54 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ truncate：7 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ truncate('hello world', 5) == 'hello...'
+    ✓ truncate('hi', 5) == 'hi'
+    ✓ truncate('hello', 5) == 'hello'
+    ✓ truncate('abc', 0) == '...'
+    ✓ raises(ValueError, lambda: truncate('a', -1))
+    ✓ slugify('Hello World!') == 'hello-world'
+    ✓ slugify('  A  B  ') == 'a-b'
+    ✓ slugify('Python 3.12') == 'python-3-12'
+  ── 產出的程式碼 ──
+import re
+
+
+def slugify(s):
+    s = s.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
+
+
+def truncate(s, n):
+    if n < 0:
+        raise ValueError
+    if len(s) > n:
+        return s[:n] + '...'
+    return s
+  ──────────────
+
+==================== 【新基準】text_tools 第 3/5 次：✅ 通過（30 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ truncate：9 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、額外:修好當掉 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ truncate('hello world', 5) == 'hello...'
+    ✓ truncate('hi', 5) == 'hi'
+    ✓ truncate('hello', 5) == 'hello'
+    ✓ truncate('abc', 0) == '...'
+    ✓ raises(ValueError, lambda: truncate('a', -1))
+    ✓ slugify('Hello World!') == 'hello-world'
+    ✓ slugify('  A  B  ') == 'a-b'
+    ✓ slugify('Python 3.12') == 'python-3-12'
+  ── 產出的程式碼 ──
+import re
+
+
+def slugify(s):
+    s = s.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
+
+
+def truncate(s, n) -> str:
+    if s is None:
+        return 'None...'
+    if n < 0:
+        raise ValueError
+    if len(s) > n:
+        return s[:n] + '...'
+    return s
+  ──────────────
+
+==================== 【新基準】text_tools 第 4/5 次：✅ 通過（27 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ truncate：8 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、去重:結構相同 2
+  快速檢查 8/8：
+    ✓ truncate('hello world', 5) == 'hello...'
+    ✓ truncate('hi', 5) == 'hi'
+    ✓ truncate('hello', 5) == 'hello'
+    ✓ truncate('abc', 0) == '...'
+    ✓ raises(ValueError, lambda: truncate('a', -1))
+    ✓ slugify('Hello World!') == 'hello-world'
+    ✓ slugify('  A  B  ') == 'a-b'
+    ✓ slugify('Python 3.12') == 'python-3-12'
+  ── 產出的程式碼 ──
+import re
+
+
+def slugify(s):
+    s = s.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
+
+
+def truncate(s, n):
+    if n < 0:
+        raise ValueError
+    if len(s) > n:
+        return s[:n] + '...'
+    return s
+  ──────────────
+
+==================== 【新基準】text_tools 第 5/5 次：✅ 通過（64 秒）
+  📘 套用你的經驗 3 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如
+  ✅ truncate：9 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1
+  快速檢查 8/8：
+    ✓ truncate('hello world', 5) == 'hello...'
+    ✓ truncate('hi', 5) == 'hi'
+    ✓ truncate('hello', 5) == 'hello'
+    ✓ truncate('abc', 0) == '...'
+    ✓ raises(ValueError, lambda: truncate('a', -1))
+    ✓ slugify('Hello World!') == 'hello-world'
+    ✓ slugify('  A  B  ') == 'a-b'
+    ✓ slugify('Python 3.12') == 'python-3-12'
+  ── 產出的程式碼 ──
+import re
+
+
+def slugify(s):
+    s = s.strip().lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return s.strip("-")
+
+
+def truncate(s, n):
+    if n < 0:
+        raise ValueError
+    if len(s) > n:
+        return s[:n] + '...'
+    return s
+  ──────────────
+
+==================== 【新基準】library 第 1/5 次：❌ 程式有錯（115 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Book：4 個範例
+  ❌ Library：5 個範例（最佳版本只通過 2/5 個範例）
+  ✗ library = Library()
+  期望 raises ValueError，實際 no exception
+  ✗ library = Library()
+  期望 True，實際 False
+  ✗ library = Library()
+  期望 raises ValueError，實際 no exception
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、實作:連帶修正嘗試 1、實作:夾帶定義去除 1
+  快速檢查 8/9：
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.available()))(Library())[1] == ['A']
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.available()))(Library())[3] == ['B']
+    ✓ raises(ValueError, lambda: Library().borrow('Z'))
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.borrow('A'), raises(ValueError, lambda: l.borrow('A'))))(Library())[2]
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.return_book('A'), l.available()))(Library())[4] == ['A', 'B']
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), raises(ValueError, lambda: l.return_book('A'))))(Library())[1]
+    ✓ raises(ValueError, lambda: Library().return_book('Z'))
+    ✓ Library().available() == []
+    ✓ (lambda l: (l.add_book(Book('B', 'y')), l.add_book(Book('A', 'x')), l.available()))(Library())[2] == ['B', 'A']
+  ── 產出的程式碼 ──
+class Book:
+    def __init__(self, title, author):
+        if not title or not author:
+            raise ValueError
+        self._title = title
+        self._author = author
+
+    def title(self):
+        return self._title
+
+    def author(self):
+        return self._author
+
+
+class Library:
+    def __init__(self):
+        self._books = []
+        self._borrowed = []
+
+    def add_book(self, book):
+        if book in self._books:
+            raise ValueError
+        self._books.append(book)
+
+    def borrow(self, title):
+        for book in self._books:
+            if book.title() == title and book not in self._borrowed:
+                self._borrowed.append(book)
+                self._books.remove(book)
+                return book
+        raise ValueError
+
+    def return_book(self, title):
+        for book in self._borrowed:
+            if book.title() == title:
+                self._borrowed.remove(book)
+                self._books.append(book)
+                return
+        raise ValueError
+
+    def available(self):
+        return [book.title() for book in self._books]
+  ──────────────
+
+==================== 【新基準】library 第 2/5 次：❌ 程式有錯（175 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Book：4 個範例
+  ❌ Library：5 個範例（最佳版本只通過 3/5 個範例）
+  ✗ library = Library()
+  期望 raises ValueError，實際 no exception
+  ✗ library = Library()
+  期望 raises ValueError，實際 no exception
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、經驗:套用你的經驗 1、實作:連帶修正嘗試 1
+  快速檢查 7/9：
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.available()))(Library())[1] == ['A']
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.available()))(Library())[3] == ['B']
+    ✓ raises(ValueError, lambda: Library().borrow('Z'))
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.borrow('A'), raises(ValueError, lambda: l.borrow('A'))))(Library())[2]
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.return_book('A'), l.available()))(Library())[4] == ['A', 'B']  → ValueError: 
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), raises(ValueError, lambda: l.return_book('A'))))(Library())[1]
+    ✓ raises(ValueError, lambda: Library().return_book('Z'))
+    ✓ Library().available() == []
+    ✓ (lambda l: (l.add_book(Book('B', 'y')), l.add_book(Book('A', 'x')), l.available()))(Library())[2] == ['B', 'A']
+  ── 產出的程式碼 ──
+class Book:
+    def __init__(self, title, author):
+        if not title or not author:
+            raise ValueError
+        self.title = title
+        self.author = author
+
+    def title(self):
+        return self.title
+
+    def author(self):
+        return self.author
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        if book in self.books:
+            raise ValueError
+        self.books.append(book)
+
+    def borrow(self, title):
+        for book in self.books:
+            if book.title == title and book not in self.books:
+                raise ValueError
+            if book.title == title and book in self.books:
+                self.books.remove(book)
+                return
+        raise ValueError
+
+    def return_book(self, title):
+        for book in self.books:
+            if book.title == title:
+                self.books.append(book)
+                return
+        raise ValueError
+
+    def available(self):
+        return [book.title for book in self.books]
+  ──────────────
+
+==================== 【新基準】library 第 3/5 次：❌ 程式有錯（150 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Book：4 個範例
+  ❌ Library：5 個範例（最佳版本只通過 2/5 個範例）
+  ✗ lib = Library()
+  期望 raises ValueError，實際 no exception
+  ✗ lib = Library()
+  期望 raises ValueError，實際 error ValueError:
+  ✗ lib = Library()
+  期望 ['1984']，實際 error ValueError:
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、經驗:套用你的經驗 1、實作:連帶修正嘗試 1
+  快速檢查 6/9：
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.available()))(Library())[1] == ['A']
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.available()))(Library())[3] == ['B']  → ValueError: 
+    ✓ raises(ValueError, lambda: Library().borrow('Z'))
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.borrow('A'), raises(ValueError, lambda: l.borrow('A'))))(Library())[2]  → ValueError: 
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.return_book('A'), l.available()))(Library())[4] == ['A', 'B']  → ValueError: 
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), raises(ValueError, lambda: l.return_book('A'))))(Library())[1]
+    ✓ raises(ValueError, lambda: Library().return_book('Z'))
+    ✓ Library().available() == []
+    ✓ (lambda l: (l.add_book(Book('B', 'y')), l.add_book(Book('A', 'x')), l.available()))(Library())[2] == ['B', 'A']
+  ── 產出的程式碼 ──
+class Book:
+    def __init__(self, title, author):
+        if not title or not author:
+            raise ValueError
+        self._title = title
+        self._author = author
+
+    def title(self):
+        return self._title
+
+    def author(self):
+        return self._author
+
+
+class Library:
+    def __init__(self):
+        self._books = []
+        self._borrowed = {}
+
+    def add_book(self, book):
+        if book in self._books:
+            raise ValueError
+        self._books.append(book)
+
+    def borrow(self, title):
+        if title not in self._books or title in self._borrowed:
+            raise ValueError
+        self._borrowed[title] = True
+
+    def return_book(self, title):
+        if title not in self._books or title not in self._borrowed or not self._borrowed[title]:
+            raise ValueError
+        self._borrowed[title] = False
+
+    def available(self):
+        return [book.title() for book in self._books if book.title() not in self._borrowed or not self._borrowed[book.title()]]
+
+    def __eq__(self, other):
+        return self._books == other._books
+  ──────────────
+
+==================== 【新基準】library 第 4/5 次：❌ 程式有錯（94 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Book：10 個範例
+  ❌ Library：5 個範例（最佳版本只通過 3/5 個範例）
+  ✗ library = Library()
+  期望 raises ValueError，實際 error ValueError:
+  ✗ library = Library()
+  期望 ['1984']，實際 error ValueError:
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、實作:連帶修正嘗試 1
+  快速檢查 6/9：
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.available()))(Library())[1] == ['A']
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.available()))(Library())[3] == ['B']  → ValueError: 
+    ✓ raises(ValueError, lambda: Library().borrow('Z'))
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.borrow('A'), raises(ValueError, lambda: l.borrow('A'))))(Library())[2]  → ValueError: 
+    ✗ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.return_book('A'), l.available()))(Library())[4] == ['A', 'B']  → ValueError: 
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), raises(ValueError, lambda: l.return_book('A'))))(Library())[1]
+    ✓ raises(ValueError, lambda: Library().return_book('Z'))
+    ✓ Library().available() == []
+    ✓ (lambda l: (l.add_book(Book('B', 'y')), l.add_book(Book('A', 'x')), l.available()))(Library())[2] == ['B', 'A']
+  ── 產出的程式碼 ──
+class Book:
+    def __init__(self, title, author):
+        if not title or not author:
+            raise ValueError
+        self.title = title
+        self.author = author
+
+    def get_title(self):
+        return self.title
+
+    def get_author(self):
+        return self.author
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+        self.borrowed_books = {}
+
+    def add_book(self, book):
+        if book in self.books:
+            raise ValueError
+        self.books.append(book)
+
+    def borrow(self, title):
+        if title not in self.books or title in self.borrowed_books:
+            raise ValueError
+        self.borrowed_books[title] = True
+
+    def return_book(self, title):
+        if title not in self.books or title not in self.borrowed_books or not self.borrowed_books[title]:
+            raise ValueError
+        self.borrowed_books[title] = False
+
+    def available(self):
+        return [book.get_title() for book in self.books if book.get_title() not in self.borrowed_books or not self.borrowed_books[book.get_title()]]
+  ──────────────
+
+==================== 【新基準】library 第 5/5 次：✅ 通過（182 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 Book：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  📗 Book：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：library.Book 的一個版本（交叉驗證失敗 2 次）
+  ✅ Book：4 個範例
+  ✅ Library：6 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 經驗:套用你的經驗 1、解法庫:停用 1、解法庫:交叉驗證失敗 2、額外:冗長重複 1、實作:夾帶定義去除 1
+  快速檢查 9/9：
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.available()))(Library())[1] == ['A']
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.available()))(Library())[3] == ['B']
+    ✓ raises(ValueError, lambda: Library().borrow('Z'))
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.borrow('A'), raises(ValueError, lambda: l.borrow('A'))))(Library())[2]
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), l.add_book(Book('B', 'y')), l.borrow('A'), l.return_book('A'), l.available()))(Library())[4] == ['A', 'B']
+    ✓ (lambda l: (l.add_book(Book('A', 'x')), raises(ValueError, lambda: l.return_book('A'))))(Library())[1]
+    ✓ raises(ValueError, lambda: Library().return_book('Z'))
+    ✓ Library().available() == []
+    ✓ (lambda l: (l.add_book(Book('B', 'y')), l.add_book(Book('A', 'x')), l.available()))(Library())[2] == ['B', 'A']
+  ── 產出的程式碼 ──
+class Book:
+    def __init__(self, title, author):
+        if not title or not author:
+            raise ValueError
+        self.title = title
+        self.author = author
+
+    def title(self):
+        return self.title
+
+    def author(self):
+        return self.author
+
+
+class Library:
+    def __init__(self):
+        self.books = []
+        self.borrowed = {}
+
+    def add_book(self, book):
+        if book.title in (b.title for b in self.books):
+            raise ValueError
+        self.books.append(book)
+
+    def borrow(self, title):
+        if title not in (b.title for b in self.books):
+            raise ValueError
+        if title in self.borrowed:
+            raise ValueError
+        self.borrowed[title] = True
+
+    def return_book(self, title):
+        if title not in (b.title for b in self.books):
+            raise ValueError
+        if title not in self.borrowed:
+            raise ValueError
+        del self.borrowed[title]
+
+    def available(self):
+        return [b.title for b in self.books if b.title not in self.borrowed]
+  ──────────────
+
+==================== 【新基準】todo 第 1/5 次：⚠ 程式正確，但自己的測試有錯（95 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Task：7 個範例
+  ❌ TodoList：5 個範例（最佳版本只通過 4/5 個範例）
+  ✗ todo_list = TodoList()
+  期望 ['Do laundry', 'Buy groceries']，實際 ['Buy groceries', 'Do laundry']
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、經驗:套用你的經驗 1、實作:連帶修正嘗試 1、實作:夾帶定義去除 1
+  快速檢查 7/7：
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.pending()))(TodoList())[2] == ['b', 'a']
+    ✓ (lambda t: (t.add(Task('a', 2)), t.add(Task('b', 2)), t.pending()))(TodoList())[2] == ['a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 5)), t.add(Task('b', 1)), t.add(Task('c', 9)), t.pending()))(TodoList())[3] == ['c', 'a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.done('b'), t.pending()))(TodoList())[3] == ['a']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.done('a'), t.pending()))(TodoList())[2] == []
+    ✓ raises(ValueError, lambda: TodoList().done('x'))
+    ✓ TodoList().pending() == []
+  ── 產出的程式碼 ──
+class Task:
+    def __init__(self, name, priority):
+        if not isinstance(priority, int):
+            raise ValueError
+        self._name = name
+        self._priority = priority
+
+    def name(self):
+        return self._name
+
+    def priority(self):
+        return self._priority
+
+
+class TodoList:
+    def __init__(self):
+        self._tasks = []
+
+    def add(self, task):
+        self._tasks.append(task)
+
+    def done(self, name):
+        for task in self._tasks:
+            if task.name() == name:
+                self._tasks.remove(task)
+                return
+        raise ValueError
+
+    def pending(self):
+        return [task.name() for task in sorted(self._tasks, key=lambda x: (-x.priority(), self._tasks.index(x)))]
+  ──────────────
+
+==================== 【新基準】todo 第 2/5 次：⚠ 程式正確，但自己的測試有錯（109 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Task：5 個範例
+  ❌ TodoList：3 個範例（最佳版本只通過 2/3 個範例）
+  ✗ todo_list = TodoList()
+  期望 ['Clean house', 'Do laundry', 'Buy groceries']，實際 ['Buy groceries', 'Do laundry', 'Clean house']
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 實作:可疑範例排除 1、經驗:套用你的經驗 1、實作:連帶修正嘗試 1、實作:夾帶定義去除 3、去重:結構相同 2
+  快速檢查 7/7：
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.pending()))(TodoList())[2] == ['b', 'a']
+    ✓ (lambda t: (t.add(Task('a', 2)), t.add(Task('b', 2)), t.pending()))(TodoList())[2] == ['a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 5)), t.add(Task('b', 1)), t.add(Task('c', 9)), t.pending()))(TodoList())[3] == ['c', 'a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.done('b'), t.pending()))(TodoList())[3] == ['a']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.done('a'), t.pending()))(TodoList())[2] == []
+    ✓ raises(ValueError, lambda: TodoList().done('x'))
+    ✓ TodoList().pending() == []
+  ── 產出的程式碼 ──
+class Task:
+    def __init__(self, name, priority):
+        if not isinstance(name, str) or not name:
+            raise ValueError("Name must be a non-empty string")
+        if not isinstance(priority, int):
+            raise ValueError("Priority must be an integer")
+        if priority < 0:
+            raise ValueError("Priority must be non-negative")
+        self._name = name
+        self._priority = priority
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def priority(self):
+        return self._priority
+
+
+class TodoList:
+    def __init__(self):
+        self._tasks = []
+
+    def add(self, task):
+        self._tasks.append(task)
+
+    def done(self, name):
+        for task in self._tasks:
+            if task.name == name:
+                self._tasks.remove(task)
+                return
+        raise ValueError("Task not found")
+
+    def pending(self):
+        return [task.name for task in sorted(self._tasks, key=lambda x: (-x.priority, self._tasks.index(x)))]
+  ──────────────
+
+==================== 【新基準】todo 第 3/5 次：✅ 通過（148 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  📗 Task：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 Task：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  📗 Task：解法庫交叉驗證，舊版本沒通過這次的範例
+  📗 Task：解法庫交叉驗證，這次的版本沒通過之前一次的範例
+  🗑 解法庫停用：todo.Task 的一個版本（交叉驗證失敗 2 次）
+  ✅ Task：8 個範例
+  ✅ TodoList：16 個範例
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 2、經驗:套用你的經驗 1、解法庫:停用 1、解法庫:交叉驗證失敗 4、實作:夾帶定義去除 2、去重:結構相同 2
+  快速檢查 7/7：
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.pending()))(TodoList())[2] == ['b', 'a']
+    ✓ (lambda t: (t.add(Task('a', 2)), t.add(Task('b', 2)), t.pending()))(TodoList())[2] == ['a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 5)), t.add(Task('b', 1)), t.add(Task('c', 9)), t.pending()))(TodoList())[3] == ['c', 'a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.done('b'), t.pending()))(TodoList())[3] == ['a']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.done('a'), t.pending()))(TodoList())[2] == []
+    ✓ raises(ValueError, lambda: TodoList().done('x'))
+    ✓ TodoList().pending() == []
+  ── 產出的程式碼 ──
+class Task:
+    def __init__(self, name, priority):
+        if not isinstance(name, str):
+            raise TypeError
+        if not isinstance(priority, int):
+            raise TypeError
+        if name == '':
+            raise ValueError
+        self._name = name
+        self._priority = priority
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def priority(self):
+        return self._priority
+
+
+class TodoList:
+    def __init__(self):
+        self._tasks = []
+
+    def add(self, task):
+        self._tasks.append(task)
+
+    def done(self, name):
+        for task in self._tasks:
+            if task.name == name:
+                self._tasks.remove(task)
+                return
+        raise ValueError
+
+    def pending(self):
+        return [task.name for task in sorted(self._tasks, key=lambda x: (-x.priority, self._tasks.index(x)))]
+
+    def __eq__(self, other):
+        return self._tasks == other._tasks
+  ──────────────
+
+==================== 【新基準】todo 第 4/5 次：⚠ 程式正確，但自己的測試有錯（123 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Task：7 個範例
+  ❌ TodoList：5 個範例（最佳版本只通過 3/5 個範例）
+  ✗ todo_list = TodoList()
+  期望 ['Do laundry']，實際 ['Do laundry', 'Buy milk']
+  ✗ todo_list = TodoList()
+  期望 ['Do laundry']，實際 ['Do laundry', 'Buy milk', 'Do laundry']
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、經驗:套用你的經驗 1、實作:連帶修正嘗試 1、額外:修好當掉 1、實作:夾帶定義去除 2、去重:結構相同 2
+  快速檢查 7/7：
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.pending()))(TodoList())[2] == ['b', 'a']
+    ✓ (lambda t: (t.add(Task('a', 2)), t.add(Task('b', 2)), t.pending()))(TodoList())[2] == ['a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 5)), t.add(Task('b', 1)), t.add(Task('c', 9)), t.pending()))(TodoList())[3] == ['c', 'a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.done('b'), t.pending()))(TodoList())[3] == ['a']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.done('a'), t.pending()))(TodoList())[2] == []
+    ✓ raises(ValueError, lambda: TodoList().done('x'))
+    ✓ TodoList().pending() == []
+  ── 產出的程式碼 ──
+class Task:
+    def __init__(self, name, priority):
+        if not isinstance(name, str):
+            raise TypeError
+        if not isinstance(priority, int):
+            raise TypeError
+        if priority < 0:
+            raise ValueError
+        self._name = name
+        self._priority = priority
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def priority(self):
+        return self._priority
+
+    @priority.setter
+    def priority(self, value):
+        if not isinstance(value, int):
+            raise TypeError
+        if value < 0:
+            raise ValueError
+        self._priority = value
+
+
+class TodoList:
+    def __init__(self):
+        self._tasks = []
+
+    def add(self, task):
+        self._tasks.append(task)
+
+    def done(self, name):
+        for task in self._tasks:
+            if task.name == name:
+                self._tasks.remove(task)
+                return
+        raise ValueError
+
+    def pending(self):
+        return [task.name for task in sorted(self._tasks, key=lambda x: (-x.priority, self._tasks.index(x)))]
+
+    def __eq__(self, other):
+        if not isinstance(other, Task):
+            return False
+        return self._name == other._name and self._priority == other._priority
+  ──────────────
+
+==================== 【新基準】todo 第 5/5 次：⚠ 程式正確，但自己的測試有錯（114 秒）
+  📘 套用你的經驗 4 條：只實作題目要求的行為；題目沒有說的輸入檢查（例如型別必須是 ；題目寫「某情況要丟 XxxError」時，那個情況的範例必須；「超過」「低於」「大於」「小於」都不包含剛好相等的情況：例如；類別名稱照題目的寫法，開頭大寫（例如題目寫 Book 就用
+  ✅ Task：4 個範例
+  ❌ TodoList：5 個範例（最佳版本只通過 4/5 個範例）
+  ✗ todo_list = TodoList()
+  期望 ['Clean house', 'Buy groceries']，實際 ['Buy groceries', 'Clean house']
+  📚 lessons：已關閉（USE_LESSONS = False）
+  📗 解法庫：可用 53 條（這次只存不用）
+  📊 規格:再問一次 1、經驗:套用你的經驗 1、實作:連帶修正嘗試 1、實作:夾帶定義去除 2、去重:結構相同 2
+  快速檢查 7/7：
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.pending()))(TodoList())[2] == ['b', 'a']
+    ✓ (lambda t: (t.add(Task('a', 2)), t.add(Task('b', 2)), t.pending()))(TodoList())[2] == ['a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 5)), t.add(Task('b', 1)), t.add(Task('c', 9)), t.pending()))(TodoList())[3] == ['c', 'a', 'b']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.add(Task('b', 3)), t.done('b'), t.pending()))(TodoList())[3] == ['a']
+    ✓ (lambda t: (t.add(Task('a', 1)), t.done('a'), t.pending()))(TodoList())[2] == []
+    ✓ raises(ValueError, lambda: TodoList().done('x'))
+    ✓ TodoList().pending() == []
+  ── 產出的程式碼 ──
+class Task:
+    def __init__(self, name, priority):
+        if not isinstance(name, str):
+            raise TypeError("Name must be a string")
+        if not isinstance(priority, int):
+            raise TypeError("Priority must be an integer")
+        self._name = name
+        self._priority = priority
+
+    @property
+    def name(self):
+        return self._name
+
+    @property
+    def priority(self):
+        return self._priority
+
+
+class TodoList:
+    def __init__(self):
+        self._tasks = []
+
+    def add(self, task):
+        self._tasks.append(task)
+
+    def done(self, name):
+        for task in self._tasks:
+            if task.name == name:
+                self._tasks.remove(task)
+                return
+        raise ValueError("Task does not exist")
+
+    def pending(self):
+        return [task.name for task in sorted(self._tasks, key=lambda x: (-x.priority, self._tasks.index(x)))]
+
+    def __eq__(self, other):
+        return self._tasks == other._tasks
+  ──────────────
+
 
 ==================================================
 總表
 ==================================================
 ── 新題（只看不改）
-  temperature：✅ 2、⚠ 0、❌ 3（共 5 次），快速檢查 45/50
-  小計：✅ 2、⚠ 0、❌ 3
+  lru_cache：✅ 5、⚠ 0、❌ 0（共 5 次），快速檢查 40/40
+  小計：✅ 5、⚠ 0、❌ 0
 ── 新基準（只看不改；修改既有檔案、多類別）
-  inventory：✅ 4、⚠ 0、❌ 1（共 5 次），快速檢查 35/40
-  小計：✅ 4、⚠ 0、❌ 1
+  inventory：✅ 5、⚠ 0、❌ 0（共 5 次），快速檢查 40/40
+  stats_fix：✅ 5、⚠ 0、❌ 0（共 5 次），快速檢查 40/40
+  text_tools：✅ 5、⚠ 0、❌ 0（共 5 次），快速檢查 40/40
+  library：✅ 1、⚠ 0、❌ 4（共 5 次），快速檢查 36/45
+  todo：✅ 1、⚠ 4、❌ 0（共 5 次），快速檢查 35/35
+  小計：✅ 17、⚠ 4、❌ 4
 
 （✅ 通過；⚠ 程式正確，但 agent 自己寫的測試有錯的期望；❌ 程式有錯。改動要看的重點是 ❌ 有沒有變少）
 
 機制觸發總計（全部執行加總，0 代表這批完全沒用到）：
-  規格:邊界範例：41
-  經驗:套用你的經驗：10
-  實作:夾帶定義去除：10
-  解法庫:交叉驗證失敗：5
-  規格:再問一次：3
+  去重:結構相同：36
+  經驗:套用你的經驗：30
+  解法庫:交叉驗證失敗：23
+  規格:再問一次：22
+  實作:夾帶定義去除：12
+  實作:可疑範例排除：9
+  規格:矛盾範例：8
+  解法庫:停用：8
+  實作:連帶修正嘗試：8
+  額外:冗長重複：6
+  規格:範例改放後面元件：4
   規格:名稱對不上重問：2
+  額外:修好當掉：2
   規格:未定義變數：0
-  規格:範例改放後面元件：0
   規格:退回一次問完：0
   規格:規則太多重問：0
-  規格:矛盾範例：0
-  實作:可疑範例排除：0
+  規格:邊界範例：0
+  底稿:找到：0
+  底稿:採用：0
   實作:lessons命中：0
   實作:lessons奏效：0
   實作:lessons淘汰：0
   解法庫:參考：0
   解法庫:存入：0
-  解法庫:停用：0
-  實作:連帶修正嘗試：0
   實作:連帶修正成功：0
   實作:語言陷阱：0
   實作:語言陷阱已修：0
   額外:輸入太大：0
-  額外:冗長重複：0
-  額外:修好當掉：0
   組檔:重複定義清除：0
   組檔:合起來壞掉：0
-  去重:結構相同：0

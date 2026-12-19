@@ -1,9 +1,22 @@
+import os as _os
+import shutil as _shutil
+import tempfile as _tempfile
 import unittest
 from text_tools import truncate
 from text_tools import *  # noqa: F401,F403
 
 
 class TestGenerated(unittest.TestCase):
+    # 每個測試在自己的暫存資料夾裡跑：寫出的檔案不會影響其他測試，也不會留在專案資料夾
+    def setUp(self):
+        self._old_cwd = _os.getcwd()
+        self._tmp_dir = _tempfile.mkdtemp()
+        _os.chdir(self._tmp_dir)
+
+    def tearDown(self):
+        _os.chdir(self._old_cwd)
+        _shutil.rmtree(self._tmp_dir, ignore_errors=True)
+
     def test_truncate_1(self):
         with self.assertRaises(ValueError):
             truncate('hello', -1)
@@ -18,39 +31,21 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(truncate('hello', 0), '...')
 
     def test_truncate_5(self):
-        self.assertEqual(truncate('hello', 1), 'h...')
+        with self.assertRaises(ValueError):
+            truncate('hello', -5)
 
     def test_truncate_6(self):
-        self.assertEqual(truncate('hello', 2), 'he...')
+        self.assertEqual(truncate('hello', 20), 'hello')
 
     def test_truncate_7(self):
-        self.assertEqual(truncate('hello, world!', 5), 'hello...')
+        self.assertEqual(truncate('a', 0), '...')
 
     def test_truncate_8(self):
-        self.assertEqual(truncate('aaaaa', 2), 'aa...')
+        with self.assertRaises(ValueError):
+            truncate('a', -5)
 
     def test_truncate_9(self):
-        self.assertEqual(truncate('hello', 100), 'hello')
-
-    def test_truncate_10(self):
-        s = 'hello'
-        s = truncate(s, 3)
-        self.assertEqual(s, 'hel...')
-
-    def test_truncate_11(self):
-        s = 'hello'
-        s = truncate(s, 5)
-        self.assertEqual(s, 'hello')
-
-    def test_truncate_12(self):
-        s = 'hello'
-        s = truncate(s, 0)
-        self.assertEqual(s, '...')
-
-    def test_truncate_13(self):
-        s = 'hello'
-        s = truncate(s, 1)
-        self.assertEqual(s, 'h...')
+        self.assertEqual(truncate('a', 20), 'a')
 
 
 if __name__ == '__main__':

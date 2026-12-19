@@ -1,184 +1,201 @@
 
 ======================================================================
-2026-12-15 14:30:52  ✅ 通過  （91 秒）
+2026-12-18 19:27:37  ✅ 通過  （122 秒）
 題目：寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試
 ----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'Hello, hello!'; result = word_count(s); result => {'Hello': 2}（實作得 {'Hello': 1, 'hello': 1}）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Special characters: !@#$%^&*()_+'; result = word_count(s); result => {'Special': 1, 'characters': 1}（實作得 {'Special': 1, 'characters': 1, '_': 1}）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Duplicate words, duplicate words'; result = word_count(s); result => {'Duplicate': 2, 'words': 2}（實作得 {'Duplicate': 1, 'words': 2, 'duplicate': 1}）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：is_palindrome('Able , was I saw Elba!!!123') => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：is_palindrome('Able , was I saw Elba!!!123!!!') => True（實作得 False）
+  ⚠ 範例可疑已排除：word_count('Hello, World!') => raises ValueError（所有實作皆得 no exception）
+  ⚠ 範例可疑已排除：word_count('Hello, World!') => raises ValueError（所有實作皆得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：result = word_count('The quick brown fox jumps over the lazy dog.'); result => {'The': 1, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'the': 1, 'lazy': 1, 'dog.': 1}（實作得 {'The': 1, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'the': 1, 'lazy': 1, 'dog': 1}）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：result = word_count('special-characters!@#$%^&*()_+'); result => {'special': 1, 'characters': 1, '!@#$%^&*()_+': 1}（實作得 {'special': 1, 'characters': 1, '_': 1}）
 
 ======================================================================
-2026-12-15 14:35:35  ✅ 通過  （141 秒）
+2026-12-18 19:28:54  ✅ 通過  （77 秒）
 題目：寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試
 ----------------------------------------------------------------------
-  ⚠ 範例可疑已排除：s = 'One, one, ONE'; result = word_count(s); result => {'One': 3}（3 個不同重寫版本都得 {'One': 1, 'one': 1, 'ONE': 1}）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'One, one, ONE'; result = word_count(s); result => {'One': 3}（實作得 {'One': 1, 'one': 1, 'ONE': 1}）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Special!@#$$%^&*()_+'; result = word_count(s); result => {'Special': 1, '!@#$$%^&*()_+': 1}（實作得 {'Special': 1, '_': 1}）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'Hello,Hello, HELLO'; result = word_count(s); result => {'Hello': 3}（實作得 {'Hello': 2, 'HELLO': 1}）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Special characters!@#$%^&*()_+'; result = word_count(s); result => {'Special': 1, 'characters': 1}（實作得 {'Special': 1, 'characters': 1, '_': 1}）
 
 ======================================================================
-2026-12-15 14:36:40  ✅ 通過  （65 秒）
+2026-12-18 19:30:52  ✅ 通過  （118 秒）
+題目：寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試
+----------------------------------------------------------------------
+  ⚠ 審查腦的期望與實作不一致，已捨棄：is_palindrome('Able , was I saw Elba, a man!') => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：is_palindrome('Able , was I saw Elba, a man, a plan, a canal, Panama!') => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：is_palindrome('Able , was I saw Elba, a man, a plan, a canal, Panama, a plan, a canal, Panama!') => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'MixedCASE'; result = word_count(s); result => {'Mixed': 1, 'CASE': 1}（實作得 {'MixedCASE': 1}）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Special!@#$$%^&*()_+'; result = word_count(s); result => {}（實作得 {'Special': 1, '_': 1}）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：s = 'Single word'; result = word_count(result); result => {'Single': 1, 'word': 1}（實作得 error NameError: name 'result' is not defined）
+
+======================================================================
+2026-12-18 19:32:33  ✅ 通過  （101 秒）
 題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
   ⚠ 範例可疑已排除：s = Stack(); s = Stack(); s.push(1); s = Stack(); s.push(1); item = s.pop(); s = Stack(); s.push(1); item = s.peek(); s = Stack(); s.is_empty(); s = Stack(); s.push(1); s.size(); s.pop() => raises IndexError（3 個不同重寫版本都得 no exception）
   ⚠ 範例可疑已排除：s = Stack(); s = Stack(); s.push(1); s = Stack(); s.push(1); item = s.pop(); s = Stack(); s.push(1); item = s.peek(); s = Stack(); s.is_empty(); s = Stack(); s.push(1); s.size(); s.peek() => raises IndexError（3 個不同重寫版本都得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = Stack(); s.pop(); s.pop() => raises IndexError（實作得 error IndexError: pop from empty stack）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = Stack(); s.peek(); s.peek() => raises IndexError（實作得 error IndexError: peek from empty stack）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = Stack(); s.push(1); s.push(2); s.pop(); s.pop(); s.pop(); s.pop() => raises IndexError（實作得 error IndexError: pop from empty stack）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：s = Stack(); s.push(1); s.push(2); s.pop(); s.pop(); s.peek(); s.peek() => raises IndexError（實作得 error IndexError: peek from empty stack）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.peek(); s.peek() => raises IndexError（實作得 error IndexError: peek from empty stack）
 
 ======================================================================
-2026-12-15 14:37:12  ✅ 通過  （33 秒）
+2026-12-18 19:33:28  ❌ 未通過  （55 秒）
 題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：stack = Stack(); stack.push(1); stack.pop(); stack.pop(); stack.pop(); stack.is_empty() => True（實作得 error IndexError: stack is empty）
+  ⚠ 疑似有問題的範例多達 6 個，改視為實作問題，不排除
+  ❌ 最後未通過：Stack（最佳版本只通過 11/17 個範例）
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.pop()  期望 raises IndexError，實際 no exception
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.push(2); s.peek(); s.size()  期望 1，實際 2
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.push(2); s.peek(); s.size(); s.peek()  期望 raises IndexError，實際 no exception
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.push(2); s.peek(); s.size(); s.is_empty(); s.size()  期望 1，實際 2
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.push(2); s.peek(); s.size(); s.is_empty(); s.size(); s.pop(); s.is_empty()  期望 True，實際 False
+      ✗ s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.push('test'); s.size(); item = s.pop(); s.size(); s.push(2); s.peek(); s.size(); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size()  期望 0，實際 1
+  ── 測試輸出 ──
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_stack.py", line 182, in test_Stack_15
+          self.assertEqual(s.size(), 1)
+      AssertionError: 2 != 1
+      
+      ======================================================================
+      FAIL: test_Stack_16 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_stack.py", line 201, in test_Stack_16
+          self.assertEqual(s.is_empty(), True)
+      AssertionError: False != True
+      
+      ======================================================================
+      FAIL: test_Stack_17 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_stack.py", line 221, in test_Stack_17
+          self.assertEqual(s.size(), 0)
+      AssertionError: 1 != 0
+      
+      ----------------------------------------------------------------------
+      Ran 17 tests in 0.009s
+      
+      FAILED (failures=6)
 
 ======================================================================
-2026-12-15 14:38:18  ✅ 通過  （65 秒）
+2026-12-18 19:34:46  ✅ 通過  （78 秒）
 題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦給的輸入太大，已略過（避免空轉吃光 CPU）：s = Stack(); s.push('a'); s.pop(); s.push('b'); s.pop(); s.push('
+  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.peek() => raises IndexError（3 個不同重寫版本都得 no exception）
+  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size() => 1（3 個不同重寫版本都得 2）
+  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size(); s.pop(); s.is_empty() => True（3 個不同重寫版本都得 False）
+  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size() => 0（3 個不同重寫版本都得 1）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.push('a'); s.push('b'); s.push('c'); s.pop(); s.pop(); s.push('d'); s.push('e'); s.push('f'); s.size() => 3（實作得 4）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.push('a'); s.push('b'); s.push('c'); s.pop(); s.pop(); s.push('d'); s.push('e'); s.push('f'); s.pop(); s.pop(); s.pop(); s.pop(); s.pop(); s.pop(); s.pop() => raises IndexError（實作得 error IndexError: pop from empty stack）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.push('a'); s.push('b'); s.push('c'); s.pop(); s.pop(); s.push('d'); s.push('e'); s.push('f'); s.pop(); s.pop(); s.pop(); s.pop(); s.pop(); s.pop(); s.peek() => raises IndexError（實作得 error IndexError: pop from empty stack）
 
 ======================================================================
-2026-12-15 14:39:52  ✅ 通過  （95 秒）
+2026-12-18 19:39:19  ✅ 通過  （273 秒）
 題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
 ----------------------------------------------------------------------
   Item：範例步驟的輸出讀不出任何 assert 測試
       ── 模型原文 ──
       ```python
       # 規則 3
-      i1 = Item("apple", 1.5)
-      i2 = Item("apple", 1.5)
-      i3 = Item("banana", 0.75)
-      
-      assert i1 == i2
-      assert i1 != i3
-      ```
-  Item：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 3
-      item1 = Item("apple", 1.5)
-      item2 = Item("apple", 1.5)
-      item3 = Item("banana", 0.5)
+      item1 = Item("apple", 0.5)
+      item2 = Item("apple", 0.5)
+      item3 = Item("banana", 0.3)
       
       assert item1 == item2
       assert item1 != item3
       ```
-  ⚠ Item：規則 3 仍沒有範例，交給測試腦優先補
-  Item：測試腦沒有可用的額外測試（3 個引用了未定義的名稱）
+  Item：測試腦沒有可用的額外測試（5 個引用了未定義的名稱）
       ── 模型原文 ──
       ```python
-      # Test for Item initialization with an empty name
-      item1 = Item('', 10)
-      
-      # Test for Item initialization with a negative price
-      item2 = Item('apple', -5)
-      
-      # Test for Item equality with different prices
-      item3 = Item('apple', 10)
-      item4 = Item('apple', 20)
-      
-      # Test for Item equality with different names
-      item5 = Item('apple', 10)
-      item6 = Item('banana', 10)
-      
-      # Test for Cart adding the same item twice
+      i1 = Item('apple', 1.0)
+      i2 = Item('apple', 1.0)
+      i3 = Item('banana', 0.5)
       cart = Cart()
-      item7 = Item('apple', 10)
-      cart.add(item7)
-      cart.add(item7)
+      cart.add(i1)
+      cart.add(i2)
+      cart.add(i3)
+      assert cart.total() == 2.5
       
-      # Test for Cart total with multiple items
-      item8 = Item('banana', 5)
-      cart.add(item8)
-      assert cart.total() == 25
-      
-      # Test for Cart removing an item that doesn't exist
-      cart.remove(item6)
-      
-      # Test for Order with an empty cart
-      order = Order(Cart())
-      with raises(ValueError):
-          order.checkout()
-      
-      # Test for Order with a non-empty 
-  Item：審查腦沒有可用的額外測試（3 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      item1 = Item('apple', 10)
-      item2 = Item('apple', 10)
-      item3 = Item('apple', 5)
-      
-      assert item1 == item2
-      assert item1 != item3
-      
-      item4 = Item('apple', 10)
-      cart = Cart()
-      cart.add(item4)
-      cart.add(item4)
-      
-      assert cart.total() == 20
-      
-      cart.remove(item4)
-      assert cart.total() == 10
-      
-      cart.remove(item4)
-      assert cart.total() == 10
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('banana', 0.5)); c.remove(Item('banana', 0.5)); c.remove(Item('banana', 0.5)); c.total() => 1.5（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('banana', 0.5)); c.remove(Item('banana', 0.5)); c.add(Item('banana', 0.5)); c.total() => 1.5（實作得 2.0）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.total() => 1.5（實作得 3.0）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('', 1.5); item => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('apple', -1.5); item => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.remove(item); cart.remove(item) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：order = Order(123); order => raises TypeError（實作得 error TypeError: ）
-
-======================================================================
-2026-12-15 14:41:33  ✅ 通過  （100 秒）
-題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Item：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      item1 = Item("apple", 1.0)
-      item2 = Item("apple", 1.0)
-      item3 = Item("banana", 0.5)
-      
-      assert item1 == item2
-      assert item1 != item3
-      ```
-  Item：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      cart = Cart()
-      item = Item('apple', 1.5)
-      cart.add(item)
+      cart.remove(i1)
       assert cart.total() == 1.5
       
-      cart = Cart()
-      item = Item('apple', 1.5)
-      cart.add(item)
-      cart.add(item)
-      assert cart.total() == 3.0
+      cart.remove(i3)
+      assert cart.total() == 1.0
       
-      cart = Cart()
-      item = Item('apple', 1.5)
-      cart.add(item)
-      cart.remove(item)
+      cart.remove(i2)
       assert cart.total() == 0.0
       
-      cart = Cart()
-      item1 = Item('apple', 1.5)
-      item2 = Item('apple', 1.5)
-      cart.add(item1)
-      cart.remove(item2)
-      assert cart.total() == 0.0
+      with raises(ValueError):
+          cart.remove(i1)
       ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 1.0); item2 = Item('apple', 1.0); item3 = Item('banana', 0.5); item1 == item3 == False => True（實作得 False）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('banana', 0.5)); c.remove(Item('orange', 1.0)); c.remove(Item('orange', 1.0)) => raises ValueError（實作得 error ValueError: Item not found in cart）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('', 1.5)); c.total() => raises ValueError（實作得 error ValueError: Name must be a non-empty string）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', -1.5)); c.total() => raises ValueError（實作得 error ValueError: Price must be a non-negative number）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：cart = Cart(); item1 = Item('apple', 1.5); cart.add(item1); cart.remove(item1); cart.remove(item1); order = Order(cart); order.checkout() => raises ValueError（實作得 error ValueError: Item not found in cart）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：i6 = Item(' ', 10); i7 = Item(' ', 10); i6 == i7 == True => True（實作得 error AttributeError: 'bool' object has no attribute 'name'）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：i8 = Item('apple', -1); i9 = Item('apple', -1); i8 == i9 == False => True（實作得 error AttributeError: 'bool' object has no attribute 'name'）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：i10 = Item('apple', 1.0); i11 = Item('apple', 1.0); i12 = i11; i10 == i12 == True => True（實作得 error AttributeError: 'bool' object has no attribute 'name'）
+  ⚠ 範例可疑已排除：c = Cart(); c.total(); i1 = Item('apple', 1.5); c.add(i1); c.total(); c.remove(i1) => raises ValueError（3 個不同重寫版本都得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); i1 = Item('apple', 1.5); c.add(i1); c.remove(i1); c.remove(i1); c.total() => 0（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cart = Cart(); item1 = Item('apple', 1.5); cart.add(item1); cart.remove(item1); cart.remove(item1); order = Order(cart); order.checkout() => raises ValueError（實作得 error ValueError: ）
 
 ======================================================================
-2026-12-15 14:44:45  ✅ 通過  （193 秒）
+2026-12-18 19:42:08  ❌ 未通過  （169 秒）
+題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
+----------------------------------------------------------------------
+  Item：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 2
+      item1 = Item("apple", 0.5)
+      item2 = Item("apple", 0.5)
+      assert item1 == item2
+      
+      # 規則 4
+      item3 = Item("banana", 0.3)
+      item4 = Item("banana", 0.3)
+      assert item3 == item4
+      ```
+  ⚠ Item：規則 4 仍沒有範例，交給測試腦優先補
+  ⚠ 範例引用了未定義的 item3，已略過：c = Cart(); c.total(); item = Item('apple', 1.0); c.add(item); c.total(); item1 = Item('apple', 1.0); item2 = Item('banana', 0.5); c.add(item1); c.add(item2); c.total(); c.remove(item3)
+  ⚠ 範例引用了未定義的 item2，已略過：c = Cart(); item1 = Item('apple', 0.5); c.add(item1); c.remove(item2)
+  ⚠ 範例引用了未定義的 item2，已略過：c = Cart(); item1 = Item('apple', 1.5); c.add(item1); c.remove(item2)
+  ⚠ Cart：規則 4 仍沒有範例，交給測試腦優先補
+  ❌ 最後未通過：Item（最佳版本只通過 1/4 個範例）
+      ✗ item1 = Item('apple', 0.5); item1.name  期望 'apple'，實際 <bound method Item.name of <candidate.Item object at 0x000002B6673EBF40>>
+      ✗ item1 = Item('apple', 0.5); item1.price  期望 0.5，實際 <bound method Item.price of <candidate.Item object at 0x000002B6673EBA90>>
+      ✗ item4 = Item('orange', 1.0); item4.price  期望 1.0，實際 <bound method Item.price of <candidate.Item object at 0x000002B6676F28C0>>
+  ❌ 最後未通過：Cart（最佳版本只通過 2/3 個範例）
+      ✗ c = Cart(); c.total(); item = Item('apple', 1.0); c.add(item); c.total(); item1 = Item('apple', 1.0); item2 = Item('banana', 0.5); c.add(item1); c.add(item2); c.total()  期望 1.5，實際 2.5
+  ❌ 最後未通過：Order（最佳版本只通過 2/3 個範例）
+      ✗ cart = Cart(); order = Order(cart); order.checkout()  期望 0.0，實際 error ValueError: 
+  ── 測試輸出 ──
+          self.assertAlmostEqual(order.checkout(), 0.0)
+        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\shop.py", line 38, in checkout
+          raise ValueError
+      ValueError
+      
+      ======================================================================
+      FAIL: test_Cart_7 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_shop.py", line 56, in test_Cart_7
+          self.assertAlmostEqual(c.total(), 1.5)
+      AssertionError: 2.5 != 1.5 within 7 places (1.0 difference)
+      
+      ======================================================================
+      FAIL: test_Item_1 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_shop.py", line 21, in test_Item_1
+          self.assertEqual(item1.name, 'apple')
+      AssertionError: <bound method Item.name of <shop.Item object at 0x00000248252C2C80>> != 'apple'
+      
+      ----------------------------------------------------------------------
+      Ran 10 tests in 0.009s
+      
+      FAILED (failures=2, errors=3)
+
+======================================================================
+2026-12-18 19:43:40  ✅ 通過  （92 秒）
 題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
 ----------------------------------------------------------------------
   Item：範例步驟的輸出讀不出任何 assert 測試
@@ -193,10 +210,9 @@
           def __eq__(self, other):
               return self.name == other.name and self.price == other.price
       
-      # 規則 4
-      item1 = Item("apple", 0.5)
-      item2 = Item("apple", 0.5)
-      item3 = Item("banana", 0.3)
+      item1 = Item("Apple", 0.99)
+      item2 = Item("Apple", 0.99)
+      item3 = Item("Banana", 0.59)
       
       assert item1 == item2
       assert item1 != item3
@@ -207,1041 +223,7 @@
       # 規則 4
       item1 = Item("apple", 0.99)
       item2 = Item("apple", 0.99)
-      item3 = Item("banana", 0.50)
-      
-      assert item1 == item2
-      assert item1 != item3
-      ```
-  ⚠ Item：規則 4 仍沒有範例，交給測試腦優先補
-  Item：測試腦沒有可用的額外測試（5 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      i1 = Item('apple', 1.5)
-      i2 = Item('apple', 1.5)
-      assert i1 == i2
-      
-      i1 = Item('apple', 1.5)
-      i2 = Item('banana', 1.5)
-      assert i1 != i2
-      
-      i1 = Item('apple', 1.5)
-      i2 = Item('apple', 2.0)
-      assert i1 != i2
-      
-      cart = Cart()
-      cart.add_item(Item('apple', 1.5))
-      cart.add_item(Item('apple', 1.5))
-      assert cart.total() == 3.0
-      
-      cart = Cart()
-      cart.add_item(Item('apple', 1.5))
-      cart.remove_item(Item('apple', 1.5))
-      assert cart.total() == 0
-      
-      cart = Cart()
-      cart.add_item(Item('apple', 1.5))
-      cart.remove_item(Item('banana', 1.5))
-      with raises(ValueError):
-          cart.remove_item(Item('apple', 1.5))
-      
-      order = Order(Cart())
-      with raises(ValueError):
-          order.checkout()
-      
-      cart = Cart()
-      cart.add_item(Item('apple', 1.5))
-      order = Order(cart)
-      assert order.checkout() == 1.5
-      ```
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.remove(Item('apple', 1.5)) => raises ValueError（實作得 error ValueError: Item not found in cart）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.add(Item('banana', 0.5)); c.remove(Item('banana', 0.5)); c.remove(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.total() => 3.0（實作得 error ValueError: Item not found in cart）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.add(item); cart.remove(Item('banana', 0.5)); cart.total() => 1.5（實作得 error ValueError: Item not found in cart）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.add(item); cart.remove(item); cart.remove(item); cart.total() => 0（實作得 error ValueError: Item not found in cart）
-
-======================================================================
-2026-12-15 14:45:18  ✅ 通過  （33 秒）
-題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.deposit(0); b.deposit(0) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.withdraw(0); b.withdraw(0) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John', balance=100); b.get_balance(); b.withdraw(101); b.withdraw(101) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', balance=100); b.get_balance(); b.withdraw(101); b.withdraw(101) => raises ValueError（實作得 error ValueError: ）
-
-======================================================================
-2026-12-15 14:45:56  ✅ 通過  （38 秒）
-題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.deposit(100); b.withdraw(150); b.withdraw(150) => raises ValueError（實作得 error ValueError: ）
-
-======================================================================
-2026-12-15 14:47:15  ✅ 通過  （79 秒）
-題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.deposit(0); b.deposit(0) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.withdraw(0); b.withdraw(0) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.deposit(100); b.withdraw(100); b.get_balance() => 0（實作得 100）
-
-======================================================================
-2026-12-15 14:48:10  ✅ 通過  （55 秒）
-題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
-----------------------------------------------------------------------
-  Fraction：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      from fraction import Fraction
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(2, 4)
-      assert f1 == f2
-      
-      f3 = Fraction(1, 3)
-      f4 = Fraction(2, 6)
-      assert f3 == f4
-      
-      f5 = Fraction(3, 4)
-      f6 = Fraction(6, 8)
-      assert f5 == f6
-      
-      f7 = Fraction(1, 4)
-      f8 = Fraction(2, 8)
-      assert f7 == f8
-      
-      f9 = Fraction(1, 5)
-      f10 = Fraction(2, 10)
-      assert f9 == f10
-      
-      f11 = Fraction(1, 6)
-      f12 = Fraction(2, 12)
-      assert f11 == f12
-      
-      f13 = Fraction(1, 7)
-      f14 = Fraction(2, 14)
-      assert f13 == f14
-      
-      f15 = Fraction(1, 8)
-      f16 = Fraction(2, 16)
-      assert f15 == f16
-      
-      f17 = Fraction(1, 9)
-      f18 = Fraction(2, 18)
-      assert f17 == f18
-      
-      f19 = Fraction(1, 10)
-      f20 = Fraction(2, 20)
-      assert f19 == f20
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(1, 2); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 3); f2 = Fraction(2, 6); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 4); f2 = Fraction(2, 8); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 5); f2 = Fraction(2, 10); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 6); f2 = Fraction(2, 12); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 7); f2 = Fraction(2, 14); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 8); f2 = Fraction(2, 16); f1 == f2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 9); f2 = Fraction(2, 18); f1 == f2 == True => True（實作得 False）
-
-======================================================================
-2026-12-15 14:48:58  ✅ 通過  （47 秒）
-題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f14 = Fraction(2, 4); f15 = Fraction(1, 2); f14 == f15 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f16 = Fraction(0, -1); str(f16) => '0/-1'（實作得 '0/1'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f18 = Fraction(1, 0); Fraction(1, 0) => raises ZeroDivisionError（實作得 error ZeroDivisionError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f19 = Fraction(2, 3); f20 = Fraction(2, 3); f19 == f20 == True => True（實作得 False）
-
-======================================================================
-2026-12-15 14:50:24  ✅ 通過  （86 秒）
-題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
-----------------------------------------------------------------------
-  Fraction：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      from fraction import Fraction
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(2, 4)
-      assert f1 == f2
-      
-      f3 = Fraction(1, 3)
-      f4 = Fraction(2, 6)
-      assert f3 == f4
-      
-      f5 = Fraction(1, 4)
-      f6 = Fraction(2, 8)
-      assert f5 == f6
-      
-      f7 = Fraction(1, 5)
-      f8 = Fraction(2, 10)
-      assert f7 == f8
-      
-      f9 = Fraction(1, 6)
-      f10 = Fraction(2, 12)
-      assert f9 == f10
-      
-      f11 = Fraction(1, 7)
-      f12 = Fraction(2, 14)
-      assert f11 == f12
-      
-      f13 = Fraction(1, 8)
-      f14 = Fraction(2, 16)
-      assert f13 == f14
-      
-      f15 = Fraction(1, 9)
-      f16 = Fraction(2, 18)
-      assert f15 == f16
-      
-      f17 = Fraction(1, 10)
-      f18 = Fraction(2, 20)
-      assert f17 == f18
-      
-      f19 = Fraction(1, 11)
-      f20 = Fraction(2, 22)
-      assert f19 == f20
-      
-      f21 = Fraction(1, 12)
-      f22 = Fraction(2, 24)
-      assert f21 == f22
-      
-      f23 = Fraction(1, 13)
-      f24 = Fraction(2, 26)
-      assert f23 == f24
-      
-      f25 = Fraction(1, 14)
-      f26
-  ⚠ Fraction：規則 4 仍沒有範例，交給測試腦優先補
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(2, 4); f2 = Fraction(1, 2); f1 == f2 == True => True（實作得 False）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(2, 3); f2 = Fraction(1, 2); f1 == f2 == False => True（實作得 False）
-
-======================================================================
-2026-12-15 14:51:16  ✅ 通過  （53 秒）
-題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 7
-      q1 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q1.enqueue(3)
-      q2 = BoundedQueue(3)
-      q2.enqueue(1)
-      q2.enqueue(2)
-      q2.enqueue(3)
-      assert q1 == q2
-      
-      q3 = BoundedQueue(3)
-      q3.enqueue(1)
-      q3.enqueue(2)
-      q4 = BoundedQueue(3)
-      q4.enqueue(1)
-      q4.enqueue(3)
-      assert q3 != q4
-      
-      q5 = BoundedQueue(2)
-      q5.enqueue(1)
-      q5.enqueue(2)
-      q6 = BoundedQueue(3)
-      q6.enqueue(1)
-      q6.enqueue(2)
-      assert q5 != q6
-      
-      q7 = BoundedQueue(3)
-      q7.enqueue(1)
-      q7.enqueue(2)
-      q8 = BoundedQueue(3)
-      q8.enqueue(1)
-      q8.enqueue(2)
-      q8.enqueue(3)
-      assert q7 == q8
-      
-      q9 = BoundedQueue(3)
-      q9.enqueue(1)
-      q9.enqueue(2)
-      q10 = BoundedQueue(3)
-      q10.enqueue(1)
-      q10.enqueue(2)
-      q10.enqueue(3)
-      q10.enqueue(4)
-      assert q9 != q10
-      
-      q11 = BoundedQueue(3)
-      q11.enqueue(1)
-      q11.enqueue(2)
-      q12 = BoundedQueue(3)
-      q12.enqueue(1)
-      q12.enqueue(2)
-      q12.enqueue(4)
-      assert q11 !=
-  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 7
-      b1 = BoundedQueue(3)
-      b1.enqueue(1)
-      b1.enqueue(2)
-      b1.enqueue(3)
-      b2 = BoundedQueue(3)
-      b2.enqueue(1)
-      b2.enqueue(2)
-      b2.enqueue(3)
-      assert b1 == b2
-      ```
-  ⚠ BoundedQueue：規則 7 仍沒有範例，交給測試腦優先補
-  BoundedQueue：測試腦沒有可用的額外測試（無法解析）
-      ── 模型原文 ──
-      ```python
-      # 测试 __eq__ 方法，检查两个队列是否相等
-      b1 = BoundedQueue(3)
-      b1.enqueue(1)
-      b1.enqueue(2)
-      b2 = BoundedQueue(3)
-      b2.enqueue(1)
-      b2.enqueue(2)
-      assert b1 == b2
-      
-      # 测试 __eq__ 方法，检查两个队列的容量是否不同
-      b1 = BoundedQueue(3)
-      b2 = BoundedQueue(4)
-      assert b1 != b2
-      
-      # 测试 __eq__ 方法，检查两个队列的元素是否不同
-      b1 = BoundedQueue(3)
-      b1.enqueue(1)
-      b2 = BoundedQueue(3)
-      b2.enqueue(2)
-      assert b1 != b2
-      
-      # 测试 __eq__ 方法，检查两个空队列是否相等
-      b1 = BoundedQueue(3)
-      b2 = BoundedQueue(3)
-      assert b1 == b2
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue('a'); b.enqueue('b'); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue(' '); b.enqueue(' '); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue(1); b.enqueue(1); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue(None) => raises OverflowError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue(1); b.is_full(); b.dequeue() => raises IndexError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue(1); b.is_full(); b.is_empty() => True（實作得 False）
-
-======================================================================
-2026-12-15 14:52:32  ✅ 通過  （75 秒）
-題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 範例可疑已排除：q1 = BoundedQueue(3); q2 = BoundedQueue(3); q1.enqueue(1); q2.enqueue(1); q1.enqueue(2); q2.enqueue(2); q1.enqueue(3); q2.enqueue(3); q1.enqueue(4); q2.enqueue(4); q1.enqueue(5) => raises OverflowError（3 個不同重寫版本都得 error OverflowError: ）
-  ⚠ 範例可疑已排除：q1 = BoundedQueue(3); q2 = BoundedQueue(3); q1.enqueue(1); q2.enqueue(1); q1.enqueue(2); q2.enqueue(2); q1.enqueue(3); q2.enqueue(3); q1.enqueue(4); q2.enqueue(4); q1.dequeue(); q2.dequeue(); q1.dequeue(); q2.dequeue(); q1.dequeue(); q2.dequeue(); q1.dequeue(); q1.dequeue() => raises IndexError（3 個不同重寫版本都得 error OverflowError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.dequeue(); b.is_empty() => True（實作得 error IndexError: ）
-  BoundedQueue：審查腦沒有可用的額外測試（無法解析）
-      ── 模型原文 ──
-      ```python
-      b = BoundedQueue(2)
-      b.enqueue(1)
-      b.enqueue(2)
-      assert b == BoundedQueue(2)
-      
-      b = BoundedQueue(2)
-      b.enqueue(1)
-      b.enqueue(2)
-      b.dequeue()
-      assert b == BoundedQueue(2, [2])
-      
-      b = BoundedQueue(2)
-      b.enqueue(1)
-      b.enqueue(2)
-      b.dequeue()
-      b.dequeue()
-      assert b == BoundedQueue(2, [])
-      
-      b = BoundedQueue(2)
-      b.enqueue(1)
-      b.enqueue(2)
-      b.dequeue()
-      b.dequeue()
-      b.enqueue(3)
-      assert b == BoundedQueue(2, [3])
-      
-      b = BoundedQueue(2)
-      b.enqueue(1)
-      b.enqueue(2)
-      b.dequeue()
-      b.dequeue()
-      b.enqueue(3)
-      b.enqueue(4)
-      assert b == BoundedQueue(2, [4])
-      ```
-
-======================================================================
-2026-12-15 14:53:23  ✅ 通過  （51 秒）
-題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 7
-      q1 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q1.enqueue(3)
-      q2 = BoundedQueue(3)
-      q2.enqueue(1)
-      q2.enqueue(2)
-      q2.enqueue(3)
-      assert q1 == q2
-      
-      q3 = BoundedQueue(3)
-      q3.enqueue(1)
-      q3.enqueue(2)
-      q3.enqueue(3)
-      q4 = BoundedQueue(4)
-      q4.enqueue(1)
-      q4.enqueue(2)
-      q4.enqueue(3)
-      assert q1 != q4
-      
-      q5 = BoundedQueue(3)
-      q5.enqueue(1)
-      q5.enqueue(2)
-      q5.enqueue(3)
-      q6 = BoundedQueue(3)
-      q6.enqueue(1)
-      q6.enqueue(2)
-      q6.enqueue(4)
-      assert q1 != q6
-      ```
-  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 7
-      q1 = BoundedQueue(3)
-      q2 = BoundedQueue(3)
-      q2.enqueue(1)
-      q2.enqueue(2)
-      q2.enqueue(3)
-      assert q1 == q2
-      
-      q1 = BoundedQueue(3)
-      q2 = BoundedQueue(4)
-      assert q1 != q2
-      
-      q1 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q2 = BoundedQueue(3)
-      q2.enqueue(1)
-      q2.enqueue(2)
-      q2.enqueue(3)
-      q2.dequeue()
-      assert q1 == q2
-      
-      q1 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q2 = BoundedQueue(3)
-      q2.enqueue(2)
-      q2.enqueue(1)
-      assert q1 != q2
-      ```
-  ⚠ BoundedQueue：規則 7 仍沒有範例，交給測試腦優先補
-  BoundedQueue：測試腦沒有可用的額外測試（無法解析）
-      ── 模型原文 ──
-      ```python
-      # Test __eq__ with different capacities
-      b1 = BoundedQueue(3)
-      b1.enqueue(1)
-      b1.enqueue(2)
-      b2 = BoundedQueue(3)
-      b2.enqueue(1)
-      b2.enqueue(2)
-      assert b1 == b2
-      
-      # Test __eq__ with different elements
-      b1 = BoundedQueue(3)
-      b1.enqueue(1)
-      b1.enqueue(2)
-      b2 = BoundedQueue(3)
-      b2.enqueue(1)
-      b2.enqueue(3)
-      assert b1 != b2
-      
-      # Test __eq__ with empty queues
-      b1 = BoundedQueue(3)
-      b2 = BoundedQueue(3)
-      assert b1 == b2
-      
-      # Test __eq__ with full queues
-      b1 = BoundedQueue(2)
-      b1.enqueue(1)
-      b1.enqueue(2)
-      b2 = BoundedQueue(2)
-      b2.enqueue(1)
-      b2.enqueue(2)
-      assert b1 == b2
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue(1); b.enqueue(2); b.dequeue(); b.is_empty() => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(2); b.enqueue(1); b.enqueue(2); b.dequeue(); b.enqueue(3); b.is_full() => False（實作得 True）
-
-======================================================================
-2026-12-15 14:54:31  ✅ 通過  （68 秒）
-題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;e=2;') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;g=4; ;') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;e=2; ;f=3; ;g=4; ;h=5; ;') => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 14:57:20  ✅ 通過  （168 秒）
-題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=;c=2') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d= ') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=;e=2;f=') => raises ValueError（實作得 no exception）
-  ⚠ 範例可疑已排除：cp = ConfigParser(); cp.parse(''); cp.parse('a=1; b=hello') => raises ValueError（3 個不同重寫版本都得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cp = ConfigParser(); cp.parse(''); cp.parse('a=1; b=hello; c=') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cp = ConfigParser(); cp.parse(''); cp.parse('a=1; b=hello; c= ') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=invalid') => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 14:57:58  ✅ 通過  （38 秒）
-題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=d') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c= ') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=3.14; d=100; e=a=') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=3.14; d=100; e=a=1; f=2') => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 14:59:19  ✅ 通過  （81 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
-  ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-459.68) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(0) => -17.7778（實作得 -17.77777777777778）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(100) => 37.7778（實作得 37.77777777777778）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -273.15（實作得 -169.52777777777777）
-
-======================================================================
-2026-12-15 15:00:35  ❌ 未通過  （76 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.68) => -491.36（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -491.39（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.16) => -459.77（實作得 error ValueError: ）
-  ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
-  ❌ 最後未通過：f_to_c（最佳版本只通過 2/3 個範例）
-      ✗ (f_to_c(-459.67), True)[1]  期望 True，實際 error ValueError: 
-  ── 測試輸出 ──
-      ............E
-      ======================================================================
-      ERROR: test_f_to_c_13 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_temperature.py", line 50, in test_f_to_c_13
-          self.assertEqual((f_to_c(-459.67), True)[1], True)
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\temperature.py", line 9, in f_to_c
-          raise ValueError
-      ValueError
-      
-      ----------------------------------------------------------------------
-      Ran 13 tests in 0.001s
-      
-      FAILED (errors=1)
-
-======================================================================
-2026-12-15 15:01:47  ❌ 未通過  （71 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.16) => -459.68（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(273.15) => 509.67（實作得 523.67）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：(c_to_f(-459.68), True)[1] => True（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-274.0) => -461.2（實作得 error ValueError: ）
-  ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
-  ❌ 最後未通過：f_to_c（最佳版本只通過 2/3 個範例）
-      ✗ (f_to_c(-459.67), True)[1]  期望 True，實際 error ValueError: 
-  ── 測試輸出 ──
-      .........E.
-      ======================================================================
-      ERROR: test_f_to_c_11 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_temperature.py", line 40, in test_f_to_c_11
-          self.assertEqual((f_to_c(-459.67), True)[1], True)
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\temperature.py", line 9, in f_to_c
-          raise ValueError
-      ValueError
-      
-      ----------------------------------------------------------------------
-      Ran 11 tests in 0.001s
-      
-      FAILED (errors=1)
-
-======================================================================
-2026-12-15 15:04:14  ✅ 通過  （148 秒）
-題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
-----------------------------------------------------------------------
-  ⚠ LRUCache：規則 4 仍沒有範例，交給測試腦優先補
-  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.put(4, 4); cache.put(5, 5); cache.get(1); cache.get(2); cache.get(3) => 3（實作得 -1）
-
-======================================================================
-2026-12-15 15:05:35  ✅ 通過  （81 秒）
-題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(1, 3); cache.get(2) => -1（實作得 2）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache(0.5) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache('a') => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'str' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache(' ') => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'str' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：(LRUCache(2), LRUCache(2)) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache(None) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'NoneType' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache('') => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'str' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache([]) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'list' and 'int'）
-
-======================================================================
-2026-12-15 15:08:12  ✅ 通過  （76 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 0) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', -1) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 0) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 5.0) => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 15:09:43  ✅ 通過  （92 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
-
-======================================================================
-2026-12-15 15:12:18  ✅ 通過  （155 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
-
-======================================================================
-2026-12-15 15:14:00  ✅ 通過  （102 秒）
-題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => raises ValueError（實作得 raised IndexError: list index out of range）
-
-======================================================================
-2026-12-15 15:15:06  ✅ 通過  （66 秒）
-題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => raises ValueError（實作得 raised IndexError: list index out of range）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [float('inf')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [-float('inf')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [1, float('inf'), 3]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [1, -float('inf'), 3]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦給的輸入太大，已略過（避免空轉吃光 CPU）：nums = [10 ** 10, -10 ** 10]; total(nums)
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [float('inf'), -float('inf')]; total(nums) => raises OverflowError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [float('nan'), 1]; total(nums) => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 15:15:53  ✅ 通過  （46 秒）
-題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => 0（實作得 error ValueError: ）
-
-======================================================================
-2026-12-15 15:16:42  ✅ 通過  （24 秒）
-題目：修改 text_tools.py:新增 truncate(s, n),字串長度超過 n 時只保留前 n 個字元並在後面加上 '...',沒有超過就原樣回傳;n 是負數要丟 ValueError;既有的 slugify 不能被改壞,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：truncate('', 5) => '...'（實作得 ''）
-
-======================================================================
-2026-12-15 15:19:04  ❌ 未通過  （112 秒）
-題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.available() => ['Title']（實作得 error AttributeError: 'Book' object has no attribute 'available'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.title = ''; b.get_title() => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.author = ''; b.get_author() => raises ValueError（實作得 no exception）
-  ⚠ 疑似有問題的範例多達 2 個，改視為實作問題，不排除
-  ❌ 最後未通過：Library（最佳版本只通過 2/5 個範例）
-      ✗ lib = Library(); lib.available(); lib.add_book(Book('1984', 'George Orwell'))  期望 raises ValueError，實際 no exception
-      ✗ lib = Library(); lib.available(); lib.add_book(Book('1984', 'George Orwell')); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('To Kill a Mockingbird'); lib.return_book('To Kill a Mockingbird')  期望 raises ValueError，實際 error ValueError: 
-      ✗ lib = Library(); lib.available(); lib.add_book(Book('1984', 'George Orwell')); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('To Kill a Mockingbird'); lib.add_book(Book('1984', 'George Orwell')); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.available()  期望 ['1984', 'To Kill a Mockingbird']，實際 error ValueError: 
-  ── 測試輸出 ──
-          raise ValueError
-      ValueError
-      
-      ======================================================================
-      ERROR: test_Library_11 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 63, in test_Library_11
-          lib.borrow('To Kill a Mockingbird')
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\library.py", line 27, in borrow
-          raise ValueError
-      ValueError
-      
-      ======================================================================
-      FAIL: test_Library_8 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 39, in test_Library_8
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
-      
-      ----------------------------------------------------------------------
-      Ran 11 tests in 0.001s
-      
-      FAILED (failures=1, errors=2)
-
-======================================================================
-2026-12-15 15:20:42  ❌ 未通過  （97 秒）
-題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Book：測試腦沒有可用的額外測試（6 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      b = Book('Title', 'Author')
-      assert b.get_title() == 'Title'
-      
-      b = Book('Title', 'Author')
-      assert b.get_author() == 'Author'
-      
-      # Test for adding a book
-      library = Library()
-      library.add_book(b)
-      assert len(library.available()) == 1
-      
-      # Test for borrowing a book
-      library.borrow('Title')
-      assert len(library.available()) == 0
-      
-      # Test for returning a book
-      library.return_book('Title')
-      assert len(library.available()) == 1
-      
-      # Test for borrowing a non-existent book
-      with raises(ValueError):
-          library.borrow('Non-existent Title')
-      
-      # Test for returning a non-borrowed book
-      with raises(ValueError):
-          library.return_book('Non-borrowed Title')
-      
-      # Test for borrowing a book that has been borrowed
-      library.borrow('Title')
-      with raises(ValueError):
-          library.borrow('Title')
-      
-      # Test for returning a book 
-  ❌ 最後未通過：Library（最佳版本只通過 3/5 個範例）
-      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.borrow('1984')  期望 raises ValueError，實際 no exception
-      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('To Kill a Mockingbird'); lib.return_book('To Kill a Mockingbird')  期望 raises ValueError，實際 no exception
-  ── 測試輸出 ──
-      ......FF.
-      ======================================================================
-      FAIL: test_Library_7 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 38, in test_Library_7
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
-      
-      ======================================================================
-      FAIL: test_Library_8 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 47, in test_Library_8
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
-      
-      ----------------------------------------------------------------------
-      Ran 9 tests in 0.001s
-      
-      FAILED (failures=2)
-
-======================================================================
-2026-12-15 15:22:26  ❌ 未通過  （104 秒）
-題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Book：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      b = Book('Title', 'Author')
-      assert b.get_title() == 'Title'
-      
-      b = Book('Title', 'Author')
-      assert b.get_author() == 'Author'
-      
-      library = Library()
-      library.add_book(b)
-      assert library.available() == ['Title']
-      
-      library.borrow('Title')
-      with raises(ValueError):
-          library.borrow('Title')
-      
-      library.return_book('Title')
-      assert library.available() == ['Title']
-      
-      library.return_book('Title')
-      with raises(ValueError):
-          library.return_book('Title')
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.title = ''; b.get_title() => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.author = ''; b.get_author() => raises ValueError（實作得 no exception）
-  ⚠ 疑似有問題的範例多達 2 個，改視為實作問題，不排除
-  ❌ 最後未通過：Library（最佳版本只通過 3/5 個範例）
-      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984')  期望 raises ValueError，實際 no exception
-      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984'); library.return_book('1984')  期望 raises ValueError，實際 no exception
-  ── 測試輸出 ──
-      ......FF.
-      ======================================================================
-      FAIL: test_Library_7 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 37, in test_Library_7
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
-      
-      ======================================================================
-      FAIL: test_Library_8 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 44, in test_Library_8
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
-      
-      ----------------------------------------------------------------------
-      Ran 9 tests in 0.001s
-      
-      FAILED (failures=2)
-
-======================================================================
-2026-12-15 15:24:31  ✅ 通過  （125 秒）
-題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  TodoList：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 5
-      task1 = Task("Task1", 1)
-      task2 = Task("Task1", 1)
-      assert task1 == task2
-      
-      task3 = Task("Task2", 2)
-      assert task1 != task3
-      ```
-  ⚠ 測試腦的期望與實作不一致，已捨棄：Task('Do laundry', 'three') => raises ValueError（實作得 raised TypeError: ）
-  ⚠ 測試腦找到的當掉情況修不好，已捨棄：task = Task('Buy milk', 'one'); todo_list = TodoList(); todo_list.add(task); todo_list.pending() => ['Buy milk']（實作得 error TypeError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Do laundry', 1); todo_list.add(task1); todo_list.add(task2); todo_list.done('Clean house'); todo_list.done('Clean house') => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Do laundry', 1); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy milk'); todo_list.done('Do laundry'); todo_list.done('Clean house'); todo_list.done('Clean house') => raises ValueError（實作得 error ValueError: ）
-
-======================================================================
-2026-12-15 15:26:08  ❌ 未通過  （96 秒）
-題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：task = Task('Buy milk', 1.5); task.get_name() => 'Buy milk'（實作得 error TypeError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：task = Task('Buy milk', 1.5); task.get_name(); task.get_priority() => 1（實作得 error TypeError: ）
-  ❌ 最後未通過：TodoList（最佳版本只通過 3/4 個範例）
-      ✗ todo_list = TodoList(); task1 = Task('Buy groceries', 2); task2 = Task('Clean house', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending()  期望 ['Clean house', 'Buy groceries']，實際 ['Buy groceries', 'Clean house']
-  ── 測試輸出 ──
-      .......F.
-      ======================================================================
-      FAIL: test_TodoList_8 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 46, in test_TodoList_8
-          self.assertEqual(todo_list.pending(), ['Clean house', 'Buy groceries'])
-      AssertionError: Lists differ: ['Buy groceries', 'Clean house'] != ['Clean house', 'Buy groceries']
-      
-      First differing element 0:
-      'Buy groceries'
-      'Clean house'
-      
-      - ['Buy groceries', 'Clean house']
-      + ['Clean house', 'Buy groceries']
-      
-      ----------------------------------------------------------------------
-      Ran 9 tests in 0.001s
-      
-      FAILED (failures=1)
-
-======================================================================
-2026-12-15 15:27:53  ✅ 通過  （105 秒）
-題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  Task：測試腦沒有可用的額外測試（3 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      task = Task('Buy groceries', 2)
-      assert task.name == 'Buy groceries'
-      
-      task = Task('Buy groceries', 2)
-      assert task.priority == 2
-      
-      with raises(ValueError):
-          Task('Buy groceries', 'two')
-      
-      task = Task('Buy groceries', 2)
-      assert task.name == 'Buy groceries'
-      
-      with raises(ValueError):
-          Task('Buy groceries', -1)
-      
-      todo_list = TodoList()
-      todo_list.add(task)
-      assert todo_list.pending() == ['Buy groceries']
-      
-      todo_list.done('Buy groceries')
-      with raises(ValueError):
-          todo_list.done('Buy groceries')
-      
-      todo_list.add(Task('Clean house', 1))
-      todo_list.add(Task('Do laundry', 3))
-      assert todo_list.pending() == ['Do laundry', 'Clean house', 'Buy groceries']
-      ```
-
-======================================================================
-2026-12-15 15:46:51  ✅ 通過  （112 秒）
-題目：寫一個 text_utils.py,包含 is_palindrome(s) 忽略大小寫和標點,以及 word_count(s) 回傳各單字出現次數的 dict,並寫 unittest 測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'Hello, hello!'; result = word_count(s); result => {'Hello': 2}（實作得 {'Hello': 1, 'hello': 1}）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：s = 'Punctuation!@#$%^&*()_+'; result = word_count(s); result => {}（實作得 {'Punctuation': 1, '_': 1}）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Special!@#$$%^&*()_+{}|:"<>?'; result = word_count(s); result => {'Special': 1, '!@#$$%^&*()_+{}|:"<>?': 1}（實作得 {'Special': 1, '_': 1}）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = 'Duplicate words duplicate'; result = word_count(s); result => {'Duplicate': 2, 'words': 1}（實作得 {'Duplicate': 1, 'words': 1, 'duplicate': 1}）
-
-======================================================================
-2026-12-15 15:47:59  ✅ 通過  （68 秒）
-題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：s = Stack(); s.push(1); s.pop(); s.pop(); s.pop() => raises IndexError（實作得 error IndexError: stack is empty）
-
-======================================================================
-2026-12-15 15:49:41  ✅ 通過  （102 秒）
-題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.peek(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.peek() => raises IndexError（3 個不同重寫版本都得 no exception）
-  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.peek(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size() => 1（3 個不同重寫版本都得 2）
-  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.peek(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size(); s.pop(); s.is_empty() => True（3 個不同重寫版本都得 False）
-  ⚠ 範例可疑已排除：s = Stack(); s.is_empty(); s.size(); s.push(1); s.peek(); s.size(); s.pop(); s.is_empty(); s.size(); s.push(2); s.peek(); s.size(); s.push(3); s.is_empty(); s.size(); s.pop(); s.is_empty(); s.size() => 0（3 個不同重寫版本都得 1）
-
-======================================================================
-2026-12-15 15:50:51  ✅ 通過  （70 秒）
-題目：寫 stack 模組:Stack 類別,有 push、pop、peek、is_empty、size;pop 或 peek 空堆疊要丟 IndexError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.pop(None) => raises IndexError（實作得 raised TypeError: Stack.pop() takes 1 positional argument but 2 were given）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.peek(None) => raises IndexError（實作得 raised TypeError: Stack.peek() takes 1 positional argument but 2 were given）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：s = Stack(); s.push('a'); s.pop(); s.is_empty() => False（實作得 True）
-
-======================================================================
-2026-12-15 15:53:27  ✅ 通過  （156 秒）
-題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Item：測試腦沒有可用的額外測試（6 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      item1 = Item('apple', 10)
-      item2 = Item('apple', 10)
-      cart = Cart()
-      cart.add(item1)
-      cart.add(item2)
-      assert cart.total() == 20
-      
-      item4 = Item('orange', 5)
-      cart.add(item4)
-      assert cart.total() == 25
-      
-      with raises(ValueError):
-          cart.remove(item3)
-      
-      cart.remove(item1)
-      assert cart.total() == 20
-      
-      cart.remove(item2)
-      cart.remove(item4)
-      assert cart.total() == 0
-      
-      with raises(ValueError):
-          Order(cart)
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 10); item2 = Item('apple', 10.0); item1 == item2 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 10); item2 = Item('apple', 11); item1 == item2 == False => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 10); item2 = Item('banana', 10); item1 == item2 == False => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 10); item2 = Item('apple', '10'); item1 == item2 == False => True（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 10); item2 = Item('apple', 10); item1.price = 11; item1 == item2 == False => True（實作得 False）
-  ⚠ 範例可疑已排除：c = Cart(); c.total(); i1 = Item('apple', 1.5); c = Cart(); c.add(i1); c.total(); c.remove(i1) => raises ValueError（3 個不同重寫版本都得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Item(123, 1.5); i.name => '123'（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Item('apple', '1.5'); i.price => 1.5（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); c.add(Item('apple', 1.5)); c.add(Item('apple', 1.5)); c.remove(Item('apple', 1.5)); c.remove(Item('apple', 1.5)) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item3 = Item('apple', 1.5); cart = Cart(); cart.add(item3); cart.remove(item3); cart.remove(item3); cart.remove(item3) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item5 = Item('apple', 1.5); cart = Cart(); cart.add(item5); cart.add(item5); cart.remove(item5); cart.remove(item5); cart.remove(item5); cart.remove(item5) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 1.5); item2 = Item('banana', 0.5); cart = Cart(); cart.add(item1); cart.add(item2); cart.remove(item1); cart.remove(item1); Order(cart).checkout() => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item3 = Item('apple', 1.5); cart = Cart(); cart.add(item3); cart.remove(item3); cart.remove(item3); Order(cart).checkout() => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item4 = Item('apple', 1.5); cart = Cart(); cart.add(item4); cart.remove(item4); order = Order(cart); order.checkout() => 0.0（實作得 error ValueError: ）
-
-======================================================================
-2026-12-15 15:54:59  ✅ 通過  （91 秒）
-題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Item：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      cart = Cart()
-      item = Item('apple', 1.5)
-      cart.add(item)
-      cart.add(item)
-      assert cart.total() == 3.0
-      
-      cart = Cart()
-      item = Item('apple', 1.5)
-      cart.add(item)
-      cart.remove(item)
-      assert cart.total() == 0.0
-      
-      cart = Cart()
-      item1 = Item('apple', 1.5)
-      item2 = Item('apple', 1.5)
-      cart.add(item1)
-      cart.remove(item2)
-      assert cart.total() == 0.0
-      
-      cart = Cart()
-      with raises(ValueError):
-          cart.checkout()
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：Item('   ', 1.5) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c = Cart(); item = Item('', 1.5); c.add(item); c.add(item) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c = Cart(); item = Item('apple', -1.5); c.add(item); c.add(item) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c = Cart(); item = Item('apple', 1.5); c.add(item); c.remove(item); c.remove(item); c.remove(item) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('', 1.5); item.name => ''（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('apple', -1.5); item.price => 0（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('apple', 1.5); cart = Cart(); cart.add(item); cart.remove(Item('banana', 2.0)); cart.remove(item) => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.add(item); cart.add(item); order = Order(cart); order.checkout() => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 15:56:47  ✅ 通過  （108 秒）
-題目：寫 shop 模組:Item(name, price)、Cart(可 add Item、total 回傳總價、remove 不存在的 Item 要丟 ValueError)、Order(用 Cart 結帳,空的 Cart 結帳要丟 ValueError),並寫測試
-----------------------------------------------------------------------
-  Item：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      item1 = Item("apple", 0.5)
-      item2 = Item("apple", 0.5)
-      item3 = Item("banana", 0.3)
-      
-      assert item1 == item2
-      assert item1 != item3
-      ```
-  Item：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      item1 = Item("apple", 0.5)
-      item2 = Item("apple", 0.5)
-      item3 = Item("banana", 0.3)
+      item3 = Item("banana", 0.79)
       
       assert item1 == item2
       assert item1 != item3
@@ -1252,53 +234,85 @@
       ```python
       item1 = Item('apple', 1.5)
       item2 = Item('apple', 1.5)
+      item3 = Item('banana', 2.0)
+      assert item1 == item2
+      assert item1 != item3
+      
+      item = Item('apple', 1.5)
+      cart = Cart()
+      cart.add(item)
+      cart.add(item)
+      assert cart.total() == 3.0
+      
+      item = Item('apple', 1.5)
+      cart = Cart()
+      cart.add(item)
+      cart.remove(item)
+      cart.remove(item)  # Should raise ValueError
+      with raises(ValueError):
+          cart.remove(item)
+      
+      order = Order(Cart())  # Should raise ValueError
+      with raises(ValueError):
+          order.checkout()
+      ```
+  Item：審查腦沒有可用的額外測試（無法解析）
+      ── 模型原文 ──
+      ```python
+      item1 = Item('apple', 1.5)
+      item2 = Item('apple', 1.5)
       assert item1 == item2
       
       item1 = Item('apple', 1.5)
       item2 = Item('banana', 1.5)
       assert item1 != item2
       
-      item1 = Item('apple', 1)
-      item2 = Item('apple', 2)
+      item1 = Item('apple', 1.5)
+      item2 = Item('apple', 2.5)
       assert item1 != item2
-      
-      cart = Cart()
-      cart.add(item1)
-      cart.add(item2)
-      assert cart.total() == 3.5
-      
-      cart = Cart()
-      cart.add(item1)
-      cart.remove(item1)
-      assert cart.total() == 0
-      
-      cart = Cart()
-      cart.add(item1)
-      cart.remove(item2)
-      with raises(ValueError):
-          cart.remove(item2)
       ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：item1 = Item('apple', 1.5); item2 = Item('apple', 2.5); item2.price = 1.5; item1 == item2 => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = Cart(); item = Item('apple', -1); c.add(item) => raises ValueError（實作得 error ValueError: Price must be a non-negative number）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('apple', 0); cart = Cart(); cart.add(item); order = Order(cart); order.checkout() => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：item = Item('apple', 0); cart = Cart(); cart.add(item); order = Order(cart); item = Item('apple', 1.5); cart = Cart(); cart.add(item); cart.remove(Item('apple', 1.5)); cart.remove(Item('apple', 1.5)); order.checkout() => raises ValueError（實作得 error ValueError: Item not found in cart）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.add(item); cart.add(item); cart.remove(item); item = Item('apple', 1.5); cart.add(item); order = Order(cart); order.checkout() => 1.5（實作得 3.0）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cart = Cart(); item = Item('apple', 1.5); cart.add(item); cart.remove(item); cart.remove(item); order = Order(cart); order.checkout() => raises ValueError（實作得 error ValueError: Item not found in cart）
 
 ======================================================================
-2026-12-15 15:57:21  ✅ 通過  （35 秒）
+2026-12-18 19:44:14  ✅ 通過  （34 秒）
 題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.deposit(100); b.withdraw(150); b.get_balance() => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.deposit(100); b.withdraw(50); b.withdraw(25); b.deposit(75); b.withdraw(125); b.get_balance() => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.deposit(100); b.withdraw(50); b.get_balance(); b.withdraw(50) => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 15:58:01  ✅ 通過  （40 秒）
+2026-12-18 19:44:52  ✅ 通過  （37 秒）
 題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.deposit(50); b.withdraw(75); b.get_balance() => 25（實作得 75）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.deposit(50); b.withdraw(25); b.withdraw(25); b.get_balance() => 50（實作得 100）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.deposit(0); b.deposit(0) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John'); b.get_balance(); b.withdraw(0); b.withdraw(0) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.withdraw(101); b.withdraw(101) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.withdraw(101); b.withdraw(101) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.deposit(-1); b.deposit(-1) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.withdraw(-1); b.withdraw(-1) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.withdraw(0); b.withdraw(0) => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount('John', 100); b.get_balance(); b.deposit(0); b.deposit(0) => raises ValueError（實作得 error ValueError: ）
 
 ======================================================================
-2026-12-15 16:00:46  ✅ 通過  （120 秒）
+2026-12-18 19:45:34  ✅ 通過  （42 秒）
+題目：寫 bank 模組:BankAccount(owner, balance=0),有 deposit(amount)、withdraw(amount)、get_balance();存款或提款金額必須大於 0,否則丟 ValueError;提款超過餘額要丟 ValueError,並寫測試
+----------------------------------------------------------------------
+  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BankAccount(''); b.get_balance() => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：BankAccount('John', -10) => raises ValueError（實作得 no exception）
+
+======================================================================
+2026-12-18 19:46:25  ✅ 通過  （51 秒）
+題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
+----------------------------------------------------------------------
+  ⚠ Fraction：規則 4 仍沒有範例，交給測試腦優先補
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f6 = Fraction(1, 3); f7 = Fraction(2, 3); str(f6 + f7) => '1'（實作得 '1/1'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(1, 2); str(f1 + f2) => '1'（實作得 '1/1'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(2, 2); str(f1) => '1'（實作得 '1/1'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(-1, 2); str(f1 + f2) => '0'（實作得 '0/1'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(0, 1); str(f1) => '0'（實作得 '0/1'）
+
+======================================================================
+2026-12-18 19:48:19  ✅ 通過  （114 秒）
 題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
 ----------------------------------------------------------------------
   Fraction：範例步驟的輸出讀不出任何 assert 測試
@@ -1308,193 +322,154 @@
       from fraction import Fraction
       
       f1 = Fraction(1, 2)
+      f2 = Fraction(1, 2)
+      assert f1 == f2
+      
+      f3 = Fraction(2, 4)
+      f4 = Fraction(1, 2)
+      assert f3 == f4
+      
+      f5 = Fraction(1, 3)
+      f6 = Fraction(2, 6)
+      assert f5 == f6
+      
+      f7 = Fraction(3, 4)
+      f8 = Fraction(9, 12)
+      assert f7 == f8
+      
+      f9 = Fraction(5, 10)
+      f10 = Fraction(1, 2)
+      assert f9 == f10
+      
+      f11 = Fraction(7, 14)
+      f12 = Fraction(1, 2)
+      assert f11 == f12
+      
+      f13 = Fraction(11, 22)
+      f14 = Fraction(1, 2)
+      assert f13 == f14
+      
+      f15 = Fraction(13, 26)
+      f16 = Fraction(1, 2)
+      assert f15 == f16
+      
+      f17 = Fraction(17, 34)
+      f18 = Fraction(1, 2)
+      assert f17 == f18
+      
+      f19 = Fraction(19, 38)
+      f20 = Fraction(1, 2)
+      assert f19 == f20
+      
+      f21 = Fraction(21, 42)
+      f22 = Fraction(1, 2)
+      assert f21 == f22
+      
+      f23 = Fraction(23, 46)
+      f24 = Fraction(1, 2)
+      assert f23 == f24
+      
+      f25 = Fraction(25, 50)
+      
+  Fraction：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      from fraction import Fraction
+      
+      # 規則 4
+      f1 = Fraction(1, 2)
       f2 = Fraction(2, 4)
       assert f1 == f2
       
       f3 = Fraction(1, 3)
       f4 = Fraction(2, 6)
       assert f3 == f4
+      
+      f5 = Fraction(1, 2)
+      f6 = Fraction(1, 3)
+      assert f5 != f6
       ```
   ⚠ Fraction：規則 4 仍沒有範例，交給測試腦優先補
-  Fraction：測試腦沒有可用的額外測試（無法解析）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(4, 8); f2 = Fraction(2, 4); f1 == f2 == True => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(3, 4); f2 = Fraction(6, 8); f1 != f2 == True => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(1, 3); f3 = f1 + f2; f3.numerator == 5 and f3.denominator == 6 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(3, 5); f3 = f1 + f2; f3.numerator == 11 and f3.denominator == 10 == True => True（實作得 False）
+
+======================================================================
+2026-12-18 19:49:47  ✅ 通過  （88 秒）
+題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
+----------------------------------------------------------------------
+  Fraction：範例步驟的輸出讀不出任何 assert 測試
       ── 模型原文 ──
       ```python
+      # 規則 4
+      from fraction import Fraction
+      
       f1 = Fraction(2, 4)
       f2 = Fraction(1, 2)
       assert f1 == f2
       
-      f1 = Fraction(3, 6)
-      f2 = Fraction(1, 2)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(2, 4)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(3, 6)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(4, 8)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(5, 10)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(6, 12)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(7, 14)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(8, 16)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(9, 18)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(10, 20)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(11, 22)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(12, 24)
-      assert f1 == f2
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(13, 
-
-======================================================================
-2026-12-15 16:02:40  ✅ 通過  （114 秒）
-題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
-----------------------------------------------------------------------
-  ⚠ 範例可疑已排除：f3 = Fraction(1, 3); f4 = Fraction(2, 6); f3 == f4 => False（3 個不同重寫版本都得 True）
-
-======================================================================
-2026-12-15 16:04:05  ✅ 通過  （85 秒）
-題目：寫 fraction 模組:Fraction(numerator, denominator) 類別,建立時自動約分,分母為 0 要丟 ZeroDivisionError;支援 + 和 ==,並有 __str__ 回傳像 '1/2' 的字串,並寫測試
-----------------------------------------------------------------------
-  Fraction：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 4
-      from fraction import Fraction
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(2, 4)
-      assert f1 == f2
-      
-      f3 = Fraction(1, 3)
-      f4 = Fraction(2, 6)
+      f3 = Fraction(3, 5)
+      f4 = Fraction(6, 10)
       assert f3 == f4
       
-      f5 = Fraction(1, 4)
-      f6 = Fraction(2, 8)
+      f5 = Fraction(1, 3)
+      f6 = Fraction(2, 6)
       assert f5 == f6
       
-      f7 = Fraction(1, 5)
-      f8 = Fraction(2, 10)
+      f7 = Fraction(5, 7)
+      f8 = Fraction(10, 14)
       assert f7 == f8
       
-      f9 = Fraction(1, 6)
-      f10 = Fraction(2, 12)
+      f9 = Fraction(7, 11)
+      f10 = Fraction(14, 22)
       assert f9 == f10
       
-      f11 = Fraction(1, 7)
-      f12 = Fraction(2, 14)
+      f11 = Fraction(9, 13)
+      f12 = Fraction(18, 26)
       assert f11 == f12
       
-      f13 = Fraction(1, 8)
-      f14 = Fraction(2, 16)
+      f13 = Fraction(11, 17)
+      f14 = Fraction(22, 34)
       assert f13 == f14
       
-      f15 = Fraction(1, 9)
-      f16 = Fraction(2, 18)
+      f15 = Fraction(13, 19)
+      f16 = Fraction(26, 38)
       assert f15 == f16
       
-      f17 = Fraction(1, 10)
-      f18 = Fraction(2, 20)
+      f17 = Fraction(15, 23)
+      f18 = Fraction(30, 46)
       assert f17 == f18
       
-      f19 = Fraction(1, 11)
-      f20 = Fraction(2, 22)
+      f19 = Fraction(17, 29)
+      f20 = Fraction(34, 58)
       assert f19 == f20
       
-      f21 = Fraction(1, 12)
-      f22 = Fraction(2, 24)
+      f21 = Fraction(19, 31)
+      f22 = Fraction(38, 62)
       assert f21 == f22
       
-      f23 = Fraction(1, 13)
-      f24 = Fraction(2, 26)
+      f23 = Fraction(21, 33)
+      f24 = Fraction(42, 66)
       assert f23 == f24
       
-      f25 = Fraction(1, 14)
-      f26
-  Fraction：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 1
-      from fraction import Fraction
-      
-      f1 = Fraction(1, 2)
-      f2 = Fraction(2, 4)
-      assert f1 == f2
-      
-      # 規則 2
-      from fraction import Fraction
-      
-      f3 = Fraction(1, 3)
-      f4 = Fraction(2, 6)
-      assert f3 == f4
-      
-      # 規則 3
-      from fraction import Fraction
-      
-      f5 = Fraction(1, 2)
-      f6 = Fraction(3, 4)
-      assert f5 != f6
-      ```
-  ⚠ Fraction：規則 4 仍沒有範例，交給測試腦優先補
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, -1); f2 = Fraction(1, 2); f3 = f1 + f2; f3.numerator => 1（實作得 -1）
+      f25 =
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(10, 20); f1.numerator == 1 and f1.denominator == 2 == True => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(3, 7); f2 = Fraction(2, 7); f3 = f1 + f2; f3.numerator == 5 and f3.denominator == 7 == True => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(5, 3); f2 = Fraction(2, 3); f3 = f1 + f2; f3.numerator == 7 and f3.denominator == 3 == True => True（實作得 False）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(1, 4); f3 = f1 + f2; f3.numerator == 3 and f3.denominator == 4 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(3, 4); f3 = f1 + f2; f3.numerator == 10 and f3.denominator == 8 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(2, 3); f3 = f1 + f2; f3.numerator == 7 and f3.denominator == 6 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(4, 8); f3 = f1 + f2; f3.numerator == 3 and f3.denominator == 4 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(2, 3); f2 = Fraction(1, 6); f3 = f1 + f2; f3.numerator == 5 and f3.denominator == 6 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(3, 6); f3 = f1 + f2; f3.numerator == 2 and f3.denominator == 3 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(5, 10); f3 = f1 + f2; f3.numerator == 3 and f3.denominator == 5 == True => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f1 = Fraction(1, 2); f2 = Fraction(7, 14); f3 = f1 + f2; f3.numerator == 2 and f3.denominator == 3 == True => True（實作得 False）
 
 ======================================================================
-2026-12-15 16:05:34  ✅ 通過  （89 秒）
+2026-12-18 19:50:40  ✅ 通過  （53 秒）
 題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
-  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 7
-      q1 = BoundedQueue(3)
-      q2 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q2.enqueue(1)
-      q2.enqueue(2)
-      assert q1 == q2
-      
-      q1 = BoundedQueue(3)
-      q2 = BoundedQueue(4)
-      assert q1 != q2
-      
-      q1 = BoundedQueue(3)
-      q1.enqueue(1)
-      q1.enqueue(2)
-      q2 = BoundedQueue(3)
-      q2.enqueue(1)
-      q2.enqueue(3)
-      assert q1 != q2
-      ```
   BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
       ── 模型原文 ──
       ```python
@@ -1517,11 +492,34 @@
       q4.enqueue(3)
       assert q3 != q4
       ```
+  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 7
+      q1 = BoundedQueue(3)
+      q2 = BoundedQueue(3)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q1.enqueue(3)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      q2.enqueue(3)
+      assert q1 == q2
+      
+      q3 = BoundedQueue(3)
+      q3.enqueue(1)
+      q3.enqueue(2)
+      q3.enqueue(3)
+      q4 = BoundedQueue(3)
+      q4.enqueue(1)
+      q4.enqueue(2)
+      q4.enqueue(4)
+      assert q3 != q4
+      ```
   ⚠ BoundedQueue：規則 7 仍沒有範例，交給測試腦優先補
-  ⚠ 範例可疑已排除：b = BoundedQueue(1); b.enqueue(1); b.dequeue() => raises IndexError（3 個不同重寫版本都得 no exception）
 
 ======================================================================
-2026-12-15 16:06:36  ✅ 通過  （62 秒）
+2026-12-18 19:51:29  ✅ 通過  （49 秒）
 題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
   BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
@@ -1547,147 +545,274 @@
       q4.enqueue(2)
       q4.enqueue(4)
       assert q3 != q4
-      
-      q5 = BoundedQueue(3)
-      q5.enqueue(1)
-      q5.enqueue(2)
-      q5.enqueue(3)
-      q6 = BoundedQueue(2)
-      q6.enqueue(1)
-      q6.enqueue(2)
-      q6.enqueue(3)
-      assert q5 != q6
-      
-      q7 = BoundedQueue(3)
-      q7.enqueue(1)
-      q7.enqueue(2)
-      q7.enqueue(3)
-      q8 = BoundedQueue(3)
-      q8.enqueue(1)
-      q8.enqueue(2)
-      q8.enqueue(3)
-      q8.dequeue()
-      assert q7 == q8
-      
-      q9 = BoundedQueue(3)
-      q9.enqueue(1)
-      q9.enqueue(2)
-      q9.enqueue(3)
-      q10 = BoundedQueue(3)
-      q10.enqueue(2)
-      q10.enqueue(3)
-      q10.enqueue(1)
-      assert q9 != q10
       ```
-  ⚠ 測試腦的期望與實作不一致，已捨棄：q1 = BoundedQueue(3); q2 = BoundedQueue(3); q1.enqueue(1); q1.enqueue(2); q1.enqueue(3); q3 = BoundedQueue(3); q3.enqueue(1); q3.enqueue(2); q3.enqueue(3); q1 == q3 == True => True（實作得 False）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：q10 = BoundedQueue(2); q11 = BoundedQueue(2); q10.enqueue(1); q11.enqueue(1); q10 == q11 == True => True（實作得 False）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue('a'); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue(' '); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue(None); b.is_full() => False（實作得 True）
+  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 7
+      q1 = BoundedQueue(3)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q1.enqueue(3)
+      q2 = BoundedQueue(3)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      q2.enqueue(3)
+      assert q1 == q2
+      
+      q3 = BoundedQueue(3)
+      q3.enqueue(1)
+      q3.enqueue(2)
+      q4 = BoundedQueue(3)
+      q4.enqueue(1)
+      q4.enqueue(3)
+      assert q3 != q4
+      ```
+  ⚠ BoundedQueue：規則 7 仍沒有範例，交給測試腦優先補
+  BoundedQueue：測試腦沒有可用的額外測試（無法解析）
+      ── 模型原文 ──
+      ```python
+      # Test __eq__ with different capacities
+      q1 = BoundedQueue(2)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q2 = BoundedQueue(2)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      assert q1 == q2
+      
+      # Test __eq__ with different elements
+      q1 = BoundedQueue(2)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q2 = BoundedQueue(2)
+      q2.enqueue(2)
+      q2.enqueue(1)
+      assert q1 != q2
+      
+      # Test __eq__ with empty queues
+      q1 = BoundedQueue(2)
+      q2 = BoundedQueue(2)
+      assert q1 == q2
+      
+      # Test __eq__ with queues of different lengths
+      q1 = BoundedQueue(2)
+      q1.enqueue(1)
+      q2 = BoundedQueue(2)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      assert q1 != q2
+      ```
+  ⚠ 審查腦的期望與實作不一致，已捨棄：q = BoundedQueue(3); q.enqueue(1); q.enqueue(2); q.dequeue(); q.dequeue(); q.dequeue() => 3（實作得 error IndexError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：q = BoundedQueue(3); q.enqueue(1); q.enqueue(2); q.dequeue(); q.dequeue(); q.dequeue(); q.dequeue() => raises IndexError（實作得 error IndexError: ）
 
 ======================================================================
-2026-12-15 16:07:38  ✅ 通過  （62 秒）
+2026-12-18 19:52:19  ✅ 通過  （50 秒）
 題目：寫 bounded_queue 模組:BoundedQueue(capacity) 先進先出佇列,有 enqueue(x)、dequeue()、is_full()、is_empty(),並支援 len(q);佇列滿了再 enqueue 要丟 OverflowError,空的佇列 dequeue 要丟 IndexError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 測試腦找到的當掉情況修不好，已捨棄：b3 = BoundedQueue(3); b3.enqueue(1); b3.enqueue(2); b3.enqueue(3); b4 = BoundedQueue(3); b4.enqueue(1); b4.enqueue(2); b4.enqueue(3); b3 == b4 == True => True（實作得 error AttributeError: 'bool' object has no attribute 'capacity'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = BoundedQueue(1); b.enqueue('a'); b.is_full() => False（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：BoundedQueue('1') => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'str' and 'int'）
+  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 7
+      q1 = BoundedQueue(3)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q1.enqueue(3)
+      q2 = BoundedQueue(3)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      q2.enqueue(3)
+      assert q1 == q2
+      
+      q3 = BoundedQueue(3)
+      q3.enqueue(1)
+      q3.enqueue(2)
+      q4 = BoundedQueue(3)
+      q4.enqueue(1)
+      q4.enqueue(3)
+      assert q3 != q4
+      ```
+  BoundedQueue：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 7
+      q1 = BoundedQueue(3)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q1.enqueue(3)
+      q2 = BoundedQueue(3)
+      q2.enqueue(1)
+      q2.enqueue(2)
+      q2.enqueue(3)
+      assert q1 == q2
+      
+      q1 = BoundedQueue(3)
+      q1.enqueue(1)
+      q1.enqueue(2)
+      q2 = BoundedQueue(3)
+      q2.enqueue(1)
+      q2.enqueue(3)
+      assert q1 != q2
+      ```
+  ⚠ BoundedQueue：規則 7 仍沒有範例，交給測試腦優先補
+  ⚠ 審查腦的期望與實作不一致，已捨棄：q = BoundedQueue(2); q.enqueue(1); q.enqueue(2); q.dequeue(); q.enqueue(3); q.dequeue(); q.is_empty() => True（實作得 False）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：q = BoundedQueue(2); q.enqueue(1); q.enqueue(2); q.dequeue(); q.enqueue(3); q.dequeue(); q.is_empty(); q.enqueue(1); q.enqueue(2); q.dequeue(); q.enqueue(3); q.is_full() => True（實作得 error OverflowError: ）
 
 ======================================================================
-2026-12-15 16:08:51  ✅ 通過  （73 秒）
+2026-12-18 19:54:46  ✅ 通過  （146 秒）
 題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：result = parse_config('a=1; b=hello; c=world; d=42; e'); result => {'a': '1', 'b': 'hello', 'c': 'world', 'd': '42', 'e': ''}（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=42; e=') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=42; e=;') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：result = parse_config('a=1; b=hello; c=world; d=42; e=; f'); result => {'a': '1', 'b': 'hello', 'c': 'world', 'd': '42', 'e': '', 'f': ''}（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=world; d=42; e=; f=') => raises ValueError（實作得 no exception）
+  ⚠ 範例可疑已排除：parse_config('a=1; b=hello') => raises ValueError（3 個不同重寫版本都得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1=2; b=hello') => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:09:28  ✅ 通過  （37 秒）
+2026-12-18 19:55:55  ✅ 通過  （69 秒）
 題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c = d;') => raises ValueError（實作得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a = 1; b = hello; c =;') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c = ; d=4') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：result = parse_config('a=1; b=hello; c=; d=4; e'); result => {'a': '1', 'b': 'hello', 'c': '', 'd': '4', 'e': ''}（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=; d=4; e=') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=; d=4; e= ;') => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:10:16  ✅ 通過  （48 秒）
+2026-12-18 19:57:04  ✅ 通過  （68 秒）
 題目：寫 config_parser 模組:parse_config(text) 把像 'a=1;b=hello' 的字串解析成 dict(值一律是字串),鍵和值前後的空白要去掉,空字串回傳空 dict,沒有 '=' 的片段要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
   ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=d=2') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：result = parse_config('a=1; b=hello; c =123; d=456; e'); result => {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': ''}（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c =123; d=456; e=') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：result = parse_config('a=1; b=hello; c =123; d=456; e=789; f'); result => {'a': '1', 'b': 'hello', 'c': '123', 'd': '456', 'e': '789', 'f': ''}（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c =123; d=456; e=789; f=') => raises ValueError（實作得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：parse_config('a=1; b=hello; c=d') => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:11:28  ✅ 通過  （72 秒）
+2026-12-18 19:58:11  ✅ 通過  （68 秒）
 題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
   ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
   ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => -409.67（實作得 -459.66999999999996）
-  ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.14) => -195.24（實作得 -169.5222222222222）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c('32') => raises ValueError（實作得 raised TypeError: '<' not supported between instances of 'str' and 'float'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -273.15（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.67) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(0) => -177.7777777777778（實作得 -17.77777777777778）
-
-======================================================================
-2026-12-15 16:13:17  ✅ 通過  （109 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-459.68) => -491.224（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(212) => 399.6（實作得 413.6）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(32) => 0.0（實作得 89.6）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.14) => -455.612（實作得 -459.65199999999993）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15 + 0.0001) => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(None) => raises ValueError（實作得 raised TypeError: '<' not supported between instances of 'NoneType' and 'float'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15 + 1e-06) => raises ValueError（實作得 no exception）
   ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
   ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => raises ValueError（實作得 no exception）
   ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(0) => -17.7778（實作得 -17.77777777777778）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(100) => 37.7778（實作得 37.77777777777778）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -273.15（實作得 -169.52777777777777）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => raises ValueError（實作得 no exception）
   ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.67) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => -173.15（實作得 -169.53333333333336）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(31.99) => -0.5555555555555556（實作得 -0.005555555555556424）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(211.99) => 99.94444444444444（實作得 99.99444444444445）
 
 ======================================================================
-2026-12-15 16:14:25  ✅ 通過  （69 秒）
+2026-12-18 19:59:17  ✅ 通過  （66 秒）
 題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
   ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.14) => 32.42（實作得 -459.65199999999993）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(273.15) => 500.0（實作得 523.67）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-459.68) => -491.48（實作得 error ValueError: ）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：(c_to_f(-273.15), True) => (True, True)（實作得 (-459.66999999999996, True)）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.14) => -459.62（實作得 -459.65199999999993）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-459.68) => -459.72（實作得 error ValueError: ）
   ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => raises ValueError（實作得 no exception）
   ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -273.15（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f = -273.15; f_to_c(f) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.66) => -253.14444444444447（實作得 -273.14444444444445）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f = -459.66; f_to_c(f) => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:17:13  ✅ 通過  （167 秒）
+2026-12-18 20:00:26  ✅ 通過  （69 秒）
+題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
+----------------------------------------------------------------------
+  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：(c_to_f(-273.15), True) => (True, True)（實作得 (-459.66999999999996, True)）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.14) => -459.668（實作得 -459.65199999999993）
+  ⚠ 範例可疑已排除：f_to_c(-273.15) => raises ValueError（所有實作皆得 no exception；它對應的規則是具體值的猜測，不受規則保護）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f = -273.15; f_to_c(f) => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：f = -459.66; f_to_c(f) => -259.8111111111111（實作得 -273.14444444444445）
+
+======================================================================
+2026-12-18 20:01:53  ❌ 未通過  （87 秒）
 題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
 ----------------------------------------------------------------------
   ⚠ LRUCache：規則 4 仍沒有範例，交給測試腦優先補
-  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
+  ❌ 最後未通過：LRUCache（最佳版本只通過 9/10 個範例）
+      ✗ cache = LRUCache(0); cache.put(1, 1)  期望 raises ValueError，實際 raised IndexError: pop from empty list
+  ── 測試輸出 ──
+      ...E.
+      ======================================================================
+      ERROR: test_LRUCache_4 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_lru_cache.py", line 43, in test_LRUCache_4
+          cache.put(1, 1)
+        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\lru_cache.py", line 22, in put
+          oldest_key = self.order.pop(0)
+      IndexError: pop from empty list
+      
+      ----------------------------------------------------------------------
+      Ran 5 tests in 0.004s
+      
+      FAILED (errors=1)
 
 ======================================================================
-2026-12-15 16:19:12  ✅ 通過  （119 秒）
+2026-12-18 20:03:29  ✅ 通過  （96 秒）
+題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
+----------------------------------------------------------------------
+  ⚠ LRUCache：規則 4 仍沒有範例，交給測試腦優先補
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（實作得 2）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache1 = LRUCache(2); cache1.put(1, 1); cache2 = LRUCache(2); cache2.put(1, 1); cache2.put(2, 2); cache1 == cache2 == False => True（實作得 False）
+
+======================================================================
+2026-12-18 20:47:52  ✅ 通過  （160 秒）
 題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
 ----------------------------------------------------------------------
   ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
-  ⚠ 測試腦找到的當掉情況修不好，已捨棄：cache = LRUCache(0); cache.put(1, 1); cache.get(1) => -1（實作得 error IndexError: pop from empty list）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（實作得 2）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(1, 1); cache.put(3, 3); cache.get(1) => -1（實作得 1）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.get(2); cache.put(3, 3); cache.get(2) => -1（實作得 2）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.get(2); cache.put(3, 3); cache.get(3); cache.get(2) => -1（實作得 2）
 
 ======================================================================
-2026-12-15 16:20:56  ❌ 未通過  （104 秒）
+2026-12-18 20:49:22  ✅ 通過  （90 秒）
+題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
+----------------------------------------------------------------------
+  LRUCache：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      class LRUCache:
+          def __init__(self, capacity):
+              self.capacity = capacity
+              self.cache = {}
+              self.order = []
+      
+          def get(self, key):
+              if key in self.cache:
+                  self.order.remove(key)
+                  self.order.append(key)
+                  return self.cache[key]
+              return -1
+      
+          def put(self, key, value):
+              if key in self.cache:
+                  self.cache[key] = value
+                  self.order.remove(key)
+                  self.order.append(key)
+              else:
+                  if len(self.cache) >= self.capacity:
+                      oldest_key = self.order.pop(0)
+                      del self.cache[oldest_key]
+                  self.cache[key] = value
+                  self.order.append(key)
+      
+          def __eq__(self, other):
+              if not isinstance(other, LRUCache):
+                  ret
+  ⚠ LRUCache：規則 4 仍沒有範例，交給測試腦優先補
+  ⚠ 測試腦的期望與實作不一致，已捨棄：cache = LRUCache(0); cache.put(1, 1); cache.get(1) => -1（實作得 error ValueError: Capacity must be greater than 0）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（實作得 2）
+
+======================================================================
+2026-12-18 20:51:46  ✅ 通過  （144 秒）
+題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
+----------------------------------------------------------------------
+  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
+  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.get(1); cache.put(3, 3); cache.put(4, 4); cache.get(1); cache.get(2) => 2（3 個不同重寫版本都得 -1）
+  ⚠ 範例可疑已排除：cache2 = LRUCache(2); cache2.put(1, 1); cache2.put(2, 2); cache2.put(1, 1); cache2.put(2, 2); cache2.get(1) => 2（3 個不同重寫版本都得 1）
+  ⚠ 測試腦找到的當掉情況修不好，已捨棄：cache = LRUCache(0); cache.put(1, 1); cache.get(1) => -1（實作得 error IndexError: pop from empty list）
+
+======================================================================
+2026-12-18 20:53:37  ✅ 通過  （111 秒）
 題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
 ----------------------------------------------------------------------
   LRUCache：範例步驟的輸出讀不出任何 assert 測試
@@ -1707,6 +832,8 @@
                   return False
               if self.cache != other.cache:
                   return False
+              if self.order != other.order:
+                  return False
               return True
       
       # 規則 5
@@ -1721,206 +848,516 @@
       
       # 規則 5
       c1 = LRUCache(2)
-      c1.cache = {'a': 1, 'b': 2}
       c2 = LRUCache(2)
       c2.cache = {'a': 1, 'b': 2}
-      assert c1 == c2
+      assert c1 != c2
       
       # 規則 5
       c1 = LRUCache(2)
-      c1.cache = {'a': 1, 'b': 2}
       c2 = LRUCache(2)
-      c2.cache = {'a': 1, 'c': 2}
-      assert c1 != c2
+      c2.cache = {'a': 1, 'b': 2}
+      c2.order = ['a', 'b']
+      assert c1 == c2
       ```
-  ❌ 最後未通過：LRUCache（最佳版本只通過 16/17 個範例）
-      ✗ cache = LRUCache(-1); cache.put(1, 1)  期望 raises ValueError，實際 error ValueError: Capacity must be a non-negative integer
-  ── 測試輸出 ──
-      ..........E...
-      ======================================================================
-      ERROR: test_LRUCache_6 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_lru_cache.py", line 40, in test_LRUCache_6
-          cache = LRUCache(-1)
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\lru_cache.py", line 4, in __init__
-          raise ValueError("Capacity must be a non-negative integer")
-      ValueError: Capacity must be a non-negative integer
+  LRUCache：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 5
+      class LRUCache:
+          def __init__(self, capacity):
+              self.capacity = capacity
+              self.cache = {}
+              self.order = []
       
-      ----------------------------------------------------------------------
-      Ran 14 tests in 0.001s
+          def __eq__(self, other):
+              if not isinstance(other, LRUCache):
+                  return False
+              if self.capacity != other.capacity:
+                  return False
+              if self.cache != other.cache:
+                  return False
+              if self.order != other.order:
+                  return False
+              return True
       
-      FAILED (errors=1)
+      # 規則 5
+      cache1 = LRUCache(2)
+      cache2 = LRUCache(2)
+      assert cache1 == cache2
+      
+      # 規則 5
+      cache3 = LRUCache(2)
+      cache3.put(1, 1)
+      cache3.put(2, 2)
+      cache4 = LRUCache(2)
+      cache4.put(1, 1)
+      cache4.put(2, 2)
+      assert cache3 == cache4
+      
+      # 規則 5
+      cache5 = LRUCache(2)
+      cache5.put(1, 1)
+      cache5.put(2, 2)
+      cache6 = LRUCache(2)
+      cache6.put(2, 2)
+      cache6.put(1, 1)
+      asse
+  ⚠ LRUCache：規則 5 仍沒有範例，交給測試腦優先補
+  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：cache = LRUCache(0); cache.put(1, 1); cache.get(1) => -1（實作得 error ValueError: Capacity must be greater than 0）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：LRUCache(0) => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:24:12  ✅ 通過  （196 秒）
+2026-12-18 20:55:53  ✅ 通過  （136 秒）
+題目：寫 lru_cache 模組:LRUCache(capacity) 類別,有 get(key) 和 put(key, value);get 不存在的 key 回傳 -1;超過容量時移除最久沒被使用的項目(get 和 put 都算使用),並寫測試
+----------------------------------------------------------------------
+  ⚠ LRUCache：規則 4 仍沒有範例，交給測試腦優先補
+  ⚠ 範例可疑已排除：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（3 個不同重寫版本都得 2）
+  ⚠ 範例可疑已排除：cache3 = LRUCache(2); cache3.put(1, 1); cache3.put(2, 2); cache3.put(3, 3); cache3.get(2) => -1（3 個不同重寫版本都得 2）
+  LRUCache：測試腦沒有可用的額外測試（無法解析）
+      ── 模型原文 ──
+      ```python
+      # Test case for __eq__ method with different capacities
+      cache1 = LRUCache(2)
+      cache2 = LRUCache(3)
+      assert cache1 != cache2
+      
+      # Test case for __eq__ method with same capacity but different key-value pairs
+      cache3 = LRUCache(2)
+      cache3.put(1, 1)
+      cache4 = LRUCache(2)
+      cache4.put(1, 2)
+      assert cache3 != cache4
+      
+      # Test case for __eq__ method with same capacity and key-value pairs
+      cache5 = LRUCache(2)
+      cache5.put(1, 1)
+      cache5.put(2, 2)
+      cache6 = LRUCache(2)
+      cache6.put(1, 1)
+      cache6.put(2, 2)
+      assert cache5 == cache6
+      
+      # Test case for __eq__ method with same capacity and key-value pairs but different order
+      cache7 = LRUCache(2)
+      cache7.put(1, 1)
+      cache7.put(2, 2)
+      cache8 = LRUCache(2)
+      cache8.put(2, 2)
+      cache8.put(1, 1)
+      assert cache7 == cache8
+      ```
+  ⚠ 審查腦的期望與實作不一致，已捨棄：cache = LRUCache(2); cache.put(1, 1); cache.put(2, 2); cache.put(3, 3); cache.get(2) => -1（實作得 2）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：cache = LRUCache(0); cache.put(1, 1); cache.get(1) => -1（實作得 error IndexError: pop from empty list）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：cache = LRUCache(-1); cache.put(1, 1); cache.get(1) => -1（實作得 error IndexError: pop from empty list）
+
+======================================================================
+2026-12-18 20:57:57  ✅ 通過  （124 秒）
 題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
 ----------------------------------------------------------------------
   ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 10); i.count('apple'); i.remove('apple', 11); i.remove('apple', 1) => raises ValueError（實作得 error ValueError: not enough items in inventory）
 
 ======================================================================
-2026-12-15 16:26:48  ✅ 通過  （156 秒）
+2026-12-18 21:01:42  ✅ 通過  （156 秒）
 題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
 ----------------------------------------------------------------------
   ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 5.0) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 4.9) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 4.9); i.count('apple'); i.remove('apple', 0.1); i.count('apple') => 0（實作得 error ValueError: not enough items in inventory）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 4.9); i.count('apple'); i.remove('apple', 0.1); i.count('apple'); i.remove('apple', 0.0); i.count('apple') => 0（實作得 error ValueError: not enough items in inventory）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', '1') => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'str' and 'int'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', [1]) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'list' and 'int'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', {'key': 'value'}) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'dict' and 'int'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', (1, 2)) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'tuple' and 'int'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', None) => raises ValueError（實作得 raised TypeError: '<=' not supported between instances of 'NoneType' and 'int'）
 
 ======================================================================
-2026-12-15 16:27:44  ✅ 通過  （56 秒）
+2026-12-18 21:04:49  ✅ 通過  （115 秒）
 題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
+  ⚠ 範例可疑已排除：inventory = Inventory(); inventory.remove('apple', 1); inventory.count('apple') => 4（3 個不同重寫版本都得 error ValueError: not enough items in inventory）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：inventory = Inventory(); inventory.add('apple', 0); inventory.remove('apple', 1) => raises ValueError（實作得 error ValueError: qty must be positive）
 
 ======================================================================
-2026-12-15 16:28:56  ✅ 通過  （72 秒）
+2026-12-18 21:06:03  ✅ 通過  （74 秒）
 題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
 ----------------------------------------------------------------------
   ⚠ 審查腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => raises ValueError（實作得 raised IndexError: list index out of range）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [1, 'a', 3]; maximum(nums) => raises ValueError（實作得 raised TypeError: '>' not supported between instances of 'str' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [1, 2, '']; maximum(nums) => raises ValueError（實作得 raised TypeError: '>' not supported between instances of 'str' and 'int'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [1, None, 3]; maximum(nums) => raises ValueError（實作得 raised TypeError: '>' not supported between instances of 'NoneType' and 'int'）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [float('inf')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [float('-inf')]; maximum(nums) => raises ValueError（實作得 no exception）
 
 ======================================================================
-2026-12-15 16:30:08  ✅ 通過  （71 秒）
+2026-12-18 21:07:12  ✅ 通過  （69 秒）
 題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = []; average(nums) => raises ZeroDivisionError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [1, 2, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9, 10, 10]; average(nums) => 5.0（實作得 5.5）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [float('inf')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [-float('inf')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [1, float('nan'), 3]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [float('nan'), float('nan'), float('nan')]; maximum(nums) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：total([1, 2, 2, 2]) => 6（實作得 7）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：total([1, 2, 3, 'a']) => raises ValueError（實作得 raised TypeError: unsupported operand type(s) for +: 'int' and 'str'）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => raises ValueError（實作得 raised IndexError: list index out of range）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [100, -50, 50]; average(nums) => 0.0（實作得 33.333333333333336）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：average([1, 2, 3, 4]) => raises ZeroDivisionError（實作得 no exception）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：total([10, -5, 20, -15]) => 0（實作得 10）
 
 ======================================================================
-2026-12-15 16:31:20  ✅ 通過  （72 秒）
+2026-12-18 21:11:10  ✅ 通過  （71 秒）
 題目：修改 stats_fix.py:average([]) 現在會當掉,改成空 list 回傳 0;maximum([]) 現在會丟 IndexError,改成丟 ValueError;非空 list 的結果和 total 都不能改變,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：nums = [1, float('nan')]; average(nums) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = [1.1, 2.2, 3.3]; total(nums) => 7.6（實作得 6.6）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：nums = []; maximum(nums) => raises ValueError（實作得 raised IndexError: list index out of range）
 
 ======================================================================
-2026-12-15 16:32:22  ✅ 通過  （62 秒）
+2026-12-18 21:11:35  ✅ 通過  （24 秒）
 題目：修改 text_tools.py:新增 truncate(s, n),字串長度超過 n 時只保留前 n 個字元並在後面加上 '...',沒有超過就原樣回傳;n 是負數要丟 ValueError;既有的 slugify 不能被改壞,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate('hello', -5) => 'ValueError'（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate('hello', -10) => 'ValueError'（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate('a', 2) => 'a...'（實作得 'a'）
 
 ======================================================================
-2026-12-15 16:33:12  ✅ 通過  （24 秒）
+2026-12-18 21:12:58  ✅ 通過  （30 秒）
 題目：修改 text_tools.py:新增 truncate(s, n),字串長度超過 n 時只保留前 n 個字元並在後面加上 '...',沒有超過就原樣回傳;n 是負數要丟 ValueError;既有的 slugify 不能被改壞,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate(' ', 1) => '...'（實作得 ' '）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate('hello!@#', 5) => 'hello!@#'（實作得 'hello...'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：truncate('aaaaa', 3) => 'aa...'（實作得 'aaa...'）
 
 ======================================================================
-2026-12-15 16:35:07  ❌ 未通過  （115 秒）
+2026-12-18 21:13:25  ✅ 通過  （27 秒）
+題目：修改 text_tools.py:新增 truncate(s, n),字串長度超過 n 時只保留前 n 個字元並在後面加上 '...',沒有超過就原樣回傳;n 是負數要丟 ValueError;既有的 slugify 不能被改壞,並寫測試
+----------------------------------------------------------------------
+  ⚠ 測試腦的期望與實作不一致，已捨棄：truncate('hello', 0) => ''（實作得 '...'）
+
+======================================================================
+2026-12-18 21:14:29  ✅ 通過  （64 秒）
+題目：修改 text_tools.py:新增 truncate(s, n),字串長度超過 n 時只保留前 n 個字元並在後面加上 '...',沒有超過就原樣回傳;n 是負數要丟 ValueError;既有的 slugify 不能被改壞,並寫測試
+----------------------------------------------------------------------
+  ⚠ 測試腦的期望與實作不一致，已捨棄：truncate('', 5) => '...'（實作得 ''）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：truncate('a', -1) => 'ValueError'（實作得 error ValueError: ）
+
+======================================================================
+2026-12-18 21:16:24  ❌ 未通過  （115 秒）
 題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
 ----------------------------------------------------------------------
-  Book：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      b = Book('Python Programming', 'John Doe')
-      library = Library()
-      library.add_book(b)
-      assert library.available() == ['Python Programming']
-      
-      library = Library()
-      library.add_book(b)
-      library.borrow('Python Programming')
-      with raises(ValueError):
-          library.borrow('Python Programming')
-      
-      library = Library()
-      library.add_book(b)
-      library.borrow('Python Programming')
-      library.return_book('Python Programming')
-      assert library.available() == ['Python Programming']
-      
-      library = Library()
-      library.add_book(b)
-      library.return_book('Python Programming')
-      with raises(ValueError):
-          library.return_book('Python Programming')
-      ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('', 'Author'); b.title() => raises ValueError（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：b = Book('Title', ''); b.author() => raises ValueError（實作得 error ValueError: ）
-  ❌ 最後未通過：Library（最佳版本只通過 3/5 個範例）
-      ✗ library = Library(); book = Book('1984', 'George Orwell'); library.add_book(book); library.borrow('1984')  期望 raises ValueError，實際 no exception
-      ✗ library = Library(); book = Book('1984', 'George Orwell'); library.add_book(book); library.borrow('1984'); library.return_book('1984')  期望 raises ValueError，實際 no exception
+  ⚠ 測試腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.borrow('Title'); b.return_book('Title') => raises ValueError（實作得 error AttributeError: 'Book' object has no attribute 'borrow'）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：b = Book('Title', 'Author'); b.return_book('Another Title') => raises ValueError（實作得 raised AttributeError: 'Book' object has no attribute 'return_book'）
+  ⚠ 測試腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.borrow('Title'); b.available() => []（實作得 error AttributeError: 'Book' object has no attribute 'borrow'）
+  ⚠ 測試腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.add_book(b); b.available() => ['Title']（實作得 error AttributeError: 'Book' object has no attribute 'add_book'）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：Book('Title', ' ') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：Book(' ', 'Author') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：Book('  ', '  ') => raises ValueError（實作得 no exception）
+  ⚠ 疑似有問題的範例多達 3 個，改視為實作問題，不排除
+  ❌ 最後未通過：Library（最佳版本只通過 2/5 個範例）
+      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell'))  期望 raises ValueError，實際 no exception
+      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); book = library.borrow('1984'); book.title == '1984' and book.author == 'George Orwell'  期望 True，實際 False
+      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984'); library.return_book('1984')  期望 raises ValueError，實際 no exception
   ── 測試輸出 ──
-      ......FF.
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 42, in test_Library_6
+          with self.assertRaises(ValueError):
+      AssertionError: ValueError not raised
+      
       ======================================================================
       FAIL: test_Library_7 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 39, in test_Library_7
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 49, in test_Library_7
+          self.assertEqual(book.title == '1984' and book.author == 'George Orwell', True)
+      AssertionError: False != True
       
       ======================================================================
       FAIL: test_Library_8 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 47, in test_Library_8
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 55, in test_Library_8
           with self.assertRaises(ValueError):
       AssertionError: ValueError not raised
       
       ----------------------------------------------------------------------
-      Ran 9 tests in 0.001s
+      Ran 9 tests in 0.006s
+      
+      FAILED (failures=3)
+
+======================================================================
+2026-12-18 21:19:19  ❌ 未通過  （175 秒）
+題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
+----------------------------------------------------------------------
+  Library：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 6
+      class Library:
+          def __init__(self):
+              self.books = []
+      
+          def add_book(self, book):
+              self.books.append(book)
+      
+          def borrow(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not found")
+              if title not in self.books:
+                  raise ValueError("Book already borrowed")
+      
+          def return_book(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not found")
+              if title in self.books:
+                  raise ValueError("Book not borrowed")
+      
+          def available(self):
+              return [book for book in self.books if book in self.books]
+      
+          def __eq__(self, other):
+              return self.books == other.books
+      
+      # 測試
+      lib1 = Library()
+      lib1.add_book("Book1")
+      lib1.add_book("Book2")
+      lib2 = Library()
+      lib2
+  Library：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 6
+      lib1 = Library()
+      lib2 = Library()
+      assert lib1 == lib2
+      
+      b1 = Book("1984", "George Orwell")
+      lib1.add_book(b1)
+      assert lib1 == lib2
+      
+      lib2.add_book(b1)
+      assert lib1 == lib2
+      
+      lib2.borrow("1984")
+      assert lib1 != lib2
+      
+      lib1.return_book("1984")
+      assert lib1 == lib2
+      ```
+  ⚠ Library：規則 6 仍沒有範例，交給測試腦優先補
+  Book：測試腦沒有可用的額外測試（6 個引用了未定義的名稱）
+      ── 模型原文 ──
+      ```python
+      b = Book('Title', 'Author')
+      assert b.title == 'Title'
+      
+      b = Book('Title', 'Author')
+      assert b.author == 'Author'
+      
+      library = Library()
+      library.add_book(b)
+      assert library.available() == ['Title']
+      
+      library.borrow('Title')
+      assert library.available() == []
+      
+      with raises(ValueError):
+          library.borrow('Non-existent book')
+      
+      library.return_book('Title')
+      assert library.available() == ['Title']
+      
+      with raises(ValueError):
+          library.return_book('Non-existent book')
+      
+      library.add_book(b)
+      library.add_book(Book('Another Title', 'Another Author'))
+      assert library.available() == ['Title', 'Another Title']
+      ```
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.author() => 'Author'（實作得 error TypeError: 'str' object is not callable | b.author 不是可呼叫的方法，實際是 str（值 'Author'）；原因：實例屬性 author 遮住了類別裡同名的方法 author）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.title() => 'Title'（實作得 error TypeError: 'str' object is not callable | b.title 不是可呼叫的方法，實際是 str（值 'Title'）；原因：實例屬性 title 遮住了類別裡同名的方法 title）
+  ❌ 最後未通過：Library（最佳版本只通過 3/5 個範例）
+      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.available(); library.add_book(Book('1984', 'George Orwell'))  期望 raises ValueError，實際 no exception
+      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984')  期望 raises ValueError，實際 no exception
+  ── 測試輸出 ──
+      .....FF..
+      ======================================================================
+      FAIL: test_Library_6 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 44, in test_Library_6
+          with self.assertRaises(ValueError):
+      AssertionError: ValueError not raised
+      
+      ======================================================================
+      FAIL: test_Library_7 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 50, in test_Library_7
+          with self.assertRaises(ValueError):
+      AssertionError: ValueError not raised
+      
+      ----------------------------------------------------------------------
+      Ran 9 tests in 0.005s
       
       FAILED (failures=2)
 
 ======================================================================
-2026-12-15 16:37:04  ❌ 未通過  （117 秒）
+2026-12-18 21:21:50  ❌ 未通過  （150 秒）
 題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
 ----------------------------------------------------------------------
-  Book：測試腦沒有可用的額外測試（5 個引用了未定義的名稱）
+  Library：範例步驟的輸出讀不出任何 assert 測試
       ── 模型原文 ──
       ```python
-      b = Book('1984', 'George Orwell')
-      library = Library()
-      library.add_book(b)
-      assert library.available() == ['1984']
+      # 規則 6
+      class Library:
+          def __init__(self):
+              self.books = []
       
-      library.borrow('1984')
+          def add_book(self, book):
+              self.books.append(book)
+      
+          def borrow(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not found")
+              self.books.remove(title)
+      
+          def return_book(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not borrowed")
+              self.books.append(title)
+      
+          def available(self):
+              return self.books.copy()
+      
+          def __eq__(self, other):
+              return self.books == other.books
+      
+      # 測試
+      lib1 = Library()
+      lib2 = Library()
+      lib1.add_book("Book1")
+      lib2.add_book("Book1")
+      assert lib1 == lib2
+      
+      lib1.add_book("Book2")
+      lib2.add_book("Book2")
+      assert lib1 == lib2
+      
+      lib1.add_book("Book3")
+      lib2.add_book("Book3")
+      assert 
+  Library：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 6
+      class Library:
+          def __init__(self):
+              self.books = []
+      
+          def add_book(self, book):
+              self.books.append(book)
+      
+          def borrow(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not found")
+              if title not in self.books:
+                  raise ValueError("Book already borrowed")
+      
+          def return_book(self, title):
+              if title not in self.books:
+                  raise ValueError("Book not found")
+              if title in self.books:
+                  raise ValueError("Book not borrowed")
+      
+          def available(self):
+              return [book for book in self.books if book not in self.books]
+      
+          def __eq__(self, other):
+              return self.books == other.books
+      
+      # 測試程式碼
+      # 規則 6
+      lib1 = Library()
+      lib1.add_book("Book1")
+      lib2 = Library()
+      lib2.add_book
+  ⚠ Library：規則 6 仍沒有範例，交給測試腦優先補
+  Book：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
+      ── 模型原文 ──
+      ```python
+      # Test adding a book to the library
+      library = Library()
+      library.add_book(Book('Title1', 'Author1'))
+      assert library.available() == ['Title1']
+      
+      # Test borrowing a book
+      library = Library()
+      library.add_book(Book('Title1', 'Author1'))
+      library.borrow('Title1')
       assert library.available() == []
       
+      # Test trying to borrow a non-existent book
+      library = Library()
       with raises(ValueError):
-          library.borrow('1984')
+          library.borrow('NonExistentTitle')
       
-      library.return_book('1984')
-      assert library.available() == ['1984']
-      
+      # Test trying to return a book that hasn't been borrowed
+      library = Library()
+      library.add_book(Book('Title1', 'Author1'))
       with raises(ValueError):
-          library.return_book('1984')
+          library.return_book('Title1')
       ```
-  ⚠ 範例可疑已排除：library = Library(); library.add_book(Book('1984', 'George Orwell')) => raises ValueError（3 個不同重寫版本都得 no exception）
-  ❌ 最後未通過：Library（最佳版本只通過 3/4 個範例）
-      ✗ library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984'); library.return_book('1984')  期望 raises ValueError，實際 no exception
+  ⚠ 疑似有問題的範例多達 3 個，改視為實作問題，不排除
+  ❌ 最後未通過：Library（最佳版本只通過 2/5 個範例）
+      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.add_book(Book('1984', 'George Orwell'))  期望 raises ValueError，實際 no exception
+      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('To Kill a Mockingbird'); lib.return_book('1984')  期望 raises ValueError，實際 error ValueError: 
+      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('To Kill a Mockingbird'); lib.available()  期望 ['1984']，實際 error ValueError: 
   ── 測試輸出 ──
-      .........F..
+          raise ValueError
+      ValueError
+      
       ======================================================================
-      FAIL: test_Library_11 (__main__.TestGenerated)
+      ERROR: test_Library_9 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 59, in test_Library_11
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 68, in test_Library_9
+          lib.borrow('To Kill a Mockingbird')
+        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\library.py", line 27, in borrow
+          raise ValueError
+      ValueError
+      
+      ======================================================================
+      FAIL: test_Library_6 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 44, in test_Library_6
           with self.assertRaises(ValueError):
       AssertionError: ValueError not raised
       
       ----------------------------------------------------------------------
-      Ran 12 tests in 0.001s
+      Ran 9 tests in 0.005s
       
-      FAILED (failures=1)
+      FAILED (failures=1, errors=2)
 
 ======================================================================
-2026-12-15 16:39:00  ❌ 未通過  （116 秒）
+2026-12-18 21:23:23  ❌ 未通過  （94 秒）
+題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
+----------------------------------------------------------------------
+  ⚠ 疑似有問題的範例多達 2 個，改視為實作問題，不排除
+  ❌ 最後未通過：Library（最佳版本只通過 3/5 個範例）
+      ✗ library = Library(); book = Book('1984', 'George Orwell'); library.add_book(book); library.available(); library.add_book(book); library.borrow('1984'); library.return_book('1984')  期望 raises ValueError，實際 error ValueError: 
+      ✗ library = Library(); book = Book('1984', 'George Orwell'); library.add_book(book); library.available(); library.add_book(book); library.borrow('1984'); library.return_book('1984'); library.available()  期望 ['1984']，實際 error ValueError: 
+  ── 測試輸出 ──
+      .............EE
+      ======================================================================
+      ERROR: test_Library_14 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 89, in test_Library_14
+          library.add_book(book)
+        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\library.py", line 22, in add_book
+          raise ValueError
+      ValueError
+      
+      ======================================================================
+      ERROR: test_Library_15 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 99, in test_Library_15
+          library.add_book(book)
+        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\library.py", line 22, in add_book
+          raise ValueError
+      ValueError
+      
+      ----------------------------------------------------------------------
+      Ran 15 tests in 0.007s
+      
+      FAILED (errors=2)
+
+======================================================================
+2026-12-18 21:26:25  ✅ 通過  （182 秒）
 題目：寫 library 模組:Book(title, author) 類別;Library 類別有 add_book(book)、borrow(title)、return_book(title)、available() 回傳目前可借的書名 list(依加入順序);借不存在或已借出的書要丟 ValueError,沒有被借出的書不能還(要丟 ValueError),並寫測試
 ----------------------------------------------------------------------
   Book：測試腦沒有可用的額外測試（6 個引用了未定義的名稱）
@@ -1937,75 +1374,257 @@
       assert library.available() == ['Title']
       
       library.borrow('Title')
+      assert library.available() == []
+      
       with raises(ValueError):
-          library.borrow('Title')
+          library.borrow('Non-existent Book')
       
       library.return_book('Title')
       assert library.available() == ['Title']
       
-      library.return_book('Title')
       with raises(ValueError):
-          library.return_book('Title')
+          library.return_book('Non-existent Book')
       
       library = Library()
       library.add_book(b)
-      library.add_book(b)
-      assert library.available() == ['Title', 'Title']
-      
       library.borrow('Title')
-      assert library.available() == ['Title', 'Title']
-      
       library.return_book('Title')
-      assert library.available() == ['Title', 'Title']
+      library.return_book('Title')
+      assert library.available() == ['Title']
       ```
-  ⚠ 審查腦的期望與實作不一致，已捨棄：Book('   ', 'Author') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：Book('Title', '   ') => raises ValueError（實作得 no exception）
-  ⚠ 疑似有問題的範例多達 2 個，改視為實作問題，不排除
-  ❌ 最後未通過：Library（最佳版本只通過 2/5 個範例）
-      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.available(); lib.add_book(Book('1984', 'George Orwell'))  期望 raises ValueError，實際 no exception
-      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.borrow('1984'); lib.return_book('1984')  期望 raises ValueError，實際 error ValueError: 
-      ✗ lib = Library(); lib.add_book(Book('1984', 'George Orwell')); lib.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); lib.borrow('1984'); lib.available()  期望 ['To Kill a Mockingbird']，實際 error ValueError: 
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.title() => 'Title'（實作得 error TypeError: 'str' object is not callable | b.title 不是可呼叫的方法，實際是 str（值 'Title'）；原因：實例屬性 title 遮住了類別裡同名的方法 title）
+  ⚠ 審查腦找到的當掉情況修不好，已捨棄：b = Book('Title', 'Author'); b.author() => 'Author'（實作得 error TypeError: 'str' object is not callable | b.author 不是可呼叫的方法，實際是 str（值 'Author'）；原因：實例屬性 author 遮住了類別裡同名的方法 author）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); library.borrow('1984'); library.borrow('To Kill a Mockingbird'); library.return_book('1984'); library.available() => ['To Kill a Mockingbird']（實作得 ['1984']）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); library.add_book(Book('The Great Gatsby', 'F. Scott Fitzgerald')); library.return_book('The Great Gatsby'); library.available() => ['1984', 'To Kill a Mockingbird', 'The Great Gatsby']（實作得 error ValueError: ）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); library.add_book(Book('The Great Gatsby', 'F. Scott Fitzgerald')); library.borrow('The Great Gatsby'); library.return_book('The Great Gatsby'); library.return_book('The Great Gatsby'); library.return_book('The Great Gatsby') => raises ValueError（實作得 error ValueError: ）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984'); library.return_book('1984') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.borrow('1984'); library.return_book('1984'); library.borrow('1984'); library.return_book('1984') => raises ValueError（實作得 no exception）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); library.add_book(Book('The Great Gatsby', 'F. Scott Fitzgerald')); library.borrow('1984'); library.borrow('To Kill a Mockingbird'); library.return_book('1984'); library.available() => ['1984', 'To Kill a Mockingbird', 'The Great Gatsby']（實作得 ['1984', 'The Great Gatsby']）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：library = Library(); library.add_book(Book('1984', 'George Orwell')); library.add_book(Book('To Kill a Mockingbird', 'Harper Lee')); library.add_book(Book('The Great Gatsby', 'F. Scott Fitzgerald')); library.borrow('1984'); library.borrow('To Kill a Mockingbird'); library.return_book('1984'); library.return_book('The Great Gatsby'); library.available() => ['1984', 'To Kill a Mockingbird', 'The Great Gatsby']（實作得 error ValueError: ）
+
+======================================================================
+2026-12-18 21:28:00  ❌ 未通過  （95 秒）
+題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
+----------------------------------------------------------------------
+  ❌ 最後未通過：TodoList（最佳版本只通過 4/5 個範例）
+      ✗ todo_list = TodoList(); task1 = Task('Buy groceries', 2); todo_list.add(task1); todo_list.pending(); task2 = Task('Do laundry', 1); todo_list.add(task2); todo_list.pending()  期望 ['Do laundry', 'Buy groceries']，實際 ['Buy groceries', 'Do laundry']
   ── 測試輸出 ──
-          raise ValueError
-      ValueError
-      
+      ...........F
       ======================================================================
-      ERROR: test_Library_13 (__main__.TestGenerated)
+      FAIL: test_TodoList_9 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 67, in test_Library_13
-          lib.borrow('1984')
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\library.py", line 27, in borrow
-          raise ValueError
-      ValueError
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 60, in test_TodoList_9
+          self.assertEqual(todo_list.pending(), ['Do laundry', 'Buy groceries'])
+      AssertionError: Lists differ: ['Buy groceries', 'Do laundry'] != ['Do laundry', 'Buy groceries']
       
+      First differing element 0:
+      'Buy groceries'
+      'Do laundry'
+      
+      - ['Buy groceries', 'Do laundry']
+      + ['Do laundry', 'Buy groceries']
+      
+      ----------------------------------------------------------------------
+      Ran 12 tests in 0.006s
+      
+      FAILED (failures=1)
+
+======================================================================
+2026-12-18 21:29:50  ❌ 未通過  （109 秒）
+題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
+----------------------------------------------------------------------
+  Task：測試腦沒有可用的額外測試（3 個引用了未定義的名稱）
+      ── 模型原文 ──
+      ```python
+      task = Task('Buy groceries', 1)
+      assert task.name == 'Buy groceries'
+      
+      task = Task('Buy groceries', 1)
+      assert task.priority == 1
+      
+      with raises(ValueError):
+          Task('Buy groceries', 'one')
+      
+      task = Task('Buy groceries', 1)
+      assert task.name == 'Buy groceries'
+      
+      with raises(ValueError):
+          Task('Buy groceries', -1)
+      
+      todo_list = TodoList()
+      task1 = Task('Buy groceries', 1)
+      todo_list.add(task1)
+      assert todo_list.pending() == ['Buy groceries']
+      
+      task2 = Task('Clean the house', 2)
+      todo_list.add(task2)
+      assert todo_list.pending() == ['Clean the house', 'Buy groceries']
+      
+      todo_list.done('Buy groceries')
+      assert todo_list.pending() == ['Clean the house']
+      
+      with raises(ValueError):
+          todo_list.done('Study for exam')
+      ```
+  ⚠ 審查腦的期望與實作不一致，已捨棄：task = Task(' ', 1); ' ' => raises ValueError（實作得 no exception）
+  ⚠ 範例可疑已排除：todo_list = TodoList(); task1 = Task('Buy groceries', 2); task2 = Task('Clean house', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending() => ['Clean house', 'Buy groceries']（3 個不同重寫版本都得 ['Buy groceries', 'Clean house']）
+  ❌ 最後未通過：TodoList（最佳版本只通過 2/3 個範例）
+      ✗ todo_list = TodoList(); task1 = Task('Buy groceries', 2); task2 = Task('Clean house', 1); task3 = Task('Do laundry', 2); todo_list.add(task1); todo_list.add(task2); todo_list.add(task3); todo_list.pending()  期望 ['Clean house', 'Do laundry', 'Buy groceries']，實際 ['Buy groceries', 'Do laundry', 'Clean house']
+  ── 測試輸出 ──
+      .......F
       ======================================================================
-      FAIL: test_Library_10 (__main__.TestGenerated)
+      FAIL: test_TodoList_8 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_library.py", line 47, in test_Library_10
-          with self.assertRaises(ValueError):
-      AssertionError: ValueError not raised
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 60, in test_TodoList_8
+          self.assertEqual(todo_list.pending(), ['Clean house', 'Do laundry', 'Buy groceries'])
+      AssertionError: Lists differ: ['Buy groceries', 'Do laundry', 'Clean house'] != ['Clean house', 'Do laundry', 'Buy groceries']
+      
+      First differing element 0:
+      'Buy groceries'
+      'Clean house'
+      
+      - ['Buy groceries', 'Do laundry', 'Clean house']
+      + ['Clean house', 'Do laundry', 'Buy groceries']
       
       ----------------------------------------------------------------------
-      Ran 13 tests in 0.001s
+      Ran 8 tests in 0.005s
       
-      FAILED (failures=1, errors=2)
+      FAILED (failures=1)
 
 ======================================================================
-2026-12-15 16:40:58  ✅ 通過  （118 秒）
+2026-12-18 21:32:17  ✅ 通過  （148 秒）
 題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：Task('Buy groceries', 1000) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：Task('Buy groceries', 0) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Task1', 1); todo_list.add(task1); todo_list.pending(); todo_list.done('Task1') => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Task1', 1); todo_list.add(task1); todo_list.pending(); task2 = Task('Task2', 2); todo_list.add(task2); todo_list.done('Task1'); todo_list.pending(); task3 = Task('Task3', 2); todo_list.add(task3); todo_list.pending(); task4 = Task('Task4', 3); todo_list.add(task4); todo_list.pending() => ['Task2', 'Task3', 'Task4']（實作得 ['Task4', 'Task2', 'Task3']）
+  TodoList：範例步驟的輸出讀不出任何 assert 測試
+      ── 模型原文 ──
+      ```python
+      # 規則 5
+      from todo import Task, TodoList
+      
+      task1 = Task("Buy milk", 1)
+      task2 = Task("Buy milk", 1)
+      task3 = Task("Buy bread", 2)
+      
+      assert task1 == task2
+      assert task1 != task3
+      ```
+  ⚠ 測試腦的期望與實作不一致，已捨棄：task = Task(123, 1); task.name => '123'（實作得 error TypeError: ）
+  ⚠ 測試腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Clean house', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending() => ['Clean house', 'Buy milk']（實作得 ['Buy milk', 'Clean house']）
+  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); todo_list.add(task1); task2 = Task('Clean house', 2); todo_list.add(task2); task3 = Task('Do laundry', 1); todo_list.add(task3); todo_list.done('Buy milk'); todo_list.done('Do laundry'); todo_list.pending() => ['Clean house', 'Buy milk', 'Do laundry']（實作得 ['Clean house']）
 
 ======================================================================
-2026-12-15 16:43:39  ✅ 通過  （161 秒）
+2026-12-18 21:34:20  ❌ 未通過  （123 秒）
 題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
 ----------------------------------------------------------------------
-  Task：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
+  Task：測試腦沒有可用的額外測試（3 個引用了未定義的名稱）
+      ── 模型原文 ──
+      ```python
+      task = Task('Buy groceries', 1)
+      assert task.name == 'Buy groceries'
+      
+      task = Task('Buy groceries', 1)
+      assert task.priority == 1
+      
+      with raises(TypeError):
+          Task('Buy groceries', '1')
+      
+      task = Task('Buy groceries', 1)
+      assert task.priority == 1
+      
+      with raises(ValueError):
+          Task('Buy groceries', -1)
+      
+      todo_list = TodoList()
+      todo_list.add(task)
+      assert todo_list.pending() == ['Buy groceries']
+      
+      todo_list.done('Buy groceries')
+      with raises(ValueError):
+          todo_list.done('Buy groceries')
+      
+      todo_list.add(Task('Do laundry', 2))
+      todo_list.add(Task('Clean dishes', 1))
+      assert todo_list.pending() == ['Do laundry', 'Clean dishes']
+      
+      todo_list.done('Clean dishes')
+      assert todo_list.pending() == ['Do laundry']
+      ```
+  ⚠ 審查腦的期望與實作不一致，已捨棄：-1 => raises ValueError（實作得 no exception）
+  TodoList：第 3 份沒有可用的程式碼（程式碼區塊有語法錯誤（第 16 行：closing parenthesis ']' does not match opening parenthesis '('））
+      ── 模型原文 ──
+      ```python
+      class TodoList:
+          def __init__(self):
+              self._tasks = []
+      
+          def add(self, task):
+              self._tasks.append(task)
+      
+          def done(self, name):
+              for task in self._tasks:
+                  if task.name == name:
+                      self._tasks.remove(task)
+                      return
+              raise ValueError
+      
+          def pending(self):
+              return [task.name for task in sorted(self._tasks, k
+  TodoList：第 4 份沒有可用的程式碼（程式碼區塊有語法錯誤（第 16 行：closing parenthesis ']' does not match opening parenthesis '('））
+      ── 模型原文 ──
+      ```python
+      class TodoList:
+          def __init__(self):
+              self._tasks = []
+      
+          def add(self, task):
+              self._tasks.append(task)
+      
+          def done(self, name):
+              for task in self._tasks:
+                  if task.name == name:
+                      self._tasks.remove(task)
+                      return
+              raise ValueError
+      
+          def pending(self):
+              return [task.name for task in sorted(self._tasks, k
+  ❌ 最後未通過：TodoList（最佳版本只通過 3/5 個範例）
+      ✗ todo_list = TodoList(); task = Task('Buy milk', 1); todo_list.add(task); todo_list.pending(); task1 = Task('Buy milk', 1); task2 = Task('Do laundry', 2); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy milk'); todo_list.pending()  期望 ['Do laundry']，實際 ['Do laundry', 'Buy milk']
+      ✗ todo_list = TodoList(); task = Task('Buy milk', 1); todo_list.add(task); todo_list.pending(); task1 = Task('Buy milk', 1); task2 = Task('Do laundry', 2); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy milk'); todo_list.pending(); task1 = Task('Buy milk', 1); task2 = Task('Do laundry', 1); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy milk'); todo_list.pending()  期望 ['Do laundry']，實際 ['Do laundry', 'Buy milk', 'Do laundry']
+  ── 測試輸出 ──
+      First extra element 1:
+      'Buy milk'
+      
+      - ['Do laundry', 'Buy milk']
+      + ['Do laundry']
+      
+      ======================================================================
+      FAIL: test_TodoList_11 (__main__.TestGenerated)
+      ----------------------------------------------------------------------
+      Traceback (most recent call last):
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 90, in test_TodoList_11
+          self.assertEqual(todo_list.pending(), ['Do laundry'])
+      AssertionError: Lists differ: ['Do laundry', 'Buy milk', 'Do laundry'] != ['Do laundry']
+      
+      First list contains 2 additional elements.
+      First extra element 1:
+      'Buy milk'
+      
+      - ['Do laundry', 'Buy milk', 'Do laundry']
+      + ['Do laundry']
+      
+      ----------------------------------------------------------------------
+      Ran 12 tests in 0.007s
+      
+      FAILED (failures=2)
+
+======================================================================
+2026-12-18 21:36:14  ❌ 未通過  （114 秒）
+題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
+----------------------------------------------------------------------
+  Task：測試腦沒有可用的額外測試（3 個引用了未定義的名稱）
       ── 模型原文 ──
       ```python
       task = Task('Buy groceries', 2)
@@ -2017,253 +1636,51 @@
       with raises(TypeError):
           Task('Buy groceries', 'two')
       
-      with raises(ValueError):
-          Task('Buy groceries', -1)
+      task = Task('Buy groceries', 2)
+      assert task.priority == 2
+      
+      with raises(TypeError):
+          Task('Buy groceries', 2.5)
       
       todo_list = TodoList()
-      with raises(ValueError):
-          todo_list.done('Buy groceries')
+      todo_list.add(Task('Buy groceries', 2))
+      todo_list.add(Task('Clean house', 1))
+      assert todo_list.pending() == ['Clean house', 'Buy groceries']
       
-      todo_list.add(task)
-      with raises(ValueError):
-          todo_list.done('Buy groceries')
-      
-      todo_list.add(task)
+      todo_list = TodoList()
+      todo_list.add(Task('Buy groceries', 2))
       todo_list.done('Buy groceries')
       assert todo_list.pending() == []
       
-      todo_list.add(task)
-      todo_list.done('Buy groceries')
-      todo_list.done('Buy groceries')
-      assert todo_list.pending() == ['Buy groceries']
-      
-      todo_list.add(task)
-      todo_list.done('Buy groceries')
-      todo_list.done('Buy groceries')
-      todo_list.done('Buy groceries')
-      assert todo_list.pending() == ['Buy groceries'
-  ⚠ 審查腦的期望與實作不一致，已捨棄：'three' => raises TypeError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：-1 => raises ValueError（實作得 no exception）
-  ⚠ 範例可疑已排除：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Buy bread', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending() => ['Buy bread', 'Buy milk']（3 個不同重寫版本都得 ['Buy milk', 'Buy bread']）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：task1 = Task('Task1', 1); task2 = Task('Task1', 1); task3 = Task('Task2', 1); task1 == task3 == False => True（實作得 False）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Task1', 1); task2 = Task('Task2', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending() => ['Task2', 'Task1']（實作得 ['Task1', 'Task2']）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Buy bread', 1); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy bread') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Buy milk', 1); task2 = Task('Buy bread', 2); todo_list.add(task1); todo_list.add(task2); todo_list.done('Buy milk') => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：todo_list = TodoList(); task1 = Task('Task1', 1); task2 = Task('Task2', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending() => ['Task2', 'Task1']（實作得 ['Task1', 'Task2']）
-
-======================================================================
-2026-12-15 16:45:28  ❌ 未通過  （108 秒）
-題目：寫 todo 模組:Task(name, priority) 類別(priority 是整數,越大越優先);TodoList 類別有 add(task)、done(name) 把該任務標成完成、pending() 回傳尚未完成的任務名稱 list,依 priority 由高到低,priority 相同時依加入順序;done 不存在的任務要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  TodoList：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 5
-      class Task:
-          def __init__(self, name, priority):
-              self.name = name
-              self.priority = priority
-      
-          @property
-          def name(self):
-              return self._name
-      
-          @name.setter
-          def name(self, value):
-              self._name = value
-      
-          @property
-          def priority(self):
-              return self._priority
-      
-          @priority.setter
-          def priority(self, value):
-              if not isinstance(value, int):
-                  raise ValueError("Priority must be an integer")
-              self._priority = value
-      
-          def __eq__(self, other):
-              return self.name == other.name and self.priority == other.priority
-      
-      class TodoList:
-          def __init__(self):
-              self.tasks = []
-      
-          def add(self, task):
-              self.tasks.append(task)
-      
-          def done(self, name):
-              for task in self.tasks:
-       
-  TodoList：範例步驟的輸出讀不出任何 assert 測試
-      ── 模型原文 ──
-      ```python
-      # 規則 5
-      task1 = Task("Task1", 1)
-      task2 = Task("Task1", 1)
-      assert task1 == task2
-      
-      task3 = Task("Task2", 1)
-      assert task1 != task3
-      ```
-  ⚠ TodoList：規則 5 仍沒有範例，交給測試腦優先補
-  Task：測試腦沒有可用的額外測試（4 個引用了未定義的名稱）
-      ── 模型原文 ──
-      ```python
-      task = Task('Buy milk', 1)
-      assert task.name == 'Buy milk'
-      
-      task = Task('Buy milk', 1)
-      assert task.priority == 1
-      
-      with raises(TypeError):
-          Task('Buy milk', '1')
-      
       with raises(ValueError):
-          Task('', 1)
+          todo_list.done('Clean house')
       
       todo_list = TodoList()
-      todo_list.add(task)
-      assert todo_list.pending() == ['Buy milk']
-      
-      todo_list.done('Buy milk')
-      with raises(ValueError):
-          todo_list.done('Buy milk')
-      
-      todo_list.add(Task('Buy eggs', 2))
-      todo_list.add(Task('Buy bread', 1))
-      assert todo_list.pending() == ['Buy eggs', 'Buy bread']
-      
-      todo_list.done('Buy bread')
-      assert todo_list.pending() == ['Buy eggs']
-      ```
-  ❌ 最後未通過：TodoList（最佳版本只通過 3/4 個範例）
-      ✗ todo_list = TodoList(); task1 = Task('Buy milk', 2); task2 = Task('Buy bread', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending()  期望 ['Buy bread', 'Buy milk']，實際 ['Buy milk', 'Buy bread']
+      todo_list.add(Task('Buy groceries', 2))
+      todo_list.add(Task('Clean house', 1))
+      todo_list.done('Buy groceries')
+      as
+  ⚠ 審查腦的期望與實作不一致，已捨棄：Task('', 2) => raises TypeError（實作得 no exception）
+  ❌ 最後未通過：TodoList（最佳版本只通過 4/5 個範例）
+      ✗ todo_list = TodoList(); task1 = Task('Buy groceries', 2); task2 = Task('Clean house', 1); todo_list.add(task1); todo_list.add(task2); todo_list.pending()  期望 ['Clean house', 'Buy groceries']，實際 ['Buy groceries', 'Clean house']
   ── 測試輸出 ──
-      ..........F.
+      .......F.
       ======================================================================
-      FAIL: test_TodoList_12 (__main__.TestGenerated)
+      FAIL: test_TodoList_8 (__main__.TestGenerated)
       ----------------------------------------------------------------------
       Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 68, in test_TodoList_12
-          self.assertEqual(todo_list.pending(), ['Buy bread', 'Buy milk'])
-      AssertionError: Lists differ: ['Buy milk', 'Buy bread'] != ['Buy bread', 'Buy milk']
+        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_todo.py", line 63, in test_TodoList_8
+          self.assertEqual(todo_list.pending(), ['Clean house', 'Buy groceries'])
+      AssertionError: Lists differ: ['Buy groceries', 'Clean house'] != ['Clean house', 'Buy groceries']
       
       First differing element 0:
-      'Buy milk'
-      'Buy bread'
+      'Buy groceries'
+      'Clean house'
       
-      - ['Buy milk', 'Buy bread']
-      + ['Buy bread', 'Buy milk']
+      - ['Buy groceries', 'Clean house']
+      + ['Clean house', 'Buy groceries']
       
       ----------------------------------------------------------------------
-      Ran 12 tests in 0.001s
+      Ran 9 tests in 0.005s
       
       FAILED (failures=1)
-
-======================================================================
-2026-12-15 17:35:06  ✅ 通過  （72 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => True（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.14) => -40.0（實作得 -169.5222222222222）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => -40.0（實作得 -169.53333333333336）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => True（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.14) => -40.0（實作得 -169.5222222222222）
-
-======================================================================
-2026-12-15 17:36:12  ✅ 通過  （65 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => True（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(212) => 100.0（實作得 413.6）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => -409.4（實作得 -459.66999999999996）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -40.0（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.66) => -459.66（實作得 -273.14444444444445）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-1) => -17.22222222222222（實作得 -18.333333333333332）
-
-======================================================================
-2026-12-15 17:37:16  ✅ 通過  （65 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.68) => -491.48（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f('abc') => raises ValueError（實作得 raised TypeError: '<' not supported between instances of 'str' and 'float'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f('') => raises ValueError（實作得 raised TypeError: '<' not supported between instances of 'str' and 'float'）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c = -273.15; c_to_f(c) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-459.68) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(400) => 204.44（實作得 204.44444444444446）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-500) => -266.67（實作得 True）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -40.0（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.67) => raises ValueError（實作得 no exception）
-
-======================================================================
-2026-12-15 17:38:19  ✅ 通過  （63 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：(c_to_f(-459.68), True)[1] => True（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-273.14) => 0.0（實作得 -459.65199999999993）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：c_to_f(-459.66) => -400.0（實作得 error ValueError: ）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(-273.16) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(0) => -17.7778（實作得 -17.77777777777778）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：f_to_c(100) => 37.7778（實作得 37.77777777777778）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-273.15) => -40.0（實作得 -169.52777777777777）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(-459.67) => raises ValueError（實作得 no exception）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(0) => -17.7778（實作得 -17.77777777777778）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：f_to_c(180) => 82.2222（實作得 82.22222222222223）
-
-======================================================================
-2026-12-15 17:39:29  ❌ 未通過  （70 秒）
-題目：寫 temperature 模組:c_to_f(c) 和 f_to_c(f) 換算攝氏和華氏,低於絕對零度(-273.15°C,也就是 -459.67°F)要丟 ValueError,並寫測試
-----------------------------------------------------------------------
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-273.15) => raises ValueError（實作得 no exception）
-  ⚠ 測試腦的期望與實作不一致，已捨棄：c_to_f(-459.67) => -459.67（實作得 error ValueError: ）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：(c_to_f(-273.16), True)[1] => True（實作得 error ValueError: ）
-  ❌ 最後未通過：f_to_c（最佳版本只通過 2/3 個範例）
-      ✗ (f_to_c(-459.67), True)[1]  期望 True，實際 error ValueError: 
-  ── 測試輸出 ──
-      ........E
-      ======================================================================
-      ERROR: test_f_to_c_9 (__main__.TestGenerated)
-      ----------------------------------------------------------------------
-      Traceback (most recent call last):
-        File "C:\Users\ASUS\Desktop\pys\agent\agent_tests\test_temperature.py", line 32, in test_f_to_c_9
-          self.assertEqual((f_to_c(-459.67), True)[1], True)
-        File "C:\Users\ASUS\Desktop\pys\agent\generated_py\temperature.py", line 9, in f_to_c
-          raise ValueError
-      ValueError
-      
-      ----------------------------------------------------------------------
-      Ran 9 tests in 0.001s
-      
-      FAILED (errors=1)
-
-======================================================================
-2026-12-15 17:41:26  ✅ 通過  （117 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
-  ⚠ 測試腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.remove('apple', 0); i = Inventory(); i.add('apple', 5); i.remove('apple', 5); i = Inventory(); i.add('apple', 5); i.remove('apple', 2); i.remove('apple', 2); i.remove('apple', 1); i.count('apple') => 0（實作得 error ValueError: qty must be positive）
-  ⚠ 審查腦的期望與實作不一致，已捨棄：i = Inventory(); i.add('apple', 5); i.count('apple'); i.remove('apple', 0); i.remove('apple', 1) => raises ValueError（實作得 error ValueError: qty must be positive）
-
-======================================================================
-2026-12-15 17:44:21  ❌ 未通過  （97 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-❌ 沒有任何元件通過驗證，原檔未更動
-  ❌ 最後未通過：Inventory（最佳版本只通過 5/6 個範例）
-      ✗ (Inventory('a').remove(0), True)[1]  期望 True，實際 error TypeError: Inventory.__init__() takes 1 positional argument but 2 were given
-
-======================================================================
-2026-12-15 17:47:35  ✅ 通過  （85 秒）
-題目：修改 inventory.py:在 Inventory 類別加上 remove(name, qty) 方法,把該物品的數量減少 qty;qty 必須大於 0,否則丟 ValueError;庫存不夠(包含物品不存在)也要丟 ValueError;原本的 add 和 count 行為不能改變,並寫測試
-----------------------------------------------------------------------
-  ⚠ 重問後名稱還是對不上（remove），照原本的規格繼續
