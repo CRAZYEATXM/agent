@@ -29,44 +29,65 @@ class TestGenerated(unittest.TestCase):
             Task('Buy groceries', 'two')
 
     def test_Task_4(self):
-        with self.assertRaises(TypeError):
-            Task('Buy groceries', 2.5)
-
-    def test_TodoList_5(self):
-        todo_list = TodoList()
-        task = Task('Buy groceries', 2)
-        todo_list.add(task)
-        self.assertEqual(todo_list.pending(), ['Buy groceries'])
-
-    def test_TodoList_6(self):
-        todo_list = TodoList()
-        task = Task('Buy groceries', 2)
-        todo_list.add(task)
         with self.assertRaises(ValueError):
-            todo_list.done('Clean house')
+            Task('Buy groceries', -1)
 
-    def test_TodoList_7(self):
-        todo_list = TodoList()
-        task1 = Task('Buy groceries', 2)
-        task2 = Task('Clean house', 1)
-        todo_list.add(task1)
-        todo_list.add(task2)
-        todo_list.done('Buy groceries')
-        self.assertEqual(todo_list.pending(), ['Clean house'])
+    def test_Task_5(self):
+        task = Task('Fix the roof', 100)
+        self.assertEqual(task.priority, 100)
+
+    def test_Task_6(self):
+        with self.assertRaises(TypeError):
+            Task(123, 3)
+
+    def test_Task_7(self):
+        with self.assertRaises(TypeError):
+            Task('Call mom', 'high')
 
     def test_TodoList_8(self):
         todo_list = TodoList()
-        task1 = Task('Buy groceries', 2)
-        task2 = Task('Clean house', 1)
+        task1 = Task('Buy milk', 1)
         todo_list.add(task1)
-        todo_list.add(task2)
-        self.assertEqual(todo_list.pending(), ['Clean house', 'Buy groceries'])
+        self.assertEqual(todo_list.pending(), ['Buy milk'])
 
     def test_TodoList_9(self):
-        t1 = Task('task1', 1)
-        t2 = Task('task1', 1)
-        t3 = Task('task2', 2)
-        self.assertEqual(t1 == t3, False)
+        todo_list = TodoList()
+        task1 = Task('Buy milk', 1)
+        todo_list.add(task1)
+        with self.assertRaises(ValueError):
+            todo_list.done('Buy bread')
+
+    def test_TodoList_10(self):
+        todo_list = TodoList()
+        task1 = Task('Buy milk', 1)
+        task2 = Task('Buy bread', 2)
+        todo_list.add(task1)
+        todo_list.add(task2)
+        self.assertEqual(todo_list.pending(), ['Buy bread', 'Buy milk'])
+
+    def test_TodoList_11(self):
+        todo_list = TodoList()
+        task1 = Task('Buy milk', 1)
+        task2 = Task('Buy bread', 2)
+        todo_list.add(task1)
+        todo_list.add(task2)
+        todo_list.done('Buy milk')
+        self.assertEqual(todo_list.pending(), ['Buy bread'])
+
+    def test_TodoList_12(self):
+        task1 = Task('Buy groceries', 1)
+        task2 = Task('Buy groceries', 1)
+        task3 = Task('Buy milk', 2)
+        self.assertEqual(task1 == task3, False)
+
+    def test_TodoList_13(self):
+        todo_list = TodoList()
+        task1 = Task('Buy milk', 1)
+        task2 = Task('Buy bread', 2)
+        todo_list.add(task1)
+        todo_list.add(task2)
+        todo_list.done('Buy bread')
+        self.assertEqual(todo_list.pending(), ['Buy milk'])
 
 
 if __name__ == '__main__':

@@ -1,9 +1,11 @@
 class Task:
     def __init__(self, name, priority):
         if not isinstance(name, str):
-            raise TypeError("Name must be a string")
+            raise TypeError
         if not isinstance(priority, int):
-            raise TypeError("Priority must be an integer")
+            raise TypeError
+        if priority < 0:
+            raise ValueError
         self._name = name
         self._priority = priority
 
@@ -28,10 +30,7 @@ class TodoList:
             if task.name == name:
                 self._tasks.remove(task)
                 return
-        raise ValueError("Task does not exist")
+        raise ValueError
 
     def pending(self):
         return [task.name for task in sorted(self._tasks, key=lambda x: (-x.priority, self._tasks.index(x)))]
-
-    def __eq__(self, other):
-        return self._tasks == other._tasks

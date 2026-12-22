@@ -31,31 +31,42 @@ class TestGenerated(unittest.TestCase):
 
     def test_c_to_f_5(self):
         with self.assertRaises(ValueError):
-            c_to_f(-459.66)
+            c_to_f(-273.16)
 
     def test_c_to_f_6(self):
-        with self.assertRaises(ValueError):
-            c_to_f(-459.68)
+        self.assertAlmostEqual(c_to_f(-273.14), -459.652)
 
     def test_c_to_f_7(self):
-        self.assertAlmostEqual(c_to_f(-100), -148.0)
+        self.assertAlmostEqual(c_to_f(-273.15), -459.67)
 
-    def test_f_to_c_8(self):
-        self.assertAlmostEqual(f_to_c(32), 0.0)
+    def test_c_to_f_8(self):
+        with self.assertRaises(ValueError):
+            c_to_f(-459.69)
 
-    def test_f_to_c_9(self):
-        self.assertAlmostEqual(f_to_c(212), 100.0)
+    def test_c_to_f_9(self):
+        self.assertAlmostEqual(c_to_f(32), 89.6)
 
     def test_f_to_c_10(self):
-        self.assertEqual((f_to_c(-459.67), True)[1], True)
+        self.assertAlmostEqual(f_to_c(32), 0.0)
 
     def test_f_to_c_11(self):
-        f = 0
-        self.assertAlmostEqual(f_to_c(f), -17.77777777777778)
+        self.assertAlmostEqual(f_to_c(212), 100.0)
 
     def test_f_to_c_12(self):
-        f = 98.6
-        self.assertAlmostEqual(f_to_c(f), 37.0)
+        self.assertEqual((f_to_c(-459.67), True)[1], True)
+
+    def test_f_to_c_13(self):
+        self.assertEqual((f_to_c(-273.15), True)[1], True)
+
+    def test_f_to_c_14(self):
+        with self.assertRaises(ValueError):
+            f_to_c(-460.0)
+
+    def test_f_to_c_15(self):
+        self.assertAlmostEqual(f_to_c(68), 20.0)
+
+    def test_f_to_c_16(self):
+        self.assertAlmostEqual(f_to_c(-40), -40.0)
 
 
 if __name__ == '__main__':

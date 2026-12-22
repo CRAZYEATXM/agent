@@ -31,11 +31,13 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(cache.get(2), -1)
 
     def test_LRUCache_3(self):
-        cache = LRUCache(2)
-        cache.put(1, 1)
-        cache.put(2, 2)
-        cache.put(1, 3)
-        self.assertEqual(cache.get(1), 3)
+        lru = LRUCache(2)
+        lru.put(1, 1)
+        lru.put(2, 2)
+        lru.get(1)
+        lru.put(1, 3)
+        lru.get(2)
+        self.assertEqual(lru.get(1), 3)
 
     def test_LRUCache_4(self):
         cache = LRUCache(2)
@@ -71,86 +73,67 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(cache.get(4), 4)
 
     def test_LRUCache_7(self):
+        cache1 = LRUCache(2)
+        cache1.put(1, 1)
+        cache1.put(2, 2)
+        cache2 = LRUCache(2)
+        cache2.put(1, 1)
+        cache2.put(3, 3)
+        self.assertEqual(cache1 == cache2, False)
+
+    def test_LRUCache_8(self):
+        cache1 = LRUCache(3)
+        cache1.put(1, 1)
+        cache1.put(2, 2)
+        cache1.put(3, 3)
         cache2 = LRUCache(2)
         cache2.put(1, 1)
         cache2.put(2, 2)
-        cache2.put(1, 1)
-        self.assertEqual(cache2.get(1), 1)
-
-    def test_LRUCache_8(self):
-        cache4 = LRUCache(2)
-        cache4.put(1, 1)
-        cache4.put(2, 2)
-        cache4.put(2, 3)
-        self.assertEqual(cache4.get(2), 3)
+        self.assertEqual(cache1 == cache2, False)
 
     def test_LRUCache_9(self):
-        cache5 = LRUCache(2)
-        cache5.put(1, 1)
-        cache5.put(2, 2)
-        cache5.put(3, 3)
-        cache5.put(4, 4)
-        self.assertEqual(cache5.get(1), -1)
+        cache = LRUCache(2)
+        cache.put(1, 1)
+        cache.put(2, 2)
+        cache.put(3, 3)
+        self.assertEqual(cache.get(1), -1)
 
     def test_LRUCache_10(self):
-        cache5 = LRUCache(2)
-        cache5.put(1, 1)
-        cache5.put(2, 2)
-        cache5.put(3, 3)
-        cache5.put(4, 4)
-        cache5.get(1)
-        self.assertEqual(cache5.get(2), -1)
+        cache = LRUCache(2)
+        cache.put(1, 1)
+        cache.put(2, 2)
+        cache.get(2)
+        cache.put(2, 3)
+        self.assertEqual(cache.get(2), 3)
 
     def test_LRUCache_11(self):
-        cache5 = LRUCache(2)
-        cache5.put(1, 1)
-        cache5.put(2, 2)
-        cache5.put(3, 3)
-        cache5.put(4, 4)
-        cache5.get(1)
-        cache5.get(2)
-        self.assertEqual(cache5.get(3), 3)
+        cache = LRUCache(2)
+        cache.put(1, 1)
+        cache.put(2, 2)
+        cache.get(1)
+        cache.put(4, 4)
+        self.assertEqual(cache.get(2), -1)
 
     def test_LRUCache_12(self):
-        cache5 = LRUCache(2)
-        cache5.put(1, 1)
-        cache5.put(2, 2)
-        cache5.put(3, 3)
-        cache5.put(4, 4)
-        cache5.get(1)
-        cache5.get(2)
-        cache5.get(3)
-        self.assertEqual(cache5.get(4), 4)
+        cache = LRUCache(2)
+        cache.put(1, 1)
+        cache.put(2, 2)
+        cache.get(1)
+        cache.put(3, 3)
+        cache.get(3)
+        cache.put(4, 4)
+        self.assertEqual(cache.get(1), -1)
 
     def test_LRUCache_13(self):
-        cache6 = LRUCache(2)
-        cache6.put(1, 1)
-        cache6.put(2, 2)
-        cache6.put(1, 1)
-        cache6.put(2, 2)
-        self.assertEqual(cache6.get(1), 1)
-
-    def test_LRUCache_14(self):
-        cache6 = LRUCache(2)
-        cache6.put(1, 1)
-        cache6.put(2, 2)
-        cache6.put(1, 1)
-        cache6.put(2, 2)
-        cache6.get(1)
-        self.assertEqual(cache6.get(2), 2)
-
-    def test_LRUCache_15(self):
-        cache = LRUCache(1)
+        cache = LRUCache(2)
         cache.put(1, 1)
         cache.put(2, 2)
-        self.assertEqual(cache.get(1), -1)
-
-    def test_LRUCache_16(self):
-        cache = LRUCache(1)
-        cache.put(1, 1)
         cache.get(1)
-        cache.put(2, 2)
-        self.assertEqual(cache.get(1), -1)
+        cache.put(3, 3)
+        cache.get(3)
+        cache.put(4, 4)
+        cache.get(1)
+        self.assertEqual(cache.get(2), -1)
 
 
 if __name__ == '__main__':

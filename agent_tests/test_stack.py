@@ -18,177 +18,114 @@ class TestGenerated(unittest.TestCase):
 
     def test_Stack_1(self):
         s = Stack()
-        self.assertEqual(s.is_empty(), True)
+        self.assertEqual(s.items, [])
 
     def test_Stack_2(self):
         s = Stack()
-        s.is_empty()
-        self.assertEqual(s.size(), 0)
+        s.push(1)
+        self.assertEqual(s.items, [1])
 
     def test_Stack_3(self):
         s = Stack()
-        s.is_empty()
-        s.size()
         s.push(1)
-        self.assertEqual(s.is_empty(), False)
+        item = s.pop()
+        self.assertEqual(item, 1)
 
     def test_Stack_4(self):
         s = Stack()
-        s.is_empty()
-        s.size()
         s.push(1)
-        s.is_empty()
-        self.assertEqual(s.size(), 1)
+        item = s.pop()
+        self.assertEqual(s.items, [])
 
     def test_Stack_5(self):
         s = Stack()
-        s.is_empty()
-        s.size()
         s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        self.assertEqual(s.is_empty(), True)
+        item = s.peek()
+        self.assertEqual(item, 1)
 
     def test_Stack_6(self):
         s = Stack()
-        s.is_empty()
-        s.size()
         s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        s.is_empty()
-        self.assertEqual(s.size(), 0)
+        item = s.peek()
+        self.assertEqual(s.items, [1])
 
     def test_Stack_7(self):
         s = Stack()
-        s.is_empty()
-        s.size()
-        s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        s.is_empty()
-        s.size()
-        with self.assertRaises(IndexError):
-            s.pop()
+        self.assertEqual(s.is_empty(), True)
 
     def test_Stack_8(self):
         s = Stack()
-        s.is_empty()
-        s.size()
         s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        s.is_empty()
-        s.size()
-        s.push(2)
-        self.assertEqual(s.peek(), 2)
+        self.assertEqual(s.size(), 1)
 
     def test_Stack_9(self):
         s = Stack()
-        s.is_empty()
-        s.size()
-        s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        s.is_empty()
-        s.size()
-        s.push(2)
-        s.peek()
-        self.assertEqual(s.size(), 1)
+        with self.assertRaises(IndexError):
+            s.pop()
 
     def test_Stack_10(self):
         s = Stack()
-        s.is_empty()
-        s.size()
-        s.push(1)
-        s.is_empty()
-        s.size()
-        s.pop()
-        s.is_empty()
-        s.size()
-        s.push(2)
-        s.peek()
-        s.size()
-        s.push(3)
-        self.assertEqual(s.is_empty(), False)
+        with self.assertRaises(IndexError):
+            s.peek()
 
     def test_Stack_11(self):
         s = Stack()
         s.push(1)
-        s.push(2)
-        s.push(3)
-        self.assertEqual(s.size(), 3)
+        s.pop()
+        with self.assertRaises(IndexError):
+            s.pop()
 
     def test_Stack_12(self):
         s = Stack()
         s.push(1)
-        s.push(2)
-        s.push(3)
         s.pop()
-        s.pop()
-        s.pop()
-        self.assertEqual(s.is_empty(), True)
+        with self.assertRaises(IndexError):
+            s.peek()
 
     def test_Stack_13(self):
         s = Stack()
-        s.push(1)
-        s.push(2)
-        s.push(3)
-        s.pop()
-        s.pop()
-        s.pop()
-        s.push(4)
-        self.assertEqual(s.peek(), 4)
+        s.push(None)
+        self.assertEqual(s.items, [None])
 
     def test_Stack_14(self):
         s = Stack()
+        s.push('')
+        self.assertEqual(s.items, [''])
+
+    def test_Stack_15(self):
+        s = Stack()
+        s.push('a')
+        s.push('b')
+        s.pop()
+        self.assertEqual(s.items, ['a'])
+
+    def test_Stack_16(self):
+        s = Stack()
+        s.push('a')
+        s.push('b')
+        s.peek()
+        self.assertEqual(s.items, ['a', 'b'])
+
+    def test_Stack_17(self):
+        s = Stack()
         s.push(1)
         s.push(2)
         s.push(3)
         s.pop()
         s.pop()
-        s.pop()
         s.push(4)
-        s.push(5)
-        s.push(6)
-        self.assertEqual(s.size(), 3)
-
-    def test_Stack_15(self):
-        s = Stack()
-        s.push(None)
-        self.assertEqual(s.peek(), None)
-
-    def test_Stack_16(self):
-        s = Stack()
-        s.push(None)
-        s.pop()
-        self.assertEqual(s.size(), 0)
-
-    def test_Stack_17(self):
-        s = Stack()
-        s.push('')
-        self.assertEqual(s.peek(), '')
+        self.assertEqual(s.items, [1, 4])
 
     def test_Stack_18(self):
         s = Stack()
-        s.push('')
-        s.pop()
-        self.assertEqual(s.size(), 0)
-
-    def test_Stack_19(self):
-        s = Stack()
-        s.push('a')
-        s.push('b')
-        s.push('c')
+        s.push(1)
+        s.push(2)
+        s.push(3)
         s.pop()
         s.pop()
-        s.push('d')
-        self.assertEqual(s.peek(), 'd')
+        s.push(4)
+        s.pop()
+        self.assertEqual(s.items, [1])
 
 
 if __name__ == '__main__':

@@ -28,24 +28,25 @@ class TestGenerated(unittest.TestCase):
         self.assertEqual(truncate('hello', 5), 'hello')
 
     def test_truncate_4(self):
-        self.assertEqual(truncate('hello', 0), '...')
+        self.assertEqual(truncate('hello', 1), 'h...')
 
     def test_truncate_5(self):
-        with self.assertRaises(ValueError):
-            truncate('hello', -5)
+        self.assertEqual(truncate('hello', 10), 'hello')
 
     def test_truncate_6(self):
-        self.assertEqual(truncate('hello', 20), 'hello')
+        self.assertEqual(truncate('hello world', 2), 'he...')
 
     def test_truncate_7(self):
-        self.assertEqual(truncate('a', 0), '...')
+        self.assertEqual(truncate('', 5), '')
 
     def test_truncate_8(self):
-        with self.assertRaises(ValueError):
-            truncate('a', -5)
+        self.assertEqual(truncate('hello', 100), 'hello')
 
     def test_truncate_9(self):
-        self.assertEqual(truncate('a', 20), 'a')
+        self.assertEqual(truncate('hello', 2), 'he...')
+
+    def test_truncate_10(self):
+        self.assertEqual(truncate('hello', 4), 'hell...')
 
 
 if __name__ == '__main__':

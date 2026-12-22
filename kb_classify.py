@@ -250,6 +250,7 @@ def _urls_of_classified(output_dir: str, web_auto_path: str) -> set[str]:
     path = os.path.join(output_dir, name)
     if (
         name.startswith(".")
+        or name.startswith("auto_")  # 自主學習存的檔（learn_kb），不算使用者確認過的分類
         or not name.endswith(".md")
         or not os.path.isfile(path)
         or os.path.abspath(path) == staging

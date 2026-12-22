@@ -21,7 +21,13 @@ from PyQt6.QtWidgets import (
 )
 
 # 匯入核心 CodeAgent、本地知識檢索、外部網頁摘要搜尋工具、前置思考模組與獨立巡檢控制器
+import autonomy as auto
+import briefing
+import chat_log
+import diary
+import proactive_talk as talk
 from kb_ingest import filter_web_entries_for_kb, save_filtered_web_to_knowledge
+from learn_kb import LEARN_INTERVAL_HOURS, learn_query, refresh_topic, run_learning, summary_text
 from local_kb import search_local_knowledge, search_recent_entries
 from main import CodeAgent
 from news_evidence import (
@@ -37,6 +43,22 @@ from news_evidence import (
 from pre_think import pre_think_chat_sources, pre_think_route
 from proactive_kb import ProactiveClassifyController, is_manual_classify_command
 from web_search import search_web_snippets
+
+
+# 同一時間只能有一個多腦管線在跑（管線裡有共用的統計與失敗紀錄）：你交辦的任務和它自己的練習輪流
+PIPELINE_LOCK = threading.Lock()
+
+
+def _sync_retriever(agent) -> None:
+  """知識庫有新東西時重建向量庫（已經有人在重建就跳過）"""
+  retriever = getattr(agent, "retriever", None)
+  if retriever is None or getattr(agent, "_vector_sync_running", False):
+    return
+  agent._vector_sync_running = True
+  try:
+    retriever.initialize_memory()
+  finally:
+    agent._vector_sync_running = False
 
 
 def _fallback_is_coding_task(text: str) -> bool:
@@ -282,6 +304,8 @@ class AgentWorkerThread(QThread):
     web_hint = ""
     if chat_plan["use_web_search"]:
       filtered_web, web_hint = self._search_web_knowledge()
+      if filtered_web:   # 真的查到資料的問題：之後自主學習會追蹤有沒有後續新聞
+        chat_log.append("event", self.user_text, kind="search")
       # 需要外部網路資料但最終沒抓到任何具備正文的網頁時，直接誠實回覆不讓模型瞎編
       # （新聞類若本地已有近期報導，仍可據以整理，所以不在這裡中斷）
       if not filtered_web and not local_news_entries:
@@ -384,6 +408,7 @@ class AgentWorkerThread(QThread):
     self.status_signal.emit("💬 思考回覆中...")
     prompt = (
         "你是一位親切、自然且懂 Python 工程的桌面 AI 夥伴。\n"
+        f"{diary.persona_block()}"
         "請全程使用繁體中文（如：資料、演算法、聚類、雜訊、適用）與使用者自然聊天或回答問題。\n"
         "請參考近期對話；若使用者已轉換新話題或新問題，請直接針對最新輸入回答，不要硬扯先前無關的話題。\n"
         "若使用者只是閒聊或問觀念/用法，直接清楚回答，不要硬扯要寫檔或跑測試。\n"
@@ -446,12 +471,24 @@ class AgentWorkerThread(QThread):
             if recent_chat != "（尚無先前對話）"
             else ""
         )
-        # main.py 內部的程式流程維持原樣不動
-        self.agent.run(
-            self.user_text,
-            max_steps=10,
-            history_context=history_ctx,
-        )
+        # main.py 內部的程式流程維持原樣不動；它正在自己練習寫程式的話，等它練完
+        if not PIPELINE_LOCK.acquire(blocking=False):
+          self.status_signal.emit("我正在練習寫程式，練完馬上幫你做...")
+          PIPELINE_LOCK.acquire()
+        try:
+          self.agent.run(
+              self.user_text,
+              max_steps=10,
+              history_context=history_ctx,
+          )
+        finally:
+          PIPELINE_LOCK.release()
+        last = getattr(self.agent, "last_run_summary", None) or {}
+        chat_log.append("event", self.user_text, kind="task", extra={
+            "goal": last.get("goal", self.user_text),
+            "test_passed": bool(last.get("test_passed")),
+            "target_file": last.get("target_file", ""),
+        })
         summary = f"✅ 任務流程已結束：{self.user_text}"
         self.reply_signal.emit(summary)
         self.finished_signal.emit("任務完成")
@@ -464,6 +501,196 @@ class AgentWorkerThread(QThread):
       err_msg = f"❌ 處理時發生錯誤：{e}"
       self.reply_signal.emit(err_msg)
       self.finished_signal.emit("處理發生錯誤")
+
+
+class LearnWorkerThread(QThread):
+  """背景自主學習：照 topics.json 上網找新文章存進知識庫（不用模型），學完同步向量庫"""
+
+  done_signal = pyqtSignal(str, object)   # (頭上氣泡的一句話, 學習結果 dict)
+
+  def __init__(self, agent: CodeAgent):
+    super().__init__()
+    self.agent = agent
+
+  def run(self):
+    try:
+      result = run_learning()
+      chat_log.append("event", summary_text(result), kind="learn", extra={
+          "topics": result.get("topics", []), "total": result.get("total", 0)})
+      if result.get("total") and not getattr(self.agent, "_vector_sync_running", False):
+        retriever = getattr(self.agent, "retriever", None)
+        if retriever is not None:
+          self.agent._vector_sync_running = True
+          try:
+            retriever.initialize_memory()
+          finally:
+            self.agent._vector_sync_running = False
+      self.done_signal.emit(summary_text(result), result)
+    except Exception as e:
+      print(f"[LEARN_ERR] {e!r}", flush=True)
+      self.done_signal.emit("自主學習時出了點狀況（細節看終端機）", {})
+
+
+class TalkWorkerThread(QThread):
+  """主動說話：把提示詞交給模型寫成一兩句話（寫壞了就回空字串，不說）"""
+
+  text_signal = pyqtSignal(str, str)   # (要說的話, 種類 share/greet/topic)
+
+  def __init__(self, agent: CodeAgent, prompt: str, kind: str):
+    super().__init__()
+    self.agent = agent
+    self.prompt = prompt
+    self.kind = kind
+
+  def run(self):
+    try:
+      text = talk.clean_reply(self.agent.call_llm(self.prompt, temperature=0.8, num_predict=200))
+    except Exception as e:
+      print(f"[TALK_ERR] {e!r}", flush=True)
+      text = ""
+    self.text_signal.emit(text, self.kind)
+
+
+class AutonomyWorkerThread(QThread):
+  """自主時間：程式整理現況和能做的事 → 7b 挑一件並寫一句內心獨白 → 程式執行、記錄"""
+
+  thought_signal = pyqtSignal(str)     # 內心獨白（顯示在頭上）
+  done_signal = pyqtSignal(object)     # {"action", "line", "articles"}
+
+  def __init__(self, agent: CodeAgent, last_user: datetime | None, can_chat: bool):
+    super().__init__()
+    self.agent = agent
+    self.last_user = last_user
+    self.can_chat = can_chat
+
+  def _llm(self, prompt: str, **kw) -> str:
+    text = self.agent.call_llm(prompt, **kw)
+    return "" if isinstance(text, str) and text.startswith("LLM 呼叫失敗") else (text or "")
+
+  def run(self):
+    try:
+      now = datetime.now()
+      today = now.date()
+      today_recs = chat_log.read_day(today)
+      learned = []
+      for i in range(auto.NOTE_DAYS):
+        learned += diary.learned_articles(today - timedelta(days=i))
+      topics = auto.note_topics(learned, auto.records_since(today, auto.NOTE_DAYS))
+      retry = auto.retry_candidates(auto.records_since(today, auto.RETRY_DAYS))
+      searched = auto.recent_searches(auto.records_since(today, 3))
+      counts = auto.counts_today(today_recs)
+      avail = auto.available_actions(now, counts, self.last_user, can_chat=self.can_chat,
+                                     has_note_topics=bool(topics))
+      state = auto.state_text(now, self.last_user, counts, today_recs, retry, topics, searched,
+                              [t for _, t, _ in learned])
+      raw = self._llm(auto.choose_prompt(diary.persona_block(), state, avail), temperature=0.7, num_predict=200)
+      choice, why = auto.parse_choice(raw, avail, retry, list(topics), searched)
+      print(f"[AUTO] 這次可以做：{'、'.join(auto.ACTIONS[a] for a in avail)}", flush=True)
+      if choice is None:
+        print(f"[AUTO] 它的選擇不採用（{why}），改成休息；模型原文：{raw[:200]!r}", flush=True)
+        choice = {"action": "rest", "content": "", "thought": ""}
+      print(f"[AUTO] 選了：{auto.ACTIONS[choice['action']]}"
+            + (f"「{choice['content']}」" if choice["content"] else "")
+            + (f"；想法：{choice['thought']}" if choice["thought"] else ""), flush=True)
+      if choice["thought"]:
+        self.thought_signal.emit(choice["thought"])
+      outcome = self._do(choice, topics)
+      line = auto.result_line(choice, outcome)
+      print(f"[AUTO] {line}", flush=True)
+      if choice["action"] != "chat":   # 聊天的內容由主動說話那邊記
+        chat_log.append("event", line, kind="autonomy", extra={
+            "action": choice["action"], "content": choice["content"], "thought": choice["thought"],
+            "retry": bool(choice.get("retry")), "ok": bool(outcome.get("ok")),
+            "saved": outcome.get("saved", 0)})
+      self.done_signal.emit({"action": choice["action"], "line": line,
+                             "articles": outcome.get("articles", [])})
+    except Exception as e:
+      print(f"[AUTO_ERR] {e!r}", flush=True)
+      self.done_signal.emit({"action": "error", "line": "自己找事做時出了點狀況（細節看終端機）", "articles": []})
+
+  def _do(self, choice: dict, topics: dict) -> dict:
+    a, c = choice["action"], choice["content"]
+    if a == "search":
+      saved, arts = learn_query(c, auto.SELF_SEARCH_FILE, auto.SELF_SEARCH_LABEL)
+      if saved:
+        _sync_retriever(self.agent)
+      return {"ok": saved > 0, "saved": saved, "articles": arts}
+    if a == "practice":
+      if not PIPELINE_LOCK.acquire(blocking=False):   # 你剛好交辦了程式任務：這次不練
+        return {"ok": False, "error": "你交辦的任務正在跑，這次先不練"}
+      try:
+        print(f"\n💻 [AUTO] 自主練習（寫在 practice/ 裡）：{c}", flush=True)
+        return auto.run_practice(c, self._llm, bases=getattr(self.agent, "bases", None))
+      finally:
+        PIPELINE_LOCK.release()
+    if a == "notes":
+      arts = topics.get(c, [])
+      text = diary._ask(self._llm, auto.note_prompt(diary.persona_block(), c, arts),
+                        temperature=0.6, num_predict=500, reject=auto.note_banned)
+      if not auto.note_thought_ok(text):
+        print(f"[AUTO] 筆記沒寫好，不存：{text[:120]!r}", flush=True)
+        return {"ok": False}
+      path = auto.save_note(date.today(), c, text, arts)
+      print(f"[AUTO] 筆記存到 {path}", flush=True)
+      _sync_retriever(self.agent)
+      return {"ok": True}
+    return {"ok": True}
+
+
+class BriefingWorkerThread(QThread):
+  """每天的簡報：程式挑文章、照搬原文；7b 只寫最上面一兩句開場"""
+
+  done_signal = pyqtSignal(object)   # briefing.make 的結果 dict
+
+  def __init__(self, agent: CodeAgent, recent_user_texts: list[str]):
+    super().__init__()
+    self.agent = agent
+    self.recent = recent_user_texts
+
+  def run(self):
+    def llm(prompt, **kw):
+      text = self.agent.call_llm(prompt, **kw)
+      return "" if isinstance(text, str) and text.startswith("LLM 呼叫失敗") else (text or "")
+    try:
+      res = briefing.make(datetime.now(), llm, diary.persona_block(), self.recent,
+                          refresh=lambda topic: refresh_topic(topic))
+      print(f"[BRIEF] 簡報{'存到 ' + res['path'] if res['has_articles'] else '沒有任何文章，改成一般打招呼'}", flush=True)
+    except Exception as e:
+      print(f"[BRIEF_ERR] {e!r}", flush=True)
+      res = {"text": "", "opener": "", "has_articles": False, "path": ""}
+    self.done_signal.emit(res)
+
+
+class DiaryWorkerThread(QThread):
+  """背景寫日記：整理那一天的紀錄 → 日記、日誌（反省）、視情況更新自我認識；寫完同步向量庫"""
+
+  done_signal = pyqtSignal(str, str)   # (頭上氣泡的短訊息, 日記內容；沒寫成時是空字串)
+
+  def __init__(self, agent: CodeAgent, day: date):
+    super().__init__()
+    self.agent = agent
+    self.day = day
+
+  def run(self):
+    try:
+      res = diary.write_day(self.day, llm=self.agent.call_llm)
+      if not res["written"]:
+        self.done_signal.emit(f"{self.day:%m/%d} 沒什麼可以寫的", "")
+        return
+      retriever = getattr(self.agent, "retriever", None)
+      if retriever is not None and not getattr(self.agent, "_vector_sync_running", False):
+        self.agent._vector_sync_running = True
+        try:
+          retriever.initialize_memory()
+        finally:
+          self.agent._vector_sync_running = False
+      msg = f"📔 寫好 {self.day:%m/%d} 的日記了"
+      if res.get("trait"):
+        msg += "，也更了解自己一點了"
+      self.done_signal.emit(msg, res.get("diary", ""))
+    except Exception as e:
+      print(f"[DIARY_ERR] {e!r}", flush=True)
+      self.done_signal.emit("寫日記時出了點狀況（細節看終端機）", "")
 
 
 class ChatDialog(QDialog):
@@ -548,9 +775,26 @@ class DesktopPet(QWidget):
   def __init__(self):
     super().__init__()
     self.agent = CodeAgent(knowledge_dir="knowledge", cache_dir=".agent_memory")
-    self.chat_history: list[tuple[str, str]] = []
+    chat_log.prune()
+    # 重開桌寵時接著今天的對話（載入今天最後幾句）
+    self.chat_history: list[tuple[str, str]] = chat_log.recent_chat()
     self.last_proactive_notify_at: datetime | None = None
-    self.proactive_cooldown = timedelta(minutes=180)
+    self.last_counted_proactive_at: datetime | None = None   # 算冷卻時間用（打招呼不算）
+    self.auto_worker = None
+    self.brief_worker = None
+    self.started_at = datetime.now()
+    self.last_user_at: datetime | None = None
+    self.talk_worker = None
+    self.greet_tried_on: date | None = None   # 這次開著的期間，哪一天已經試過打招呼（寫壞了也不一直重試）
+    for r in reversed(chat_log.read_day(date.today())):   # 今天稍早最後一次互動的時間（重開桌寵時接續）
+      if r.get("kind") == "chat":
+        t = datetime.strptime(r["time"], "%Y-%m-%d %H:%M:%S")
+        if r.get("role") == "user" and self.last_user_at is None:
+          self.last_user_at = t
+        if r.get("proactive") and self.last_proactive_notify_at is None:
+          self.last_proactive_notify_at = t
+        if r.get("proactive") and r.get("proactive") != "greet" and self.last_counted_proactive_at is None:
+          self.last_counted_proactive_at = t
     self.cache_max_age_days = 7
     self.startup_idle_seconds = 5 * 60
 
@@ -561,14 +805,24 @@ class DesktopPet(QWidget):
 
     self.chat_dialog = ChatDialog(self)
     self.chat_dialog.send_requested.connect(self.handle_user_message)
-    self.chat_dialog.append_message(
-        "Evernight", "嗨！你可以點我聊天、問問題，或叫我幫你寫程式。"
-    )
+    if self.chat_history:
+      self.chat_dialog.append_message("Evernight", "（接續今天稍早的對話）")
+      for role, content in self.chat_history:
+        self.chat_dialog.append_message("你" if role == "user" else "Evernight", content)
+    else:
+      self.chat_dialog.append_message(
+          "Evernight", "嗨！你可以點我聊天、問問題，或叫我幫你寫程式。"
+      )
 
     self.dragging = False
     self.moved_during_drag = False
     self.drag_offset = QPoint()
     self.worker = None
+    self.learn_worker = None
+    self.diary_worker = None
+    self.diary_manual = False
+    diary.ensure_persona()
+    briefing.ensure_config()
     self.initUI()
     self._init_proactive_timer()
 
@@ -632,6 +886,208 @@ class DesktopPet(QWidget):
         self.startup_idle_seconds * 1000, self._start_periodic_classify_timer
     )
 
+    # 自主學習：每 LEARN_INTERVAL_HOURS 小時一次，桌寵在忙就跳過這一輪
+    self.learn_timer = QTimer(self)
+    self.learn_timer.setInterval(int(LEARN_INTERVAL_HOURS * 60 * 60 * 1000))
+    self.learn_timer.timeout.connect(lambda: self.start_learning(manual=False))
+    self.learn_timer.start()
+
+    # 主動說話：開機 1 分鐘後送上今天的簡報（一天一次，取代打招呼），之後每 5 分鐘看要不要主動開話題
+    QTimer.singleShot(60 * 1000, self.maybe_greet)
+    self.talk_timer = QTimer(self)
+    self.talk_timer.setInterval(5 * 60 * 1000)
+    self.talk_timer.timeout.connect(self.maybe_open_topic)
+    self.talk_timer.start()
+
+    # 自主時間：開機待機一段時間後開始，之後每 AUTONOMY_MINUTES 分鐘一次（在忙就跳過）
+    self.auto_timer = QTimer(self)
+    self.auto_timer.setInterval(auto.AUTONOMY_MINUTES * 60 * 1000)
+    self.auto_timer.timeout.connect(lambda: self.start_autonomy(manual=False))
+    QTimer.singleShot(self.startup_idle_seconds * 1000, self.auto_timer.start)
+
+    # 日記：每 15 分鐘看一次，閒著而且有前幾天還沒寫的日記就補寫
+    self.diary_timer = QTimer(self)
+    self.diary_timer.setInterval(15 * 60 * 1000)
+    self.diary_timer.timeout.connect(self.maybe_write_diary)
+    QTimer.singleShot((self.startup_idle_seconds + 60) * 1000, self._start_diary_timer)
+
+  def _start_diary_timer(self):
+    self.maybe_write_diary()
+    self.diary_timer.start()
+
+  def _busy(self, exclude=None) -> bool:
+    """exclude：剛做完、正在發「完成」訊號的那個背景工作（它的執行緒可能還沒完全結束，不算在忙）"""
+    workers = [self.worker, self.learn_worker, self.diary_worker, self.talk_worker, self.auto_worker,
+               self.brief_worker]
+    return self.classify_ctrl.is_waiting_user() or any(
+        w is not None and w is not exclude and w.isRunning() for w in workers)
+
+  def maybe_write_diary(self):
+    if self._busy():
+      return
+    day = diary.day_to_catch_up()
+    if day is not None:
+      self.start_diary(day, manual=False)
+
+  def start_diary(self, day, manual: bool = False):
+    if self._busy():
+      if manual:
+        self.speech_label.setText("正在忙，晚點再寫日記")
+      return
+    self.diary_manual = manual
+    self.speech_label.setText(f"📔 正在寫 {day:%m/%d} 的日記...")
+    self.diary_worker = DiaryWorkerThread(self.agent, day)
+    self.diary_worker.done_signal.connect(self.on_diary_done)
+    self.diary_worker.start()
+
+  def on_diary_done(self, msg: str, text: str):
+    self.speech_label.setText(msg)
+    if self.diary_manual and text:
+      self.show_latest_diary()
+
+  def show_latest_diary(self):
+    got = diary.latest_diary()
+    self.open_chat_dialog()
+    if got is None:
+      self.chat_dialog.append_message("Evernight", "我還沒有寫過日記喔。")
+    else:
+      day, text = got
+      self.chat_dialog.append_message(f"Evernight 的日記（{day}）", text)
+
+  def start_learning(self, manual: bool = False):
+    busy = self._busy()
+    if busy:
+      print("[LEARN] 桌寵正在忙，這輪自主學習跳過", flush=True)
+      if manual:
+        self.speech_label.setText("正在忙，晚點再去學")
+      return
+    self.speech_label.setText("🌐 自己去學新東西中...")
+    self.learn_worker = LearnWorkerThread(self.agent)
+    self.learn_worker.done_signal.connect(self.on_learn_done)
+    self.learn_worker.start()
+
+  # ───────── 主動說話 ─────────
+  def _recent_user_texts(self) -> list[str]:
+    return [c for r, c in self.chat_history if r == "user"][-5:]
+
+  def _why_not_talk(self, busy: bool | None = None) -> str:
+    return talk.why_not_talk(datetime.now(), busy=self._busy() if busy is None else busy,
+                             last_proactive=self.last_proactive_notify_at, last_user=self.last_user_at,
+                             last_counted=self.last_counted_proactive_at)
+
+  def _can_talk(self, what: str = "", busy: bool | None = None) -> bool:
+    why = self._why_not_talk(busy)
+    if why and what:
+      print(f"[TALK] 不{what}：{why}", flush=True)
+    return not why
+
+  def _start_talk(self, prompt: str, kind: str):
+    self.talk_worker = TalkWorkerThread(self.agent, prompt, kind)
+    self.talk_worker.text_signal.connect(self.on_talk)
+    self.talk_worker.start()
+
+  def on_learn_done(self, msg: str, result):
+    self.speech_label.setText(msg)
+    articles = (result or {}).get("articles") or []
+    if articles and self._can_talk("分享學到的文章", busy=self._busy(exclude=self.learn_worker)):
+      art = talk.choose_share(articles, self._recent_user_texts())
+      self._start_talk(talk.share_prompt(diary.persona_block(), art, self._recent_user_texts()), "share")
+
+  def _greeted_today(self) -> bool:
+    return any(r.get("proactive") == "greet" for r in chat_log.read_day(date.today()))
+
+  def maybe_greet(self):
+    if self._busy() or self._greeted_today() or self.greet_tried_on == date.today():
+      return
+    self.greet_tried_on = date.today()
+    self.speech_label.setText("📰 整理今天的簡報中...")
+    self.brief_worker = BriefingWorkerThread(self.agent, self._user_texts_recent_days())
+    self.brief_worker.done_signal.connect(self.on_briefing_done)
+    self.brief_worker.start()
+
+  def _user_texts_recent_days(self, days: int = 2) -> list[str]:
+    out = []
+    for i in range(days - 1, -1, -1):
+      out += [r.get("text", "") for r in chat_log.read_day(date.today() - timedelta(days=i))
+              if r.get("kind") == "chat" and r.get("role") == "user"]
+    return out[-8:]
+
+  def on_briefing_done(self, res: dict):
+    if not res.get("has_articles"):   # 沒網路、知識庫也沒新文章：退回一般打招呼
+      y = date.today() - timedelta(days=1)
+      y_user = [r.get("text", "") for r in chat_log.read_day(y)
+                if r.get("kind") == "chat" and r.get("role") == "user"]
+      self._start_talk(talk.greet_prompt(diary.persona_block(), diary.read_diary(y), y_user, date.today()), "greet")
+      return
+    self.last_proactive_notify_at = datetime.now()   # 算「還沒被回」，但和打招呼一樣不算冷卻時間
+    short = res.get("opener") or "我整理好今天的簡報了。"
+    self.chat_history.append(("assistant", short))   # 對話歷史只記開場，不塞整份簡報
+    chat_log.append("assistant", short, extra={"proactive": "greet", "briefing": res.get("path", "")})
+    self.chat_dialog.append_message("Evernight", res["text"])
+    if not self.chat_dialog.isVisible():
+      self.chat_dialog.show()   # 只顯示，不搶走使用者正在用的視窗
+    self.speech_label.setText("📰 今天的簡報整理好了")
+
+  def show_today_briefing(self):
+    text = briefing.read(date.today())
+    self.open_chat_dialog()
+    if text:
+      self.chat_dialog.append_message("Evernight", text)
+    elif self.brief_worker is not None and self.brief_worker.isRunning():
+      self.chat_dialog.append_message("Evernight", "簡報還在整理中，等我一下。")
+    else:
+      self.chat_dialog.append_message("Evernight", "今天還沒有簡報（可能沒網路，或知識庫裡沒有新文章）。")
+
+  def maybe_open_topic(self):
+    if not self._greeted_today() and self.greet_tried_on != date.today():
+      self.maybe_greet()
+      return
+    last = self.last_user_at or self.started_at
+    if not talk.should_open_topic(datetime.now(), last) or not self._can_talk("主動開話題"):
+      return
+    titles = [t for _, t, _ in diary.learned_articles(date.today())]
+    self._start_talk(talk.topic_prompt(diary.persona_block(), titles, self._recent_user_texts()), "topic")
+
+  def on_talk(self, text: str, kind: str):
+    if not text:
+      return
+    self.last_proactive_notify_at = datetime.now()
+    if kind != "greet":
+      self.last_counted_proactive_at = self.last_proactive_notify_at
+    self.chat_history.append(("assistant", text))
+    chat_log.append("assistant", text, extra={"proactive": kind})
+    self.chat_dialog.append_message("Evernight", text)
+    if not self.chat_dialog.isVisible():
+      self.chat_dialog.show()   # 只顯示，不搶走使用者正在打字的視窗
+    self.speech_label.setText("💬 " + (text[:16] + "…" if len(text) > 16 else text))
+
+  # ───────── 自主時間 ─────────
+  def start_autonomy(self, manual: bool = False):
+    if self._busy():
+      print("[AUTO] 桌寵正在忙，這次自主時間跳過", flush=True)
+      if manual:
+        self.speech_label.setText("正在忙，晚點再說")
+      return
+    can_chat = self._can_talk(busy=False)
+    self.speech_label.setText("💭 想想接下來要做什麼...")
+    self.auto_worker = AutonomyWorkerThread(self.agent, self.last_user_at, can_chat)
+    self.auto_worker.thought_signal.connect(lambda t: self.speech_label.setText("💭 " + t))
+    self.auto_worker.done_signal.connect(self.on_autonomy_done)
+    self.auto_worker.start()
+
+  def on_autonomy_done(self, res: dict):
+    action = res.get("action")
+    if action == "chat":
+      if self._can_talk("找你聊天", busy=self._busy(exclude=self.auto_worker)):
+        titles = [t for _, t, _ in diary.learned_articles(date.today())]
+        self._start_talk(talk.topic_prompt(diary.persona_block(), titles, self._recent_user_texts()), "topic")
+      return
+    self.speech_label.setText(res.get("line", ""))
+    arts = res.get("articles") or []
+    if action == "search" and arts and self._can_talk("分享自己查到的東西", busy=self._busy(exclude=self.auto_worker)):
+      art = talk.choose_share(arts, self._recent_user_texts())
+      self._start_talk(talk.share_prompt(diary.persona_block(), art, self._recent_user_texts()), "share")
+
   def _start_periodic_classify_timer(self):
     self.start_classify_batch(
         trigger_source="待機後巡檢", manual_request=False
@@ -677,10 +1133,11 @@ class DesktopPet(QWidget):
     msg = text.strip()
     if not msg:
       return
+    self.last_user_at = datetime.now()
 
     if self.classify_ctrl.is_waiting_user():
       self.open_chat_dialog()
-      self.chat_history.append(("user", msg))
+      self._remember("user", msg)
       self.chat_dialog.append_message("你", msg)
       outcome = self.classify_ctrl.handle_user_reply(msg)
       self._apply_classify_outcome(outcome)
@@ -688,7 +1145,7 @@ class DesktopPet(QWidget):
 
     if is_manual_classify_command(msg):
       self.open_chat_dialog()
-      self.chat_history.append(("user", msg))
+      self._remember("user", msg)
       self.chat_dialog.append_message("你", msg)
       self.start_classify_batch(
           trigger_source="對話指令觸發", manual_request=True
@@ -700,7 +1157,7 @@ class DesktopPet(QWidget):
       return
 
     self.open_chat_dialog()
-    self.chat_history.append(("user", msg))
+    self._remember("user", msg)
     self.chat_dialog.append_message("你", msg)
     self.chat_dialog.set_busy(True, "處理中...")
 
@@ -710,8 +1167,13 @@ class DesktopPet(QWidget):
     self.worker.finished_signal.connect(self.on_worker_finished)
     self.worker.start()
 
+  def _remember(self, role: str, text: str):
+    """記進這次的對話歷史，也存進當天的對話紀錄檔"""
+    self.chat_history.append((role, text))
+    chat_log.append(role, text)
+
   def on_assistant_reply(self, reply_text: str):
-    self.chat_history.append(("assistant", reply_text))
+    self._remember("assistant", reply_text)
     self.chat_dialog.append_message("Evernight", reply_text)
 
   def on_worker_finished(self, status_text: str):
@@ -763,6 +1225,11 @@ class DesktopPet(QWidget):
     action_chat = menu.addAction("💬 開啟聊天對話框...")
     action_agent_cmd = menu.addAction("🪄 快速輸入單行指令...")
     action_maintain = menu.addAction("🧹 立即清理與分類網路資料")
+    action_learn = menu.addAction("🌐 立即學習一次")
+    action_diary = menu.addAction("📔 寫今天的日記")
+    action_read = menu.addAction("📔 看最新日記")
+    action_auto = menu.addAction("💭 讓它自己決定做什麼")
+    action_brief = menu.addAction("📰 看今天的簡報")
     menu.addSeparator()
     action_quit = menu.addAction("❌ 關閉桌寵")
 
@@ -778,6 +1245,16 @@ class DesktopPet(QWidget):
         self.handle_user_message(text.strip())
     elif chosen == action_maintain:
       self.start_classify_batch(trigger_source="手動整理", manual_request=True)
+    elif chosen == action_learn:
+      self.start_learning(manual=True)
+    elif chosen == action_diary:
+      self.start_diary(date.today(), manual=True)
+    elif chosen == action_read:
+      self.show_latest_diary()
+    elif chosen == action_auto:
+      self.start_autonomy(manual=True)
+    elif chosen == action_brief:
+      self.show_today_briefing()
     elif chosen == action_quit:
       QApplication.quit()
 

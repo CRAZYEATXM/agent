@@ -5,14 +5,14 @@ class BankAccount:
 
     def deposit(self, amount):
         if amount <= 0:
-            raise ValueError("Deposit amount must be greater than 0")
+            raise ValueError
         self.balance += amount
 
     def withdraw(self, amount):
         if amount <= 0:
-            raise ValueError("Withdrawal amount must be greater than 0")
+            raise ValueError
         if amount > self.balance:
-            raise ValueError("Insufficient funds")
+            raise ValueError
         self.balance -= amount
 
     def get_balance(self):

@@ -1,0 +1,11 @@
+.agent_memory/
+diary/
+persona.txt
+knowledge/
+briefing/
+briefing.json
+practice/
+generated_py/
+agent_failures.txt
+__pycache__/
+*_before_*.py

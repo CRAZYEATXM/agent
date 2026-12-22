@@ -22,7 +22,7 @@ from datetime import datetime
 REPEATS = 3          # 舊題（會依它們的失敗來改程式）每題跑幾次
 HOLDOUT_REPEATS = 3  # 新題（只看不改）每題跑幾次；趕時間可以改成 1
 RUN = "all"          # "all" 全部（不含中等題）、"train" 只跑舊題、"holdout" 只跑新題、"bench" 只跑新基準、"medium" 只跑中等題
-ONLY=["lru_cache","inventory","stats_fix","text_tools","library","todo"]           # 快篩用：例如 ["shop"] 或 ["shop", "library"]，只跑這些題（不管 RUN）；空的 [] 就照 RUN
+ONLY=[]           # 快篩用：例如 ["shop"] 或 ["shop", "library"]，只跑這些題（不管 RUN）；空的 [] 就照 RUN
 ONLY_REPEATS = 5     # ONLY 有填時，每題跑幾次
 # 解法庫："store" 只存不用（量基準，順便把庫存起來）；"use" 存也用，但不參考同一題自己存的解法
 # （避免拿自己的答案抄自己）；"off" 完全不碰解法庫

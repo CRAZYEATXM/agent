@@ -21,108 +21,56 @@ class TestGenerated(unittest.TestCase):
             BoundedQueue(0)
 
     def test_BoundedQueue_2(self):
-        q = BoundedQueue(1)
-        q.enqueue(1)
+        b = BoundedQueue(1)
+        b.enqueue(1)
         with self.assertRaises(OverflowError):
-            q.enqueue(2)
+            b.enqueue(2)
 
     def test_BoundedQueue_3(self):
-        q = BoundedQueue(1)
         with self.assertRaises(IndexError):
-            q.dequeue()
+            BoundedQueue(1).dequeue()
 
     def test_BoundedQueue_4(self):
-        q = BoundedQueue(1)
-        q.enqueue(1)
-        self.assertEqual(q.is_full(), True)
+        b = BoundedQueue(2)
+        b.enqueue(1)
+        b.enqueue(2)
+        self.assertEqual(b.is_full(), True)
 
     def test_BoundedQueue_5(self):
-        q = BoundedQueue(1)
-        self.assertEqual(q.is_empty(), True)
+        b = BoundedQueue(2)
+        self.assertEqual(b.is_empty(), True)
 
     def test_BoundedQueue_6(self):
-        q = BoundedQueue(1)
-        q.enqueue(1)
-        self.assertEqual(len(q), 1)
+        b = BoundedQueue(2)
+        b.enqueue(1)
+        self.assertEqual(len(b), 1)
 
     def test_BoundedQueue_7(self):
-        q = BoundedQueue(3)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.enqueue(3)
-        self.assertEqual(q.is_full(), True)
+        b = BoundedQueue(1)
+        b.enqueue(1)
+        b.dequeue()
+        self.assertEqual(b.is_empty(), True)
 
     def test_BoundedQueue_8(self):
-        q = BoundedQueue(3)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.enqueue(3)
-        with self.assertRaises(OverflowError):
-            q.enqueue(4)
+        b = BoundedQueue(2)
+        b.enqueue(1)
+        b.enqueue(2)
+        b.dequeue()
+        b.dequeue()
+        self.assertEqual(b.is_empty(), True)
 
     def test_BoundedQueue_9(self):
-        q = BoundedQueue(3)
-        self.assertEqual(q.is_empty(), True)
+        b = BoundedQueue(2)
+        b.enqueue(1)
+        b.enqueue(2)
+        b.dequeue()
+        self.assertEqual(b.is_full(), False)
 
     def test_BoundedQueue_10(self):
-        q = BoundedQueue(3)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.enqueue(3)
-        q.dequeue()
-        q.dequeue()
-        q.dequeue()
-        self.assertEqual(q.is_empty(), True)
-
-    def test_BoundedQueue_11(self):
-        q = BoundedQueue(1)
-        q.enqueue(1)
-        q.dequeue()
-        with self.assertRaises(IndexError):
-            q.dequeue()
-
-    def test_BoundedQueue_12(self):
-        q = BoundedQueue(2)
-        q.enqueue(1)
-        q.enqueue(2)
-        self.assertEqual(q.is_full(), True)
-
-    def test_BoundedQueue_13(self):
-        q = BoundedQueue(2)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.is_full()
-        q.dequeue()
-        q.enqueue(3)
-        self.assertEqual(q.is_full(), True)
-
-    def test_BoundedQueue_14(self):
-        q = BoundedQueue(2)
-        q.enqueue(1)
-        q.enqueue(2)
-        self.assertEqual(q.is_empty(), False)
-
-    def test_BoundedQueue_15(self):
-        q = BoundedQueue(2)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.dequeue()
-        q.dequeue()
-        self.assertEqual(q.is_empty(), True)
-
-    def test_BoundedQueue_16(self):
-        q = BoundedQueue(2)
-        q.enqueue(1)
-        q.enqueue(2)
-        q.dequeue()
-        q.dequeue()
-        q.is_empty()
-        q.enqueue(1)
-        q.enqueue(2)
-        q.dequeue()
-        q.dequeue()
-        with self.assertRaises(IndexError):
-            q.dequeue()
+        b = BoundedQueue(2)
+        b.enqueue(1)
+        b.enqueue(2)
+        self.assertEqual(len(b), 2)
 
 
 if __name__ == '__main__':

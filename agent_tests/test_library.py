@@ -26,32 +26,50 @@ class TestGenerated(unittest.TestCase):
 
     def test_Book_3(self):
         b = Book('Title', 'Author')
-        self.assertEqual(b.title, 'Title')
+        self.assertEqual(b.title(), 'Title')
 
     def test_Book_4(self):
         b = Book('Title', 'Author')
-        self.assertEqual(b.author, 'Author')
+        self.assertEqual(b.author(), 'Author')
 
-    def test_Library_5(self):
+    def test_Book_5(self):
+        b = Book('Title!', 'Author@')
+        self.assertEqual(b.title(), 'Title!')
+
+    def test_Book_6(self):
+        b = Book('Title!', 'Author@')
+        b.title()
+        self.assertEqual(b.author(), 'Author@')
+
+    def test_Book_7(self):
+        b = Book(' Title ', ' Author ')
+        self.assertEqual(b.title(), ' Title ')
+
+    def test_Book_8(self):
+        b = Book(' Title ', ' Author ')
+        b.title()
+        self.assertEqual(b.author(), ' Author ')
+
+    def test_Library_9(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         self.assertEqual(library.available(), ['1984'])
 
-    def test_Library_6(self):
+    def test_Library_10(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         library.available()
         with self.assertRaises(ValueError):
             library.add_book(Book('1984', 'George Orwell'))
 
-    def test_Library_7(self):
+    def test_Library_11(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         library.borrow('1984')
         with self.assertRaises(ValueError):
             library.borrow('1984')
 
-    def test_Library_8(self):
+    def test_Library_12(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         library.borrow('1984')
@@ -59,20 +77,30 @@ class TestGenerated(unittest.TestCase):
         with self.assertRaises(ValueError):
             library.return_book('1984')
 
-    def test_Library_9(self):
+    def test_Library_13(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         library.add_book(Book('To Kill a Mockingbird', 'Harper Lee'))
         library.borrow('1984')
         self.assertEqual(library.available(), ['To Kill a Mockingbird'])
 
-    def test_Library_10(self):
+    def test_Library_14(self):
         library = Library()
         library.add_book(Book('1984', 'George Orwell'))
         library.add_book(Book('To Kill a Mockingbird', 'Harper Lee'))
-        library.add_book(Book('The Great Gatsby', 'F. Scott Fitzgerald'))
-        library.available()
-        self.assertEqual(library.available(), ['1984', 'To Kill a Mockingbird', 'The Great Gatsby'])
+        library.borrow('1984')
+        library.return_book('1984')
+        self.assertEqual(library.available(), ['1984', 'To Kill a Mockingbird'])
+
+    def test_Library_15(self):
+        library = Library()
+        library.add_book(Book('1984', 'George Orwell'))
+        library.borrow('1984')
+        library.return_book('1984')
+        library.add_book(Book('To Kill a Mockingbird', 'Harper Lee'))
+        library.borrow('To Kill a Mockingbird')
+        with self.assertRaises(ValueError):
+            library.add_book(Book('To Kill a Mockingbird', 'Harper Lee'))
 
 
 if __name__ == '__main__':

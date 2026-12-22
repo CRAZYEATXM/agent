@@ -47,59 +47,30 @@ class TestGenerated(unittest.TestCase):
     def test_BankAccount_6(self):
         b = BankAccount('John')
         b.get_balance()
+        b.deposit(100)
+        b.get_balance()
         with self.assertRaises(ValueError):
-            b.deposit(0)
+            b.withdraw(110)
 
     def test_BankAccount_7(self):
         b = BankAccount('John')
         b.get_balance()
         with self.assertRaises(ValueError):
-            b.withdraw(0)
+            b.deposit(0)
 
     def test_BankAccount_8(self):
-        b = BankAccount('John', 100)
+        b = BankAccount('John')
         b.get_balance()
         with self.assertRaises(ValueError):
-            b.withdraw(101)
+            b.withdraw(0)
 
     def test_BankAccount_9(self):
-        b = BankAccount('John', 100)
-        b.get_balance()
-        b.deposit(50)
-        self.assertEqual(b.get_balance(), 150)
-
-    def test_BankAccount_10(self):
-        b = BankAccount('John!@#')
-        self.assertEqual(b.get_balance(), 0)
-
-    def test_BankAccount_11(self):
-        b = BankAccount('John', 0)
-        self.assertEqual(b.get_balance(), 0)
-
-    def test_BankAccount_12(self):
         b = BankAccount('John')
         b.get_balance()
-        b.deposit(1000000000000000000)
-        self.assertEqual(b.get_balance(), 1000000000000000000)
-
-    def test_BankAccount_13(self):
-        b = BankAccount('John', 1000000000000000000)
+        b.deposit(100)
         b.get_balance()
         with self.assertRaises(ValueError):
-            b.withdraw(1000000000000000001)
-
-    def test_BankAccount_14(self):
-        b = BankAccount('John', 1000000000000000000)
-        b.get_balance()
-        self.assertEqual(b.get_balance(), 1000000000000000000)
-
-    def test_BankAccount_15(self):
-        b = BankAccount('John')
-        b.get_balance()
-        b.deposit(1000000000000000000)
-        b.get_balance()
-        with self.assertRaises(ValueError):
-            b.withdraw(1000000000000000001)
+            b.withdraw(150)
 
 
 if __name__ == '__main__':
