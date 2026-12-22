@@ -1,4 +1,4 @@
-# Local LLM Agent（Evernight）
+# Local LLM Agent
 
 在單機上以 7B 模型運作的 agent 實驗專案，用來探討本地部署的語言模型在**對話、檢索增強、程式生成與長期記憶**上能做到的程度。
 
