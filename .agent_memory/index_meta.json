@@ -1,8 +1,8 @@
 {
   "model_name": "paraphrase-multilingual-MiniLM-L12-v2",
-  "last_updated_files": 11,
+  "last_updated_files": 21,
   "schema": 2,
   "dim": 384,
-  "count": 150,
-  "saved_at": "2026-12-22T09:30:38.622140+00:00"
+  "count": 299,
+  "saved_at": "2026-12-23T14:24:47.091950+00:00"
 }

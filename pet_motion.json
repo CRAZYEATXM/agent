@@ -1,0 +1,41 @@
+{
+  "sprite_dir": "sprites/ghost",
+  "tick_ms": 33,
+  "wander": true,
+  "speed_px_per_sec": 60,
+  "wander_every_sec": [
+    8,
+    20
+  ],
+  "wander_area": "bottom",
+  "bottom_band_px": 160,
+  "sleep_after_min": 15,
+  "wave_chance_per_min": 0.3,
+  "shy": true,
+  "near_px": 110,
+  "far_px": 220,
+  "recover_sec": 2.5,
+  "shy_cooldown_sec": 6,
+  "follow": true,
+  "follow_after_min": 5,
+  "follow_cooldown_min": 3,
+  "follow_gap_px": 140,
+  "sneak_speed_px_per_sec": 45,
+  "sneak_max_sec": 40,
+  "approach_px_per_sec": 250,
+  "steal": true,
+  "steal_every_min": [
+    20,
+    45
+  ],
+  "folder_stay_sec": 90,
+  "activity_anims": {
+    "task": "work_code",
+    "chat": "think",
+    "learn": "work_learn",
+    "diary": "work_diary",
+    "briefing": "work_report",
+    "autonomy": "think",
+    "talk": "think"
+  }
+}

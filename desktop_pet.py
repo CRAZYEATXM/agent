@@ -25,6 +25,7 @@ import autonomy as auto
 import briefing
 import chat_log
 import diary
+import pet_motion
 import proactive_talk as talk
 from kb_ingest import filter_web_entries_for_kb, save_filtered_web_to_knowledge
 from learn_kb import LEARN_INTERVAL_HOURS, learn_query, refresh_topic, run_learning, summary_text
@@ -144,6 +145,7 @@ class AgentWorkerThread(QThread):
     self.agent = agent
     self.user_text = user_text.strip()
     self.history = list(history)
+    self.kind = "chat"   # 判斷完是寫程式任務會改成 "task"（桌寵用來決定播哪個動作）
 
   def _format_history(self) -> str:
     """將近期對話歷史格式化成文字，供前置思考、聊天與程式任務共用"""
@@ -460,6 +462,7 @@ class AgentWorkerThread(QThread):
           history_text=recent_chat,
           last_run_summary=last_run,
       )
+      self.kind = "task" if need_coding_agent else "chat"
 
       if need_coding_agent:
         self.status_signal.emit("🛠️ 處理程式任務中...")
@@ -858,6 +861,15 @@ class DesktopPet(QWidget):
     self.label.setGeometry(0, 70, 150, 150)
     self.label.setScaledContents(True)
 
+    # 會動的素材（pet_motion.json 的 sprite_dir）；讀不到就退回原本的 GIF
+    self.motion = None
+    try:
+      self.motion = pet_motion.PetMotion(self, self.label, is_paused=self._motion_paused,
+                                         activity=self.current_activity)
+      return
+    except (OSError, ValueError, KeyError) as e:
+      print(f"[MOTION] 動作素材讀不到，改用原本的 GIF：{e!r}", flush=True)
+
     image_path = "pgif/Evernight.gif"
     if os.path.exists(image_path):
       self.movie = QMovie(image_path)
@@ -866,6 +878,21 @@ class DesktopPet(QWidget):
     else:
       self.label.setText("🤖")
       self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+  def _motion_paused(self) -> bool:
+    """聊天視窗開著：不要自己飄走，也不躲、不跟"""
+    return self.chat_dialog.isVisible()
+
+  def current_activity(self) -> str | None:
+    """現在在做什麼（只讀背景工作的狀態，不改它們）；對應的動作在 pet_motion.json 的 activity_anims"""
+    running = lambda w: w is not None and w.isRunning()
+    if running(self.worker):
+      return getattr(self.worker, "kind", "chat")
+    for w, key in ((self.diary_worker, "diary"), (self.brief_worker, "briefing"),
+                   (self.learn_worker, "learn"), (self.auto_worker, "autonomy"), (self.talk_worker, "talk")):
+      if running(w):
+        return key
+    return None
 
   def _init_proactive_timer(self):
     # 每 10 秒檢查一次 3 分鐘確認是否逾時（不卡 UI）
@@ -1134,6 +1161,8 @@ class DesktopPet(QWidget):
     if not msg:
       return
     self.last_user_at = datetime.now()
+    if self.motion:
+      self.motion.note_activity()
 
     if self.classify_ctrl.is_waiting_user():
       self.open_chat_dialog()
@@ -1191,6 +1220,8 @@ class DesktopPet(QWidget):
     if self.dragging and event.buttons() == Qt.MouseButton.LeftButton:
       next_pos = event.globalPosition().toPoint() - self.drag_offset
       if (next_pos - self.pos()).manhattanLength() > 4:
+        if not self.moved_during_drag and self.motion:
+          self.motion.on_drag()   # 第一次確定是拖曳：換成被抓的動作
         self.moved_during_drag = True
       self.move(next_pos)
       event.accept()
@@ -1198,6 +1229,8 @@ class DesktopPet(QWidget):
   def mouseReleaseEvent(self, event):
     if event.button() == Qt.MouseButton.LeftButton:
       was_click = self.dragging and not self.moved_during_drag
+      if self.dragging and self.motion:
+        self.motion.on_release(was_click)   # 點擊：開心揮手；拖完放開：沉一下再浮回來
       self.dragging = False
       self.moved_during_drag = False
       event.accept()
@@ -1256,6 +1289,8 @@ class DesktopPet(QWidget):
     elif chosen == action_brief:
       self.show_today_briefing()
     elif chosen == action_quit:
+      if self.motion:
+        self.motion.close()   # 桌面上的假資料夾也一起關掉
       QApplication.quit()
 
   def update_status(self, status_msg: str):
